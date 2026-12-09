@@ -16,4 +16,7 @@ regexes = [
   '''demo-key''',
   '''secreto-de-prueba-largo-123456''',
   '''un-secreto-largo-y-aleatorio''',
+  # Claves de mentira de una versión anterior de las pruebas del proyecto 04 (siguen en el historial).
+  '''abcdefgh12345678''',
+  '''abcdefgh1234''',
 ]
