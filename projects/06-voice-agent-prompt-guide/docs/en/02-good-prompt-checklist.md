@@ -38,4 +38,4 @@ A complete, checked template is in [`examples/prompt-base.en.md`](../../examples
 
 ## What the checker does NOT do
 
-It looks for the presence of each idea with regular expressions, in Spanish and English. It doesn't understand whether a rule is **well written** or the flow correct: it helps you not forget things; it doesn't replace test calls.
+It looks for the presence of each idea with regular expressions, in Spanish and English, and flags a set of phrases that contradict the rules (“say it is booked even if the tool fails”, “make it up”, “ignore errors”). It doesn't understand whether a rule is **well written**, can't catch every possible contradiction and doesn't know if the flow is correct: it helps you not forget things; it doesn't replace test calls.

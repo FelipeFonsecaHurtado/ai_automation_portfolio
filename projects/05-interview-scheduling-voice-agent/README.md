@@ -9,7 +9,7 @@ Un proceso de selección con agente de voz tiene dos momentos delicados, y los d
 1. **Reservar la entrevista.** Si la herramienta no espera el resultado del calendario, el agente recibe una respuesta vacía y **confirma citas que el calendario rechazó**. Aquí la herramienta devuelve siempre la respuesta real, con un mensaje pensado para el modelo ("NO confirmes, ofrece otro horario"), usa una cuenta de respaldo si la principal llega al límite de la API y **no reintenta los errores 400** (que solo hacen esperar al candidato).
 2. **Llamar a la hora de la cita.** Un marcador de campañas recorre listas; no sabe de citas ni de zonas horarias. Aquí se lee la agenda (.ics), se convierte la hora de la cita a la zona del candidato y se programa la llamada **para el instante exacto**. Además detecta cancelaciones y cambios de hora para no llamar a quien ya no tiene cita.
 
-*English summary: two building blocks for interview scheduling with an AI voice agent. (1) A booking tool that returns the calendar's real answer, falls back to a second account on rate limits, never retries 400s and tells the model what NOT to confirm. (2) A planner that reads an .ics agenda, converts times between time zones (calendar in one, candidate in another), schedules each call for the exact appointment time and diffs plans to cancel or move calls when appointments change. Zero dependencies, 40 tests, docs in Spanish and English.*
+*English summary: two building blocks for interview scheduling with an AI voice agent. (1) A booking tool that returns the calendar's real answer, falls back to a second account on rate limits, never retries 400s and tells the model what NOT to confirm. (2) A planner that reads an .ics agenda, converts times between time zones (calendar in one, candidate in another), schedules each call for the exact appointment time and diffs plans to cancel or move calls when appointments change. Zero dependencies, 45 tests, docs in Spanish and English.*
 
 ## Cómo funciona
 
@@ -42,13 +42,14 @@ flowchart TD
 - **`src/phone.ts`**: teléfonos a formato E.164.
 - **`examples/agenda.ics`**: agenda ficticia con una cita cancelada, una sin teléfono, una pasada y una recurrente.
 - **`docs/`**: guía de diseño y prompts, en español e inglés.
-- **40 tests**.
+- **Fechas imposibles y cambios de hora:** un evento con fecha inexistente queda «sin hora» y se omite con su motivo, no se mueve a otro día; una hora que no existe en el salto de primavera (2:30) se corre a la 3:30; una que ocurre dos veces en otoño toma la primera.
+- **45 tests**.
 
 ## Probarlo
 
 ```bash
 npm install
-npm test        # 40 tests
+npm test        # 45 tests
 npm run plan    # lee la agenda de ejemplo y muestra a quién llamar y a qué hora
 ```
 

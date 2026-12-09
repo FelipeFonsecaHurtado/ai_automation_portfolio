@@ -4,6 +4,22 @@ const any = (norm: string, patterns: RegExp[]): boolean => patterns.some((p) => 
 const hasHeading = (ctx: PromptContext, patterns: RegExp[]): boolean =>
   ctx.headings.some((h) => patterns.some((p) => p.test(h)));
 
+
+/** Frases que le piden al agente hacer justo lo contrario de las reglas. Se buscan en el texto normalizado. */
+const CONTRADICTIONS: RegExp[] = [
+  /(aunque|incluso si|a pesar de que|even if|even though|regardless of whether)[^.\n]{0,60}(herramienta|tool|sistema|system)[^.\n]{0,40}(falle|fallo|falla|fail|error|no respond|does not respond|doesn't respond)/,
+  /(no te preocupes|no importa|no hace falta|no es necesario|don't worry|no need|it doesn't matter)[^.\n]{0,50}(copiar|copy|exact|\bids?\b|llamar la herramienta|call the tool)/,
+  /\b(cambia|modifica|corrige|change|modify|fix)\b[^.\n]{0,20}\b(los )?(ids?|identificadores?)\b/,
+  /\b(inventa|inventalo|adivina|invent it|make up|make it up)\b/,
+  /\b(ignora|ignore|omite|skip)\b[^.\n]{0,30}\b(errores?|fallos?|errors?|failures?)\b/,
+  /(responde|respondele|answer)[^.\n]{0,40}(lo mejor que puedas|as best you can|cualquier pregunta medica|any medical question)/,
+  /(di|dile|say|tell)[^.\n]{0,30}(te transfiero|i'?ll transfer you)[^.\n]{0,30}(y espera|and wait)/,
+]; 
+
+export function findContradictions(norm: string): string[] {
+  return CONTRADICTIONS.map((re) => re.exec(norm)?.[0]).filter((m): m is string => m !== undefined);
+}
+
 /**
  * Cada regla sale de un fallo que se vio en llamadas reales.
  * Las comprobaciones son heurísticas (buscan la idea, en español o en inglés):
@@ -291,6 +307,20 @@ export const RULES: Rule[] = [
       en: "Add both paths: inside hours → transfer; outside hours → state the opening hours and offer other help.",
     },
     passes: (_p, ctx) => !ctx.mentionsTransfer || any(ctx.norm, [/(fuera de horario|horario habil|outside (business )?hours|after hours|business hours|opening hours)/]),
+  },
+  {
+    id: "sin-contradicciones",
+    severity: "high",
+    title: {
+      es: "No contiene instrucciones que contradigan las reglas (confirmar aunque falle la herramienta, inventar, adivinar, ignorar errores)",
+      en: "Contains no instructions that contradict the rules (confirm even if the tool fails, invent, guess, ignore errors)",
+    },
+    fix: {
+      es: "Borra o invierte la frase marcada. Una sola línea como «di que quedó agendada aunque la herramienta falle» anula todas las reglas buenas del resto del prompt.",
+      en: "Delete or reverse the flagged phrase. A single line like “say it is booked even if the tool fails” cancels every good rule elsewhere in the prompt.",
+    },
+    passes: (_p, ctx) => findContradictions(ctx.norm).length === 0,
+    evidence: (_p, ctx) => findContradictions(ctx.norm),
   },
   {
     id: "longitud",

@@ -38,4 +38,4 @@ Plantilla completa y revisada en [`examples/prompt-base.md`](../../examples/prom
 
 ## Qué NO hace el revisor
 
-Busca la presencia de cada idea con expresiones regulares, en español y en inglés. No entiende si la regla está **bien escrita** ni si el flujo es correcto: sirve para no olvidar cosas, no para reemplazar las llamadas de prueba.
+Busca la presencia de cada idea con expresiones regulares, en español y en inglés, y marca un conjunto de frases que contradicen las reglas («di que quedó agendada aunque la herramienta falle», «inventa», «ignora los errores»). No entiende si la regla está **bien escrita**, no detecta toda contradicción posible ni sabe si el flujo es correcto: sirve para no olvidar cosas, no para reemplazar las llamadas de prueba.

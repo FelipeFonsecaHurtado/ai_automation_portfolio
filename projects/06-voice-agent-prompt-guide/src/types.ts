@@ -10,6 +10,8 @@ export interface Rule {
   fix: Record<Lang, string>;
   /** true si el prompt cumple la regla. */
   passes: (prompt: string, ctx: PromptContext) => boolean;
+  /** Fragmentos del prompt que causan el fallo (solo para reglas que buscan frases peligrosas). */
+  evidence?: (prompt: string, ctx: PromptContext) => string[];
 }
 
 export interface PromptContext {
@@ -30,6 +32,7 @@ export interface Finding {
   passed: boolean;
   title: string;
   fix: string;
+  evidence: string[];
 }
 
 export interface Report {

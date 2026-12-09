@@ -165,3 +165,36 @@ test("30/11 con formato día/mes", () => {
 test("zona horaria inválida -> error", () => {
   assert.throws(() => at("tomorrow", { ...LA, timeZone: "Mars/Olympus" }), RangeError);
 });
+
+// --- Fechas imposibles y cambios de hora ---
+import { isValidLocalTime, zonedTimeToUtc } from "../src/callbackTime.ts";
+
+test("una fecha imposible no se corrige en silencio: se tira RangeError", () => {
+  assert.equal(isValidLocalTime(2027, 2, 31, 10, 0), false);
+  assert.equal(isValidLocalTime(2028, 2, 29, 10, 0), true); // 2028 es bisiesto
+  assert.equal(isValidLocalTime(2027, 2, 29, 10, 0), false);
+  assert.throws(() => zonedTimeToUtc(2027, 2, 31, 10, 0, "America/Los_Angeles"), RangeError);
+  assert.throws(() => zonedTimeToUtc(2027, 1, 1, 25, 0, "America/Los_Angeles"), RangeError);
+});
+
+test("«2027-02-31 10:00» no se vuelve 3 de marzo: se trata como no entendido", () => {
+  const r = resolveCallbackTime("2027-02-31 10:00", LA);
+  assert.equal(r.source, "fallback");
+  assert.ok(!r.callbackAtLocal.startsWith("2027-03"));
+});
+
+test("una hora que no existe (salto de primavera) se corre hacia adelante: 2:30 → 3:30", () => {
+  // Los Ángeles, 14 de marzo de 2027: a las 2:00 el reloj salta a las 3:00 (PDT, -07:00).
+  assert.equal(zonedTimeToUtc(2027, 3, 14, 2, 30, "America/Los_Angeles").toISOString(), "2027-03-14T10:30:00.000Z");
+});
+
+test("una hora que ocurre dos veces (otoño) toma la primera", () => {
+  // Los Ángeles, 1 de noviembre de 2026: la 1:30 pasa dos veces. La primera es PDT (-07:00).
+  assert.equal(zonedTimeToUtc(2026, 11, 1, 1, 30, "America/Los_Angeles").toISOString(), "2026-11-01T08:30:00.000Z");
+});
+
+test("las horas normales, antes y después del cambio, no se alteran", () => {
+  assert.equal(zonedTimeToUtc(2027, 3, 14, 12, 0, "America/Los_Angeles").toISOString(), "2027-03-14T19:00:00.000Z");
+  assert.equal(zonedTimeToUtc(2026, 11, 1, 12, 0, "America/Los_Angeles").toISOString(), "2026-11-01T20:00:00.000Z");
+  assert.equal(zonedTimeToUtc(2026, 12, 8, 15, 0, "America/Bogota").toISOString(), "2026-12-08T20:00:00.000Z");
+});

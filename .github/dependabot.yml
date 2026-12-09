@@ -1,0 +1,31 @@
+# Avisa con un PR cuando hay versiones nuevas de las acciones de CI y de las dependencias.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: npm
+    directory: /projects/01-voice-callback-scheduler
+    schedule:
+      interval: monthly
+  - package-ecosystem: npm
+    directory: /projects/03-medical-appointments-voice-agent
+    schedule:
+      interval: monthly
+  - package-ecosystem: npm
+    directory: /projects/04-automation-audit-guide
+    schedule:
+      interval: monthly
+  - package-ecosystem: npm
+    directory: /projects/05-interview-scheduling-voice-agent
+    schedule:
+      interval: monthly
+  - package-ecosystem: npm
+    directory: /projects/06-voice-agent-prompt-guide
+    schedule:
+      interval: monthly
+  - package-ecosystem: pip
+    directory: /projects/02-mcp-connectors-guide/template
+    schedule:
+      interval: monthly

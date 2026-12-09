@@ -28,13 +28,17 @@ const WEIGHT: Record<Severity, number> = { high: 3, medium: 2, low: 1 };
 
 export function checkPrompt(prompt: string, lang: Lang = "es"): Report {
   const ctx = buildContext(prompt);
-  const findings: Finding[] = RULES.map((rule) => ({
-    id: rule.id,
-    severity: rule.severity,
-    passed: rule.passes(prompt, ctx),
-    title: rule.title[lang],
-    fix: rule.fix[lang],
-  }));
+  const findings: Finding[] = RULES.map((rule) => {
+    const passed = rule.passes(prompt, ctx);
+    return {
+      id: rule.id,
+      severity: rule.severity,
+      passed,
+      title: rule.title[lang],
+      fix: rule.fix[lang],
+      evidence: passed ? [] : (rule.evidence?.(prompt, ctx) ?? []),
+    };
+  });
   const total = findings.reduce((s, f) => s + WEIGHT[f.severity], 0);
   const lost = findings.filter((f) => !f.passed).reduce((s, f) => s + WEIGHT[f.severity], 0);
   return {
@@ -48,13 +52,14 @@ export function checkPrompt(prompt: string, lang: Lang = "es"): Report {
 export function formatReport(report: Report, lang: Lang = "es"): string {
   const t =
     lang === "es"
-      ? { ok: "cumple", missing: "FALTA", words: "palabras", score: "Puntaje", fix: "Cómo arreglarlo", clean: "Sin pendientes." }
-      : { ok: "ok", missing: "MISSING", words: "words", score: "Score", fix: "How to fix", clean: "Nothing pending." };
+      ? { ok: "cumple", missing: "FALTA", words: "palabras", score: "Puntaje", fix: "Cómo arreglarlo", found: "Encontré", clean: "Sin pendientes." }
+      : { ok: "ok", missing: "MISSING", words: "words", score: "Score", fix: "How to fix", found: "Found", clean: "Nothing pending." };
   const order: Severity[] = ["high", "medium", "low"];
   const lines: string[] = [`${t.score}: ${report.score}/100 · ${report.words} ${t.words}`, ""];
   for (const sev of order) {
     for (const f of report.findings.filter((x) => x.severity === sev)) {
       lines.push(`${f.passed ? "✓" : "✗"} [${sev.toUpperCase()}] ${f.passed ? t.ok : t.missing} · ${f.title}`);
+      for (const e of f.evidence) lines.push(`    ${t.found}: «${e.trim()}»`);
       if (!f.passed) lines.push(`    ${t.fix}: ${f.fix}`);
     }
   }

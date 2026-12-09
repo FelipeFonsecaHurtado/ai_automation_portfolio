@@ -120,18 +120,33 @@ export function getOffsetMinutes(date: Date, timeZone: string): number {
   return Math.round((asUtc - truncated) / 60000);
 }
 
-/** Convierte una hora "de reloj" en `timeZone` al instante UTC correspondiente (respeta horario de verano). */
+/** ¿Existe ese día en el calendario y esa hora en el reloj? (31 de febrero, 25:00 y similares: no.) */
+export function isValidLocalTime(year: number, month: number, day: number, hour: number, minute: number): boolean {
+  if (![year, month, day, hour, minute].every(Number.isInteger)) return false;
+  if (month < 1 || month > 12 || hour < 0 || hour > 23 || minute < 0 || minute > 59 || day < 1) return false;
+  return day <= new Date(Date.UTC(year, month, 0)).getUTCDate();
+}
+
+/**
+ * Convierte una hora "de reloj" en `timeZone` al instante UTC correspondiente.
+ * - Fecha u hora imposible (31 de febrero, 25:00): lanza RangeError, no la "corrige" en silencio.
+ * - Hora que no existe (el reloj salta de 2:00 a 3:00 en primavera): se corre hacia adelante, 2:30 → 3:30.
+ * - Hora que ocurre dos veces (el reloj vuelve de 2:00 a 1:00 en otoño): se toma la primera.
+ */
 export function zonedTimeToUtc(
   year: number, month: number, day: number, hour: number, minute: number, timeZone: string,
 ): Date {
-  const guess = Date.UTC(year, month - 1, day, hour, minute);
-  const firstOffset = getOffsetMinutes(new Date(guess), timeZone);
-  let utc = guess - firstOffset * 60000;
-  const secondOffset = getOffsetMinutes(new Date(utc), timeZone);
-  if (secondOffset !== firstOffset) {
-    utc = guess - secondOffset * 60000;
+  if (!isValidLocalTime(year, month, day, hour, minute)) {
+    throw new RangeError(`Fecha u hora inexistente: ${year}-${month}-${day} ${hour}:${minute}`);
   }
-  return new Date(utc);
+  const naive = Date.UTC(year, month - 1, day, hour, minute);
+  const DAY = 86_400_000;
+  const before = getOffsetMinutes(new Date(naive - DAY), timeZone) * 60000;
+  const after = getOffsetMinutes(new Date(naive + DAY), timeZone) * 60000;
+  const fits = (utc: number) => utc + getOffsetMinutes(new Date(utc), timeZone) * 60000 === naive;
+  const candidates = [naive - before, naive - after].filter(fits).sort((a, b) => a - b);
+  // Sin candidatos = la hora cae en el salto de primavera: se usa el desfase de antes del salto.
+  return new Date(candidates[0] ?? naive - before);
 }
 
 function pad(n: number): string {
@@ -205,7 +220,8 @@ function parseIso(raw: string, timeZone: string): Date | null {
     const date = new Date(raw.trim().replace(" ", "T"));
     return Number.isNaN(date.getTime()) ? null : date;
   }
-  // Sin zona: se interpreta como hora de reloj del contacto.
+  // Sin zona: se interpreta como hora de reloj del contacto. Una fecha imposible no se "corrige": no se entiende.
+  if (!isValidLocalTime(Number(y), Number(mo), Number(d), h ? Number(h) : PERIOD_DEFAULT_HOUR.morning, mi ? Number(mi) : 0)) return null;
   return zonedTimeToUtc(Number(y), Number(mo), Number(d), h ? Number(h) : PERIOD_DEFAULT_HOUR.morning, mi ? Number(mi) : 0, timeZone);
 }
 

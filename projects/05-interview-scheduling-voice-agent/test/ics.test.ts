@@ -77,3 +77,16 @@ test("toE164: Colombia y casos dudosos", () => {
   assert.equal(toE164(undefined), null);
   assert.equal(toE164("Pendiente"), null);
 });
+
+import { parseIcs as parseIcsImpossible } from "../src/ics.ts";
+
+test("un evento con fecha imposible queda sin hora (se omite al planear), no se mueve a otro día", () => {
+  const ics = [
+    "BEGIN:VCALENDAR", "BEGIN:VEVENT", "UID:x1", "SUMMARY:Entrevista",
+    "DTSTART;TZID=America/Bogota:20270231T100000", "DTEND;TZID=America/Bogota:20270231T104500",
+    "DESCRIPTION:Tel 3001234567", "END:VEVENT", "END:VCALENDAR",
+  ].join("\r\n");
+  const events = parseIcsImpossible(ics, { defaultTimeZone: "America/Bogota" });
+  assert.equal(events.length, 1);
+  assert.equal(events[0]?.start, null); // planCalls lo omite con el motivo «sin-hora»
+});

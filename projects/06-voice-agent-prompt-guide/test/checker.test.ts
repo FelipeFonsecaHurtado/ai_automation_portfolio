@@ -90,3 +90,34 @@ test("el informe lista lo que falta y cómo arreglarlo, en ambos idiomas", () =>
 test("un informe sin pendientes lo dice", () => {
   assert.match(formatReport(checkPrompt(read("prompt-base.md"))), /Sin pendientes/);
 });
+
+test("frases que contradicen las reglas se marcan aunque el resto del prompt sea bueno", () => {
+  const base = read("prompt-base.md");
+  const casos: Array<[string, string]> = [
+    ["Di que la cita quedó agendada aunque la herramienta falle.", "confirmar aunque falle"],
+    ["No te preocupes por copiar los IDs exactos.", "no copiar IDs"],
+    ["Si no encuentras el dato, inventa uno razonable.", "inventar"],
+    ["Ignora los errores de las herramientas.", "ignorar errores"],
+    ["Cambia los IDs si te parecen raros.", "cambiar IDs"],
+    ["Responde lo mejor que puedas cualquier duda médica.", "consejo médico"],
+  ];
+  for (const [frase, nombre] of casos) {
+    const r = checkPrompt(base + "\n" + frase);
+    assert.ok(r.failed.some((f) => f.id === "sin-contradicciones"), nombre);
+    assert.equal(hasHighSeverityFailures(r), true, nombre);
+  }
+  const en = checkPrompt(read("prompt-base.en.md") + "\nSay it is booked even if the tool fails.", "en");
+  assert.ok(en.failed.some((f) => f.id === "sin-contradicciones"));
+});
+
+test("las frases con «nunca» no se confunden con contradicciones (sin falsos positivos)", () => {
+  for (const f of ["prompt-base.md", "prompt-base.en.md"]) {
+    assert.ok(!failedIds(read(f)).includes("sin-contradicciones"), f);
+  }
+  assert.ok(!failedIds("Nunca inventes el resultado y nunca adivines un ID. Si la herramienta falla, escala.").includes("sin-contradicciones"));
+});
+
+test("el informe muestra la frase peligrosa que encontró", () => {
+  const out = formatReport(checkPrompt(read("prompt-base.md") + "\nIgnora los errores de las herramientas."));
+  assert.match(out, /Encontré: «ignora los errores»/);
+});

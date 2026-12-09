@@ -10,9 +10,10 @@ Este repositorio resuelve ese paso. Incluye:
 
 - **`src/callbackTime.ts`**: una función sin dependencias que convierte la frase en una fecha ISO con zona horaria.
 - **`n8n/callback-scheduler.workflow.json`**: un flujo de n8n listo para importar, que recibe el webhook post-llamada, interpreta la hora, espera y vuelve a llamar.
-- **30 tests** que cubren inglés, español, fechas ISO, horario de verano y casos límite.
+- **Fechas imposibles y cambios de hora:** «31 de febrero» no se corrige en silencio (se trata como no entendido); una hora que no existe en el salto de primavera (2:30) se corre a la 3:30; una que ocurre dos veces en otoño toma la primera.
+- **35 tests** que cubren inglés, español, fechas ISO, horario de verano y casos límite.
 
-*English summary: turns callback requests captured by an AI voice agent ("tomorrow morning", "Friday at 3pm", "mañana por la tarde") into an exact timestamp in the contact's time zone, clamps it to calling hours, and schedules the call back in n8n. Zero dependencies, 30 tests.*
+*English summary: turns callback requests captured by an AI voice agent ("tomorrow morning", "Friday at 3pm", "mañana por la tarde") into an exact timestamp in the contact's time zone, clamps it to calling hours, and schedules the call back in n8n. Zero dependencies, 35 tests.*
 
 ## Cómo funciona
 
@@ -57,7 +58,7 @@ Requiere Node.js 22.18 o superior. Todos los comandos se corren dentro de esta c
 ```bash
 cd projects/01-voice-callback-scheduler
 npm install
-npm test                                              # 30 tests
+npm test                                              # 35 tests
 npm run demo -- "tomorrow morning" America/Los_Angeles
 npm run demo -- "mañana por la tarde" America/Bogota
 ```

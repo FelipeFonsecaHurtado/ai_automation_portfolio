@@ -1,4 +1,4 @@
-import { zonedTimeToUtc } from "./timezone.ts";
+import { isValidLocalTime, zonedTimeToUtc } from "./timezone.ts";
 
 // Lector mínimo de agendas .ics (iCalendar) exportadas de un calendario.
 // Cubre lo que hace falta para llamar a tiempo: id, hora, estado, asistente y teléfono.
@@ -52,8 +52,15 @@ function parseDate(line: Line, defaultTimeZone: string): Date | null {
   if (!m) return null; // "VALUE=DATE" (día completo) u otro formato
   const [, y, mo, d, h, mi, s, z] = m;
   const parts = { year: +y!, month: +mo!, day: +d!, hour: +h!, minute: +mi!, second: +s! };
-  if (z === "Z") return new Date(Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second));
-  return zonedTimeToUtc(parts, line.params.TZID ?? defaultTimeZone);
+  if (z === "Z") {
+    if (!isValidLocalTime(parts)) return null;
+    return new Date(Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second));
+  }
+  try {
+    return zonedTimeToUtc(parts, line.params.TZID ?? defaultTimeZone);
+  } catch {
+    return null; // fecha imposible o zona desconocida: el evento se ignora, no se adivina
+  }
 }
 
 const PHONE_RE = /(?:\+|00)?\d[\d\s().-]{7,}\d/;
