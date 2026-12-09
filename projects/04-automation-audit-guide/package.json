@@ -14,7 +14,7 @@
     "reconcile": "node scripts/reconcile.ts examples/prometidas.csv examples/calendario.csv"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.6.11",
     "typescript": "^5.9.0"
   }
 }
