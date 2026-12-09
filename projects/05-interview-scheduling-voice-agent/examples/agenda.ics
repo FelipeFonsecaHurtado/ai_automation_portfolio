@@ -1,0 +1,50 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ejemplo ficticio//Agenda de entrevistas//ES
+BEGIN:VEVENT
+UID:cita-0001@ejemplo.test
+DTSTART;TZID=America/Bogota:20261209T150000
+SUMMARY:Entrevista - Persona Uno
+DESCRIPTION:Teléfono: +1 (555) 010-0101\nCanal: agente de voz
+ATTENDEE;CN=Persona Uno;ROLE=REQ-PARTICIPANT:mailto:uno@ejemplo.test
+STATUS:CONFIRMED
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:cita-0002@ejemplo.test
+DTSTART:20261209T230000Z
+SUMMARY:Entrevista - Persona Dos
+DESCRIPTION:Teléfono: 555-010-0102
+ATTENDEE;CN=Persona Dos:mailto:dos@ejemplo.test
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:cita-0003@ejemplo.test
+DTSTART;TZID=America/Bogota:20261210T090000
+SUMMARY:Entrevista - Persona Tres
+DESCRIPTION:Teléfono: 555-010-0103
+ATTENDEE;CN=Persona Tres:mailto:tres@ejemplo.test
+STATUS:CANCELLED
+END:VEVENT
+BEGIN:VEVENT
+UID:cita-0004@ejemplo.test
+DTSTART;TZID=America/Bogota:20261210T100000
+SUMMARY:Entrevista - Persona Cuatro
+ATTENDEE;CN=Persona Cuatro:mailto:cuatro@ejemplo.test
+END:VEVENT
+BEGIN:VEVENT
+UID:cita-0005@ejemplo.test
+DTSTART;TZID=America/Bogota:20261201T100000
+SUMMARY:Entrevista - Persona Cinco
+DESCRIPTION:Teléfono: 555-010-0105
+ATTENDEE;CN=Persona Cinco:mailto:cinco@ejemplo.test
+END:VEVENT
+BEGIN:VEVENT
+UID:cita-0006@ejemplo.test
+DTSTART;TZID=America/Bogota:20261211T140000
+RRULE:FREQ=WEEKLY
+SUMMARY:Entrevista - Persona Seis (recurrente)
+DESCRIPTION:Teléfono: 555-010-0106
+ATTENDEE;CN=Persona Seis:mailto:seis@ejemplo.test
+END:VEVENT
+END:VCALENDAR

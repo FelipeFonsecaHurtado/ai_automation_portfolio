@@ -14,10 +14,7 @@ Prototipos de automatizaciones, agentes de voz con IA e integraciones para atenc
 | 02 | [Guía de conectores MCP](projects/02-mcp-connectors-guide) | Integración · Guía + plantilla | Python, MCP, FreePBX, Bitrix24, Freshsales | Cómo conectar Claude a un CRM o una central telefónica, paso a paso, con tres ejemplos y una plantilla que corre con una API simulada. ES / EN. 22 tests. |
 | 03 | [Agente de voz para citas médicas](projects/03-medical-appointments-voice-agent) | Agente de voz · Integración | TypeScript, n8n | 8 herramientas para agendar citas por teléfono: corrige los IDs que el modelo copia mal, reintenta solo ante 5xx y agenda sin duplicar. Incluye flujo n8n importable. Prompt e instructivo ES / EN. 48 tests. |
 | 04 | [Auditoría de flujos de automatización](projects/04-automation-audit-guide) | Proceso · Guía + herramientas | TypeScript, n8n | Método para auditar flujos, un auditor de flujos n8n exportados (GET con cuerpo, continuar ante fallo, claves escritas) y un cruce de citas prometidas contra el calendario. Checklist e informe ES / EN. 26 tests. |
-
-## Próximamente
-
-- Agendamiento automático de entrevistas con agentes de voz.
+| 05 | [Agendamiento de entrevistas con agente de voz](projects/05-interview-scheduling-voice-agent) | Agente de voz · Integración | TypeScript | Reserva con la respuesta real del calendario (cuenta de respaldo, sin confirmar de más) y llamada al candidato justo a la hora de su cita: lee la agenda .ics, convierte zonas horarias y detecta cancelaciones y cambios. Guía y prompts ES / EN. 40 tests. |
 
 ## Cómo está organizado
 

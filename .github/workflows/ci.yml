@@ -70,6 +70,23 @@ jobs:
       - run: npm run typecheck
       - run: npm test
 
+  interview-scheduling:
+    name: 05 · interview-scheduling-voice-agent
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/05-interview-scheduling-voice-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: projects/05-interview-scheduling-voice-agent/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
   secrets:
     # Bloquea cualquier commit que traiga una API key, token o contraseña.
     runs-on: ubuntu-latest
