@@ -87,6 +87,24 @@ jobs:
       - run: npm run typecheck
       - run: npm test
 
+  voice-prompt-guide:
+    name: 06 · voice-agent-prompt-guide
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/06-voice-agent-prompt-guide
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: projects/06-voice-agent-prompt-guide/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run check:good
+
   secrets:
     # Bloquea cualquier commit que traiga una API key, token o contraseña.
     runs-on: ubuntu-latest

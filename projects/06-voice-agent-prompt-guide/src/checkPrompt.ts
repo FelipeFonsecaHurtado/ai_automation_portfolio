@@ -1,0 +1,68 @@
+import { RULES } from "./rules.ts";
+import type { Finding, Lang, PromptContext, Report, Severity } from "./types.ts";
+
+/** Minúsculas y sin tildes, para que «herramienta»/«Herramienta» y «transfería»/«transferia» coincidan. */
+export function normalize(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase();
+}
+
+export function buildContext(prompt: string): PromptContext {
+  const norm = normalize(prompt);
+  const headings = prompt
+    .split("\n")
+    .filter((l) => /^\s{0,3}#{1,6}\s/.test(l) || /^\s*\*\*[^*]+\*\*\s*$/.test(l))
+    .map((l) => normalize(l.replace(/[#*]/g, "")).trim());
+  return {
+    norm,
+    headings,
+    words: prompt.split(/\s+/).filter(Boolean).length,
+    usesTools: /(herramienta|tool|webhook|\w+_r\b|\w+_\w+\(\))/.test(norm),
+    mentionsTransfer: /(transfer|transfier|transferir|escalamiento|escalation|escalate)/.test(norm),
+  };
+}
+
+const WEIGHT: Record<Severity, number> = { high: 3, medium: 2, low: 1 };
+
+export function checkPrompt(prompt: string, lang: Lang = "es"): Report {
+  const ctx = buildContext(prompt);
+  const findings: Finding[] = RULES.map((rule) => ({
+    id: rule.id,
+    severity: rule.severity,
+    passed: rule.passes(prompt, ctx),
+    title: rule.title[lang],
+    fix: rule.fix[lang],
+  }));
+  const total = findings.reduce((s, f) => s + WEIGHT[f.severity], 0);
+  const lost = findings.filter((f) => !f.passed).reduce((s, f) => s + WEIGHT[f.severity], 0);
+  return {
+    findings,
+    failed: findings.filter((f) => !f.passed),
+    score: Math.round(((total - lost) / total) * 100),
+    words: ctx.words,
+  };
+}
+
+export function formatReport(report: Report, lang: Lang = "es"): string {
+  const t =
+    lang === "es"
+      ? { ok: "cumple", missing: "FALTA", words: "palabras", score: "Puntaje", fix: "Cómo arreglarlo", clean: "Sin pendientes." }
+      : { ok: "ok", missing: "MISSING", words: "words", score: "Score", fix: "How to fix", clean: "Nothing pending." };
+  const order: Severity[] = ["high", "medium", "low"];
+  const lines: string[] = [`${t.score}: ${report.score}/100 · ${report.words} ${t.words}`, ""];
+  for (const sev of order) {
+    for (const f of report.findings.filter((x) => x.severity === sev)) {
+      lines.push(`${f.passed ? "✓" : "✗"} [${sev.toUpperCase()}] ${f.passed ? t.ok : t.missing} · ${f.title}`);
+      if (!f.passed) lines.push(`    ${t.fix}: ${f.fix}`);
+    }
+  }
+  if (report.failed.length === 0) lines.push("", t.clean);
+  return lines.join("\n");
+}
+
+/** Hay algo grave sin resolver: el script termina con código 1 (útil en CI). */
+export function hasHighSeverityFailures(report: Report): boolean {
+  return report.failed.some((f) => f.severity === "high");
+}

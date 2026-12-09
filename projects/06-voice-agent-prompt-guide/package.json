@@ -1,0 +1,20 @@
+{
+  "name": "voice-agent-prompt-guide",
+  "version": "1.0.0",
+  "description": "Guía de reglas para prompts de agentes de voz (con ejemplos antes/después), plantilla base y un revisor que marca lo que le falta a un prompt. Sin dependencias.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "node scripts/check.ts examples/prompt-con-problemas.md",
+    "check:good": "node scripts/check.ts examples/prompt-base.md"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}
