@@ -13,7 +13,7 @@
     "plan": "node scripts/plan.ts examples/agenda.ics America/Los_Angeles America/Bogota 2026-12-08T13:00:00Z"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.6.11",
     "typescript": "^5.9.0"
   }
 }
