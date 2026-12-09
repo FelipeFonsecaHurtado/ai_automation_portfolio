@@ -1,0 +1,20 @@
+{
+  "name": "automation-audit-guide",
+  "version": "1.0.0",
+  "description": "Guía y herramientas para auditar flujos de automatización: un auditor de flujos n8n exportados y un cruce de citas prometidas contra el calendario. Sin dependencias.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "audit": "node scripts/audit.ts examples/flujo-con-problemas.json",
+    "reconcile": "node scripts/reconcile.ts examples/prometidas.csv examples/calendario.csv"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}

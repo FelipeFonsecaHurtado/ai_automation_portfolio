@@ -1,0 +1,33 @@
+{
+  "name": "Ejemplo: agendar entrevista (con problemas a propósito)",
+  "nodes": [
+    {
+      "name": "Webhook de la llamada",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": { "path": "CAMBIAR_AQUI", "httpMethod": "POST", "responseMode": "responseNode" }
+    },
+    {
+      "name": "Crear reserva",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.calendario-ejemplo.test/v1/reservas",
+        "sendBody": true,
+        "jsonBody": "={{ JSON.stringify({ nombre: $json.nombre, correo: $json.correo, inicio: $json.inicio }) }}"
+      }
+    },
+    {
+      "name": "Actualizar CRM",
+      "type": "n8n-nodes-base.httpRequest",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "method": "PUT",
+        "url": "https://crm-ejemplo.test/api/contactos/123",
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [{ "name": "Authorization", "value": "Bearer token-de-prueba-largo-123456" }] }
+      }
+    }
+  ],
+  "connections": {},
+  "settings": {}
+}

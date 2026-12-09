@@ -1,0 +1,7 @@
+nombre,telefono,correo,hora_prometida
+Persona Uno,+57 300 111 2233,uno@ejemplo.test,2026-12-08T15:00:00-05:00
+Persona Dos,(300) 222-3344,dos@ejemplo.test,2026-12-08T17:30:00-05:00
+Persona Tres,3003334455,tres@ejemplo.test,2026-12-09T09:00:00-05:00
+Persona Tres,3003334455,tres@ejemplo.test,2026-12-09T09:00:00-05:00
+Persona Cuatro,3004445566,cuatro@ejemplo.test,2026-12-07T10:00:00-05:00
+Persona Cinco,,cinco@ejemplo.test,2026-12-10T11:00:00-05:00
