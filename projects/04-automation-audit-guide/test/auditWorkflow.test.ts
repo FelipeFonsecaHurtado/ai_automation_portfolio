@@ -58,8 +58,8 @@ test("detecta llamada HTTP sin reintento", () => {
 test("detecta credenciales escritas en el flujo, también en objetos anidados", () => {
   const samples = [
     "Bearer token-de-prueba-largo-123456",
-    "https://api.ejemplo.test/x?api_key=abcdefgh12345678",
-    "Token token=abcdefgh1234",
+    "https://api.ejemplo.test/x?api_key=CAMBIAR_AQUI_clave",
+    "Token token=CAMBIAR_AQUI_clave",
   ];
   for (const value of samples) {
     const w = structuredClone(healthy);
