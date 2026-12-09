@@ -1,0 +1,96 @@
+{
+  "_comment": "Definición de las 8 herramientas para pegar en tu plataforma de voz. CAMBIAR AQUÍ: la URL base y el secreto. Cada herramienta es un POST síncrono a {BASE_URL}/tools/<name> con la cabecera x-webhook-secret.",
+  "baseUrl": "https://CAMBIAR_AQUI.tu-dominio.example",
+  "headers": { "x-webhook-secret": "CAMBIAR_AQUI" },
+  "timeoutSeconds": 30,
+  "tools": [
+    {
+      "name": "get_clinic_context",
+      "description": "Devuelve la clínica, la fecha de hoy, los doctores y los tipos de cita. Llamar una vez al inicio de la llamada.",
+      "parameters": { "type": "object", "properties": {}, "required": [] }
+    },
+    {
+      "name": "get_doctor_id",
+      "description": "Busca el ID de un doctor a partir del nombre que dijo el paciente.",
+      "parameters": {
+        "type": "object",
+        "properties": { "doctorName": { "type": "string", "description": "Nombre del doctor tal como lo dijo el paciente" } },
+        "required": ["doctorName"]
+      }
+    },
+    {
+      "name": "check_availability",
+      "description": "Horarios libres de un doctor en una fecha. Enviar siempre el ID y el nombre del doctor.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "doctorId": { "type": "string" },
+          "doctorName": { "type": "string" },
+          "date": { "type": "string", "description": "YYYY-MM-DD" }
+        },
+        "required": ["doctorName", "date"]
+      }
+    },
+    {
+      "name": "check_availability_multiple",
+      "description": "Horarios libres de varios doctores en una fecha (por ejemplo, cualquier cardiólogo).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string", "description": "YYYY-MM-DD" },
+          "doctors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": { "doctorId": { "type": "string" }, "doctorName": { "type": "string" } },
+              "required": ["doctorName"]
+            }
+          }
+        },
+        "required": ["date", "doctors"]
+      }
+    },
+    {
+      "name": "find_patient",
+      "description": "Busca un paciente por número de documento.",
+      "parameters": {
+        "type": "object",
+        "properties": { "document": { "type": "string" } },
+        "required": ["document"]
+      }
+    },
+    {
+      "name": "create_patient",
+      "description": "Crea un paciente nuevo. Si ya existe, devuelve su ID.",
+      "parameters": {
+        "type": "object",
+        "properties": { "name": { "type": "string" }, "document": { "type": "string" }, "phone": { "type": "string" } },
+        "required": ["name", "document"]
+      }
+    },
+    {
+      "name": "find_appointment",
+      "description": "Lista las citas de un paciente.",
+      "parameters": {
+        "type": "object",
+        "properties": { "patientId": { "type": "string" } },
+        "required": ["patientId"]
+      }
+    },
+    {
+      "name": "create_appointment",
+      "description": "Agenda la cita. Enviar el ID y el nombre del doctor, y el ID del tipo de cita.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "patientId": { "type": "string" },
+          "doctorId": { "type": "string" },
+          "doctorName": { "type": "string" },
+          "appointmentTypeId": { "type": "string" },
+          "start": { "type": "string", "description": "ISO 8601 con zona horaria, por ejemplo 2026-12-03T10:30:00-05:00" }
+        },
+        "required": ["patientId", "doctorName", "appointmentTypeId", "start"]
+      }
+    }
+  ]
+}

@@ -12,10 +12,10 @@ Prototipos de automatizaciones, agentes de voz con IA e integraciones para atenc
 |---|---|---|---|---|
 | 01 | [Voice callback scheduler](projects/01-voice-callback-scheduler) | Agente de voz · Automatización | TypeScript, n8n | Convierte "llámame mañana por la tarde" en una fecha exacta, en la zona horaria del contacto, y programa la rellamada. 30 tests. |
 | 02 | [Guía de conectores MCP](projects/02-mcp-connectors-guide) | Integración · Guía + plantilla | Python, MCP, FreePBX, Bitrix24, Freshsales | Cómo conectar Claude a un CRM o una central telefónica, paso a paso, con tres ejemplos y una plantilla que corre con una API simulada. ES / EN. 22 tests. |
+| 03 | [Agente de voz para citas médicas](projects/03-medical-appointments-voice-agent) | Agente de voz · Integración | TypeScript | 8 herramientas para agendar citas por teléfono: corrige los IDs que el modelo copia mal, reintenta solo ante 5xx y agenda sin duplicar. Prompt e instructivo ES / EN. 40 tests. |
 
 ## Próximamente
 
-- Agente de voz para agendar citas con herramientas conectadas a una agenda.
 - Guía de auditoría y mantenimiento de flujos de automatización.
 
 ## Cómo está organizado

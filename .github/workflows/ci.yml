@@ -36,6 +36,23 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest
 
+  medical-appointments:
+    name: 03 · medical-appointments-voice-agent
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/03-medical-appointments-voice-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: projects/03-medical-appointments-voice-agent/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
   secrets:
     # Bloquea cualquier commit que traiga una API key, token o contraseña.
     runs-on: ubuntu-latest

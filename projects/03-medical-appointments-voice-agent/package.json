@@ -1,0 +1,20 @@
+{
+  "name": "medical-appointments-voice-agent",
+  "version": "1.0.0",
+  "description": "Herramientas (mid-call tools) para un agente de voz que agenda citas médicas: corrección de IDs mal copiados, reintentos solo ante 5xx y creación idempotente. Sin dependencias.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "demo": "node scripts/demo.ts",
+    "start": "node src/server.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}
