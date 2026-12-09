@@ -11,10 +11,10 @@ Prototipos de automatizaciones, agentes de voz con IA e integraciones para atenc
 | # | Proyecto | Tipo | Stack | Qué resuelve |
 |---|---|---|---|---|
 | 01 | [Voice callback scheduler](projects/01-voice-callback-scheduler) | Agente de voz · Automatización | TypeScript, n8n | Convierte "llámame mañana por la tarde" en una fecha exacta, en la zona horaria del contacto, y programa la rellamada. 30 tests. |
+| 02 | [Guía de conectores MCP](projects/02-mcp-connectors-guide) | Integración · Guía + plantilla | Python, MCP, FreePBX, Bitrix24, Freshsales | Cómo conectar Claude a un CRM o una central telefónica, paso a paso, con tres ejemplos y una plantilla que corre con una API simulada. ES / EN. 22 tests. |
 
 ## Próximamente
 
-- Conectores MCP para FreePBX, Bitrix24 y Freshsales, en repositorios propios.
 - Agente de voz para agendar citas con herramientas conectadas a una agenda.
 - Guía de auditoría y mantenimiento de flujos de automatización.
 
@@ -24,7 +24,7 @@ Prototipos de automatizaciones, agentes de voz con IA e integraciones para atenc
 projects/
 └── NN-nombre-del-proyecto/
     ├── README.md      problema, diagrama, cómo funciona y cómo correrlo
-    ├── docs/          instructivo paso a paso
+    ├── docs/          instructivos y guías paso a paso
     ├── src/ test/     código y tests
     └── n8n/           flujos importables, con los puntos a cambiar marcados "CAMBIAR AQUÍ"
 ```

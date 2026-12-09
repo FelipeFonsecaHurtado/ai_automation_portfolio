@@ -22,6 +22,20 @@ jobs:
       - run: npm run typecheck
       - run: npm test
 
+  mcp-template:
+    name: 02 · mcp-connectors-guide (template)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/02-mcp-connectors-guide/template
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: pytest
+
   secrets:
     # Bloquea cualquier commit que traiga una API key, token o contraseña.
     runs-on: ubuntu-latest

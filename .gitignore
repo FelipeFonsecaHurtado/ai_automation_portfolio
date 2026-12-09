@@ -8,3 +8,10 @@ dist/
 # Exports reales de n8n u otras plataformas: nunca al repo
 exports/
 *.export.json
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
