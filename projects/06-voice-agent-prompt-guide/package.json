@@ -14,7 +14,7 @@
     "check:good": "node scripts/check.ts examples/prompt-base.md"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.6.11",
     "typescript": "^5.9.0"
   }
 }
