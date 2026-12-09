@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="921" height="632" viewBox="0 0 921 632" role="img" aria-label="npm run audit">
+<rect width="921" height="632" rx="10" fill="#0d1117"/>
+<rect width="100%" height="30" rx="10" fill="#161b22"/><rect y="20" width="100%" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="5" fill="#ff5f56"/><circle cx="36" cy="15" r="5" fill="#ffbd2e"/><circle cx="54" cy="15" r="5" fill="#27c93f"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13.5" xml:space="preserve">
+<text x="20" y="56" fill="#79c0ff" font-weight="bold">$ npm run audit</text>
+<text x="20" y="75" fill="#c9d1d9">Ejemplo: agendar entrevista (con problemas a propósito): 7 hallazgo(s)</text>
+<text x="20" y="94" fill="#c9d1d9"></text>
+<text x="20" y="113" fill="#ff7b72">[ALTA] get-con-cuerpo · nodo "Crear reserva"</text>
+<text x="20" y="132" fill="#c9d1d9">  Petición GET con cuerpo. Muchos servicios ignoran el cuerpo en un GET y reciben campos vacíos.</text>
+<text x="20" y="151" fill="#8b949e">  Arreglo: Cambia el método a POST (o pon los datos como parámetros de la URL si la API así lo pide) y …</text>
+<text x="20" y="170" fill="#c9d1d9"></text>
+<text x="20" y="189" fill="#ff7b72">[ALTA] continuar-ante-fallo · nodo "Actualizar CRM"</text>
+<text x="20" y="208" fill="#c9d1d9">  El nodo sigue adelante aunque falle: el error queda escondido y el paso siguiente recibe datos vacíos.</text>
+<text x="20" y="227" fill="#8b949e">  Arreglo: Quita 'continuar ante fallo'. Si necesitas manejar el error, usa la salida de error y respon…</text>
+<text x="20" y="246" fill="#c9d1d9"></text>
+<text x="20" y="265" fill="#ff7b72">[ALTA] credencial-en-el-flujo · nodo "Actualizar CRM"</text>
+<text x="20" y="284" fill="#c9d1d9">  Hay algo que parece una clave o token escrito dentro de los parámetros del nodo. Quien reciba el expo…</text>
+<text x="20" y="303" fill="#8b949e">  Arreglo: Muévelo al gestor de credenciales de la plataforma, revoca la clave que quedó expuesta y gen…</text>
+<text x="20" y="322" fill="#c9d1d9"></text>
+<text x="20" y="341" fill="#ff7b72">[ALTA] webhook-sin-respuesta · nodo "Webhook de la llamada"</text>
+<text x="20" y="360" fill="#c9d1d9">  El webhook espera un nodo 'Respond to Webhook', pero el flujo no tiene ninguno. Quien llama se queda …</text>
+<text x="20" y="379" fill="#8b949e">  Arreglo: Agrega 'Respond to Webhook' en cada rama (éxito y fallo) o cambia el modo de respuesta.</text>
+<text x="20" y="398" fill="#c9d1d9"></text>
+<text x="20" y="417" fill="#e3b341">[MEDIA] sin-reintento · nodo "Crear reserva"</text>
+<text x="20" y="436" fill="#c9d1d9">  Llamada HTTP sin reintento automático.</text>
+<text x="20" y="455" fill="#8b949e">  Arreglo: Activa 'Retry on fail' con 2 o 3 intentos. Solo es seguro si la operación se puede repetir s…</text>
+<text x="20" y="474" fill="#c9d1d9"></text>
+<text x="20" y="493" fill="#e3b341">[MEDIA] sin-reintento · nodo "Actualizar CRM"</text>
+<text x="20" y="512" fill="#c9d1d9">  Llamada HTTP sin reintento automático.</text>
+<text x="20" y="531" fill="#8b949e">  Arreglo: Activa 'Retry on fail' con 2 o 3 intentos. Solo es seguro si la operación se puede repetir s…</text>
+<text x="20" y="550" fill="#c9d1d9"></text>
+<text x="20" y="569" fill="#e3b341">[MEDIA] sin-flujo-de-errores</text>
+<text x="20" y="588" fill="#c9d1d9">  El flujo no tiene un flujo de errores configurado: cuando falla, nadie se entera hasta que alguien se…</text>
+<text x="20" y="607" fill="#8b949e">  Arreglo: Configura un flujo de errores que avise por correo o chat con el nombre del flujo, el nodo y…</text>
+</g></svg>

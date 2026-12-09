@@ -2,6 +2,10 @@
 
 [← Volver al portafolio](../../README.md)
 
+[![CI](https://github.com/FelipeFonsecaHurtado/ai_automation_portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/FelipeFonsecaHurtado/ai_automation_portfolio/actions/workflows/ci.yml) ![licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)
+
+**En una línea:** cómo conectar Claude a un CRM o a una central telefónica, con una plantilla que corre con una API simulada (22 tests).
+
 > Guía basada en implementaciones reales en producción. Los nombres, datos y configuraciones son ficticios.
 
 Un servidor MCP permite que Claude consulte y actualice un sistema de tu empresa (un CRM, una central telefónica) con herramientas que tú defines y con los permisos que tú decides. Esta guía explica, paso a paso, cómo se construye uno, e incluye tres ejemplos de plataformas distintas y una plantilla que corre con una API simulada.

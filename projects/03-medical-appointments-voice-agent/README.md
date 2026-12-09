@@ -2,7 +2,11 @@
 
 [← Volver al portafolio](../../README.md)
 
+[![CI](https://github.com/FelipeFonsecaHurtado/ai_automation_portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/FelipeFonsecaHurtado/ai_automation_portfolio/actions/workflows/ci.yml) ![licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)
+
 > Prototipo basado en implementaciones reales en producción. Los nombres, datos y configuraciones son ficticios.
+
+**En una línea:** 8 herramientas para agendar citas por teléfono que resisten lo que hace un modelo de verdad: IDs mal copiados, errores del servidor y reintentos (48 tests).
 
 Un paciente llama para pedir cita. Hoy lo atiende un operador que busca al paciente, revisa la agenda del doctor y agenda. Este proyecto muestra cómo lo hace un **agente de voz con IA** con 8 herramientas conectadas a la agenda, y sobre todo cómo se hacen **confiables** esas herramientas, que es donde suelen fallar:
 
@@ -48,6 +52,12 @@ flowchart LR
 - **`tools/tool-definitions.json`**: definición de las herramientas para pegar en tu plataforma de voz.
 - **`docs/`**: prompt del agente, instructivo paso a paso y plantilla de registro de cambios, en español e inglés.
 - **48 tests** que cubren cada regla anterior.
+
+## Cómo se ve
+
+![`npm run demo`: un ID mal copiado se corrige y un 409 se trata como «ya existe»](docs/img/demo.svg)
+
+*`npm run demo`: un ID mal copiado se corrige y un 409 se trata como «ya existe».*
 
 ## Probarlo
 

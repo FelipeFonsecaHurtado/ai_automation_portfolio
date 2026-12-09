@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="921" height="537" viewBox="0 0 921 537" role="img" aria-label="npm run check:good">
+<rect width="921" height="537" rx="10" fill="#0d1117"/>
+<rect width="100%" height="30" rx="10" fill="#161b22"/><rect y="20" width="100%" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="5" fill="#ff5f56"/><circle cx="36" cy="15" r="5" fill="#ffbd2e"/><circle cx="54" cy="15" r="5" fill="#27c93f"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13.5" xml:space="preserve">
+<text x="20" y="56" fill="#79c0ff" font-weight="bold">$ npm run check:good</text>
+<text x="20" y="75" fill="#c9d1d9">Puntaje: 100/100 · 975 palabras</text>
+<text x="20" y="94" fill="#c9d1d9"></text>
+<text x="20" y="113" fill="#7ee787">✓ [HIGH] cumple · Si el agente dice «un momento, lo verifico», llama la herramienta en ese mismo turno</text>
+<text x="20" y="132" fill="#7ee787">✓ [HIGH] cumple · «Te transfiero» solo se dice junto con la herramienta de transferencia, y hay plan si…</text>
+<text x="20" y="151" fill="#7ee787">✓ [HIGH] cumple · No se confirma una cita, reserva o registro si la herramienta no respondió con éxito</text>
+<text x="20" y="170" fill="#7ee787">✓ [HIGH] cumple · Hay una regla para cuando una herramienta falla (reintentar máximo 2 veces y luego es…</text>
+<text x="20" y="189" fill="#7ee787">✓ [HIGH] cumple · Los IDs que devuelve una herramienta se copian exactos y no se dicen en voz alta</text>
+<text x="20" y="208" fill="#7ee787">✓ [HIGH] cumple · La fecha y hora actuales salen de una herramienta, no de la memoria del modelo</text>
+<text x="20" y="227" fill="#7ee787">✓ [HIGH] cumple · No deja variables {{doble llave}} (la plataforma solo llena {llave simple})</text>
+<text x="20" y="246" fill="#7ee787">✓ [HIGH] cumple · No contiene instrucciones que contradigan las reglas (confirmar aunque falle la herra…</text>
+<text x="20" y="265" fill="#7ee787">✓ [MEDIUM] cumple · El prompt tiene secciones con título (rol, herramientas, reglas, flujo, escalamient…</text>
+<text x="20" y="284" fill="#7ee787">✓ [MEDIUM] cumple · Hay una sección de pronunciación (teléfonos, correos, fechas, horas, precios)</text>
+<text x="20" y="303" fill="#7ee787">✓ [MEDIUM] cumple · Pide turnos cortos y una sola pregunta por turno</text>
+<text x="20" y="322" fill="#7ee787">✓ [MEDIUM] cumple · No vuelve a preguntar lo que la persona ya dijo</text>
+<text x="20" y="341" fill="#7ee787">✓ [MEDIUM] cumple · Corta los bucles: tras 2 fallos o 2 rechazos escala en vez de repetir</text>
+<text x="20" y="360" fill="#7ee787">✓ [MEDIUM] cumple · No escribe un desfase UTC fijo (cambia con el horario de verano)</text>
+<text x="20" y="379" fill="#7ee787">✓ [MEDIUM] cumple · Cada paso del flujo dice cuándo termina (condición de salida)</text>
+<text x="20" y="398" fill="#7ee787">✓ [MEDIUM] cumple · Define el cierre y cuándo colgar (acción silenciosa, sin hablar después)</text>
+<text x="20" y="417" fill="#7ee787">✓ [MEDIUM] cumple · El escalamiento a una persona considera el horario (qué decir fuera de horario)</text>
+<text x="20" y="436" fill="#7ee787">✓ [LOW] cumple · Define qué hacer con temas fuera de alcance (médicos, legales, ajenos)</text>
+<text x="20" y="455" fill="#7ee787">✓ [LOW] cumple · Prohíbe narrar pasos internos («voy a usar la herramienta…»)</text>
+<text x="20" y="474" fill="#7ee787">✓ [LOW] cumple · Longitud razonable (más de ~3.500 palabras el modelo pierde el foco)</text>
+<text x="20" y="493" fill="#c9d1d9"></text>
+<text x="20" y="512" fill="#c9d1d9">Sin pendientes.</text>
+</g></svg>

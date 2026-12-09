@@ -11,7 +11,8 @@
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "check": "node scripts/check.ts examples/prompt-con-problemas.md",
-    "check:good": "node scripts/check.ts examples/prompt-base.md"
+    "check:good": "node scripts/check.ts examples/prompt-base.md",
+    "build:web": "node scripts/build-web.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Regenera las capturas de terminal de los README ejecutando los comandos de verdad.
+# Uso (desde la raíz del repo, después de `npm install` en cada proyecto):  bash tools/make-screenshots.sh
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+shot() { # <proyecto> <nombre> <comando npm> <texto mostrado>
+  local dir="$ROOT/projects/$1"
+  mkdir -p "$dir/docs/img"
+  (cd "$dir" && { eval "$3" 2>&1 || true; }) | python3 "$ROOT/tools/terminal_svg.py" "$dir/docs/img/$2.svg" "$4"
+}
+
+shot 01-voice-callback-scheduler demo "npm run -s demo" "npm run demo"
+shot 03-medical-appointments-voice-agent demo "npm run -s demo" "npm run demo"
+shot 04-automation-audit-guide audit "npm run -s audit" "npm run audit"
+shot 04-automation-audit-guide reconcile "npm run -s reconcile" "npm run reconcile"
+shot 05-interview-scheduling-voice-agent plan "npm run -s plan" "npm run plan"
+shot 06-voice-agent-prompt-guide check "npm run -s check" "npm run check"
+shot 06-voice-agent-prompt-guide check-good "npm run -s check:good" "npm run check:good"
+echo "Capturas generadas."

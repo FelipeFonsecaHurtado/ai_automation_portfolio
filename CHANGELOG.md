@@ -1,0 +1,26 @@
+# Registro de cambios / Changelog
+
+Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones: [SemVer](https://semver.org/lang/es/).
+
+## [1.0.0] · 2026-12-09
+
+Primera versión etiquetada del portafolio: 6 proyectos, 194 pruebas automáticas, CI con escaneo de secretos.
+*First tagged release: 6 projects, 194 automated tests, CI with secret scanning.*
+
+### Proyectos / Projects
+- **01** Voice callback scheduler: de «llámame mañana por la tarde» a una fecha exacta con zona horaria (35 tests).
+- **02** Guía de conectores MCP (ES/EN) y plantilla ejecutable (22 tests).
+- **03** Agente de voz para citas médicas: 8 herramientas, corrección de IDs, reintentos y agenda idempotente; flujo n8n (48 tests).
+- **04** Auditoría de flujos de automatización: guía, auditor de flujos n8n y cruce de citas prometidas contra el calendario (26 tests).
+- **05** Agendamiento de entrevistas con agente de voz: reserva con respuesta real y llamada a la hora de la cita (45 tests).
+- **06** Guía de prompts para agentes de voz y revisor de prompts, también en el navegador (18 tests).
+
+### Corregido tras la auditoría / Fixed after the audit
+- Una fecha imposible (31 de febrero) ya no se convierte en silencio en otra fecha; la hora que no existe en el salto de primavera pasa a la siguiente (2:30 → 3:30) y la repetida de otoño toma la primera (01 y 05).
+- El revisor de prompts marca instrucciones que contradicen las reglas («di que quedó agendada aunque la herramienta falle»).
+- CI con permisos mínimos, acciones fijadas por versión exacta y Dependabot (solo menores y parches).
+
+### Agregado / Added
+- Página web del revisor de prompts (`docs/prompt-checker/`), con versión ES/EN.
+- Capturas de la salida real de cada proyecto en los README (`npm run`…; regenerables con `tools/make-screenshots.sh`).
+- Tabla de proyectos en inglés en el README raíz e insignia de CI.

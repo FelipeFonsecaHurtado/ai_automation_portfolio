@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisor de prompts para agentes de voz · Voice-agent prompt checker</title>
+<meta name="description" content="Pega el prompt de tu agente de voz y mira qué le falta: 20 reglas, en tu navegador, sin enviar nada. / Paste your voice agent prompt and see what it is missing: 20 rules, in your browser, nothing is sent.">
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1c1d1f; --mute:#62666d; --line:#e3e3df; --ok:#1a7f4b; --bad:#c0392b; --med:#b7791f; --low:#6b7280; --accent:#2457d6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141517; --card:#1d1f22; --ink:#ececec; --mute:#9aa0a8; --line:#2c2f34; --ok:#4cc38a; --bad:#ff7b6b; --med:#e7b04a; --low:#9aa0a8; --accent:#7ba2ff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color:var(--mute); margin:0; max-width: 62ch; }
+  .lang { display:flex; gap:4px; }
+  button { font:inherit; cursor:pointer; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:6px 12px; border-radius:8px; }
+  button:hover { border-color:var(--accent); }
+  button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-top:20px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .toolbar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; align-items:center; }
+  .toolbar span { color:var(--mute); font-size:.9rem; }
+  textarea { width:100%; min-height:420px; resize:vertical; font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; background:transparent; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px; }
+  textarea:focus { outline:2px solid var(--accent); outline-offset: -1px; }
+  .score { display:flex; align-items:baseline; gap:10px; margin-bottom:6px; }
+  .score b { font-size:2.6rem; line-height:1; letter-spacing:-0.02em; }
+  .score span { color:var(--mute); }
+  .bar { height:8px; background:var(--line); border-radius:99px; overflow:hidden; margin-bottom:14px; }
+  .bar i { display:block; height:100%; background:var(--ok); transition: width .25s; }
+  ul { list-style:none; padding:0; margin:0; }
+  li { padding:10px 0; border-top:1px solid var(--line); }
+  li:first-child { border-top:0; }
+  .row { display:flex; gap:10px; align-items:flex-start; }
+  .mark { font-weight:700; width:1.2em; flex:none; }
+  .pass .mark { color:var(--ok); } .fail .mark { color:var(--bad); }
+  .tag { font-size:.7rem; font-weight:700; letter-spacing:.04em; padding:1px 6px; border-radius:6px; border:1px solid currentColor; margin-right:6px; vertical-align:1px; }
+  .high { color:var(--bad); } .medium { color:var(--med); } .low { color:var(--low); }
+  .fix { margin:6px 0 0 calc(1.2em + 10px); color:var(--mute); font-size:.92rem; }
+  .ev { margin:6px 0 0 calc(1.2em + 10px); font:12.5px ui-monospace,Menlo,Consolas,monospace; color:var(--bad); }
+  .pass .title { color:var(--mute); }
+  details { margin-top:12px; } summary { cursor:pointer; color:var(--mute); }
+  footer { margin-top:28px; color:var(--mute); font-size:.9rem; }
+  footer a { color:var(--accent); }
+  .note { margin-top:14px; padding:10px 12px; border-left:3px solid var(--accent); background:var(--card); border-radius:0 8px 8px 0; color:var(--mute); font-size:.92rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1 id="t-title"></h1>
+      <p class="sub" id="t-sub"></p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-es" aria-pressed="true">ES</button>
+      <button id="lang-en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="toolbar">
+        <span id="t-load"></span>
+        <button id="ex-bad"></button>
+        <button id="ex-es"></button>
+        <button id="ex-en"></button>
+        <button id="clear"></button>
+      </div>
+      <textarea id="prompt" spellcheck="false" aria-label="Prompt"></textarea>
+    </section>
+    <section class="panel" aria-live="polite">
+      <div class="score"><b id="score">–</b><span id="words"></span></div>
+      <div class="bar"><i id="bar" style="width:0"></i></div>
+      <ul id="list"></ul>
+      <div class="note" id="t-note"></div>
+    </section>
+  </div>
+
+  <footer id="t-foot"></footer>
+</main>
+
+<script type="module">
+import { checkPrompt } from "./checkPrompt.js";
+import { EXAMPLES } from "./examples.js";
+
+const T = {
+  es: {
+    title: "Revisor de prompts para agentes de voz",
+    sub: "Pega el prompt de tu agente y mira qué le falta. 20 reglas sacadas de fallos reales en llamadas. Todo corre en tu navegador: el texto no se envía a ningún lado.",
+    load: "Probar con:", bad: "Un prompt con problemas", es: "Plantilla base (ES)", en: "Plantilla base (EN)", clear: "Borrar",
+    placeholder: "Pega aquí el prompt de tu agente de voz…",
+    sev: { high: "ALTA", medium: "MEDIA", low: "BAJA" }, words: "palabras", empty: "Pega un prompt para empezar.", ok: "cumple", missing: "falta", found: "Encontré", fix: "Cómo arreglarlo",
+    note: "El revisor busca la presencia de cada idea (en español o inglés) y algunas frases peligrosas. No juzga si está bien escrito: sirve para no olvidar cosas, no para reemplazar las llamadas de prueba.",
+    foot: 'Parte del <a href="https://github.com/FelipeFonsecaHurtado/ai_automation_portfolio/tree/main/projects/06-voice-agent-prompt-guide">proyecto 06 del portafolio</a> · <a href="https://github.com/FelipeFonsecaHurtado/ai_automation_portfolio/blob/main/projects/06-voice-agent-prompt-guide/docs/es/01-reglas-con-ejemplos.md">guía de reglas con ejemplos</a> · código abierto (MIT)',
+  },
+  en: {
+    title: "Voice-agent prompt checker",
+    sub: "Paste your agent's prompt and see what it is missing. 20 rules taken from real call failures. It all runs in your browser: your text is never sent anywhere.",
+    load: "Try with:", bad: "A prompt with problems", es: "Base template (ES)", en: "Base template (EN)", clear: "Clear",
+    placeholder: "Paste your voice agent prompt here…",
+    sev: { high: "HIGH", medium: "MEDIUM", low: "LOW" }, words: "words", empty: "Paste a prompt to start.", ok: "ok", missing: "missing", found: "Found", fix: "How to fix",
+    note: "The checker looks for the presence of each idea (in Spanish or English) and some dangerous phrases. It doesn't judge how well it is written: it helps you not forget things, it doesn't replace test calls.",
+    foot: 'Part of <a href="https://github.com/FelipeFonsecaHurtado/ai_automation_portfolio/tree/main/projects/06-voice-agent-prompt-guide">project 06 of the portfolio</a> · <a href="https://github.com/FelipeFonsecaHurtado/ai_automation_portfolio/blob/main/projects/06-voice-agent-prompt-guide/docs/en/01-rules-with-examples.md">rules guide with examples</a> · open source (MIT)',
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+let lang = (navigator.language || "es").toLowerCase().startsWith("en") ? "en" : "es";
+const ta = $("prompt");
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function render() {
+  const t = T[lang];
+  const text = ta.value;
+  $("list").replaceChildren();
+  if (!text.trim()) {
+    $("score").textContent = "–"; $("words").textContent = t.empty; $("bar").style.width = "0";
+    return;
+  }
+  const r = checkPrompt(text, lang);
+  $("score").textContent = r.score;
+  $("words").textContent = `/ 100 · ${r.words} ${t.words}`;
+  const bar = $("bar");
+  bar.style.width = r.score + "%";
+  bar.style.background = r.score >= 85 ? "var(--ok)" : r.score >= 50 ? "var(--med)" : "var(--bad)";
+  const order = { high: 0, medium: 1, low: 2 };
+  const items = [...r.findings].sort((a, b) => Number(a.passed) - Number(b.passed) || order[a.severity] - order[b.severity]);
+  for (const f of items) {
+    const li = el("li", f.passed ? "pass" : "fail");
+    const row = el("div", "row");
+    row.append(el("span", "mark", f.passed ? "✓" : "✗"));
+    const body = el("div");
+    const title = el("div", "title");
+    title.append(el("span", `tag ${f.severity}`, t.sev[f.severity]), document.createTextNode(f.title));
+    body.append(title);
+    row.append(body);
+    li.append(row);
+    for (const e of f.evidence) li.append(el("div", "ev", `${t.found}: «${e.trim()}»`));
+    if (!f.passed) li.append(el("div", "fix", `${t.fix}: ${f.fix}`));
+    $("list").append(li);
+  }
+}
+
+function applyLang() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  $("t-title").textContent = t.title; $("t-sub").textContent = t.sub; $("t-load").textContent = t.load;
+  $("ex-bad").textContent = t.bad; $("ex-es").textContent = t.es; $("ex-en").textContent = t.en; $("clear").textContent = t.clear;
+  $("t-note").textContent = t.note; $("t-foot").innerHTML = t.foot; ta.placeholder = t.placeholder;
+  $("lang-es").setAttribute("aria-pressed", lang === "es"); $("lang-en").setAttribute("aria-pressed", lang === "en");
+  render();
+}
+
+$("lang-es").onclick = () => { lang = "es"; applyLang(); };
+$("lang-en").onclick = () => { lang = "en"; applyLang(); };
+$("ex-bad").onclick = () => { ta.value = EXAMPLES["con-problemas"]; render(); };
+$("ex-es").onclick = () => { ta.value = EXAMPLES["base-es"]; render(); };
+$("ex-en").onclick = () => { ta.value = EXAMPLES["base-en"]; render(); };
+$("clear").onclick = () => { ta.value = ""; render(); ta.focus(); };
+ta.addEventListener("input", render);
+ta.value = EXAMPLES["con-problemas"];
+applyLang();
+</script>
+</body>
+</html>

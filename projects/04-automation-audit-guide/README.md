@@ -2,7 +2,11 @@
 
 [← Volver al portafolio](../../README.md)
 
+[![CI](https://github.com/FelipeFonsecaHurtado/ai_automation_portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/FelipeFonsecaHurtado/ai_automation_portfolio/actions/workflows/ci.yml) ![licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)
+
 > Prototipo basado en implementaciones reales en producción. Los nombres, datos y configuraciones son ficticios.
+
+**En una línea:** un método y dos herramientas para encontrar lo que falla en silencio en tus flujos y en tus citas prometidas (26 tests).
 
 Una automatización no se termina cuando se publica. Con el tiempo se vencen conexiones, los proveedores cambian, aparecen casos que nadie pensó y, lo peor, **algunos errores no hacen ruido**: el agente le dice a la persona que su cita quedó confirmada mientras el sistema falló por detrás.
 
@@ -27,6 +31,16 @@ flowchart LR
     F[Auditor estático<br/>auditWorkflow] --> B
     G[Cruce con el calendario<br/>reconcile] --> C
 ```
+
+## Cómo se ve
+
+![`npm run audit`: el auditor sobre un flujo con problemas a propósito](docs/img/audit.svg)
+
+*`npm run audit`: el auditor sobre un flujo con problemas a propósito.*
+
+![`npm run reconcile`: a quién hay que llamar porque su cita no aparece en el calendario](docs/img/reconcile.svg)
+
+*`npm run reconcile`: a quién hay que llamar porque su cita no aparece en el calendario.*
 
 ## Probarlo
 

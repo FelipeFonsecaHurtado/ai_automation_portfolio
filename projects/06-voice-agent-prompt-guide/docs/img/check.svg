@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="921" height="670" viewBox="0 0 921 670" role="img" aria-label="npm run check">
+<rect width="921" height="670" rx="10" fill="#0d1117"/>
+<rect width="100%" height="30" rx="10" fill="#161b22"/><rect y="20" width="100%" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="5" fill="#ff5f56"/><circle cx="36" cy="15" r="5" fill="#ffbd2e"/><circle cx="54" cy="15" r="5" fill="#27c93f"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13.5" xml:space="preserve">
+<text x="20" y="56" fill="#79c0ff" font-weight="bold">$ npm run check</text>
+<text x="20" y="75" fill="#c9d1d9">Puntaje: 2/100 · 101 palabras</text>
+<text x="20" y="94" fill="#c9d1d9"></text>
+<text x="20" y="113" fill="#ff7b72">✗ [HIGH] FALTA · Si el agente dice «un momento, lo verifico», llama la herramienta en ese mismo turno</text>
+<text x="20" y="132" fill="#8b949e">    Cómo arreglarlo: Agrega: «Si anuncias una acción, ejecuta la herramienta en el mismo turno. Si no v…</text>
+<text x="20" y="151" fill="#ff7b72">✗ [HIGH] FALTA · «Te transfiero» solo se dice junto con la herramienta de transferencia, y hay plan si …</text>
+<text x="20" y="170" fill="#8b949e">    Cómo arreglarlo: Agrega: «Nunca digas que transfieres sin ejecutar la herramienta en ese turno. Si …</text>
+<text x="20" y="189" fill="#ff7b72">✗ [HIGH] FALTA · No se confirma una cita, reserva o registro si la herramienta no respondió con éxito</text>
+<text x="20" y="208" fill="#8b949e">    Cómo arreglarlo: Agrega: «Nunca digas que quedó agendado/registrado si la herramienta no devolvió é…</text>
+<text x="20" y="227" fill="#ff7b72">✗ [HIGH] FALTA · Hay una regla para cuando una herramienta falla (reintentar máximo 2 veces y luego esc…</text>
+<text x="20" y="246" fill="#8b949e">    Cómo arreglarlo: Agrega: «Si una herramienta falla, reintenta una vez sin narrarlo; si falla dos ve…</text>
+<text x="20" y="265" fill="#ff7b72">✗ [HIGH] FALTA · Los IDs que devuelve una herramienta se copian exactos y no se dicen en voz alta</text>
+<text x="20" y="284" fill="#8b949e">    Cómo arreglarlo: Agrega: «Copia los IDs exactamente como los devolvió la herramienta (sin cambiar n…</text>
+<text x="20" y="303" fill="#ff7b72">✗ [HIGH] FALTA · La fecha y hora actuales salen de una herramienta, no de la memoria del modelo</text>
+<text x="20" y="322" fill="#8b949e">    Cómo arreglarlo: Agrega una herramienta de hora actual (por ejemplo get_current_time) y la regla «a…</text>
+<text x="20" y="341" fill="#ff7b72">✗ [HIGH] FALTA · No deja variables {{doble llave}} (la plataforma solo llena {llave simple})</text>
+<text x="20" y="360" fill="#8b949e">    Cómo arreglarlo: Cambia {{variable}} por {variable}. Las de doble llave llegan como «NOT SET» y el …</text>
+<text x="20" y="379" fill="#ff7b72">✗ [HIGH] FALTA · No contiene instrucciones que contradigan las reglas (confirmar aunque falle la herram…</text>
+<text x="20" y="398" fill="#8b949e">    Encontré: «respondele lo mejor que puedas»</text>
+<text x="20" y="417" fill="#8b949e">    Encontré: «dile "te transfiero" y espera»</text>
+<text x="20" y="436" fill="#8b949e">    Cómo arreglarlo: Borra o invierte la frase marcada. Una sola línea como «di que quedó agendada aunq…</text>
+<text x="20" y="455" fill="#ff7b72">✗ [MEDIUM] FALTA · El prompt tiene secciones con título (rol, herramientas, reglas, flujo, escalamiento)</text>
+<text x="20" y="474" fill="#8b949e">    Cómo arreglarlo: Ordénalo en secciones con título: Rol y objetivo, Tono, Contexto, Pronunciaciones,…</text>
+<text x="20" y="493" fill="#ff7b72">✗ [MEDIUM] FALTA · Hay una sección de pronunciación (teléfonos, correos, fechas, horas, precios)</text>
+<text x="20" y="512" fill="#8b949e">    Cómo arreglarlo: Agrega «Pronunciaciones» con ejemplos de entrada → salida: teléfonos en grupos, «@…</text>
+<text x="20" y="531" fill="#ff7b72">✗ [MEDIUM] FALTA · Pide turnos cortos y una sola pregunta por turno</text>
+<text x="20" y="550" fill="#8b949e">    Cómo arreglarlo: Agrega: «1 o 2 frases cortas por turno. Una sola pregunta por turno.» Por teléfono…</text>
+<text x="20" y="569" fill="#ff7b72">✗ [MEDIUM] FALTA · No vuelve a preguntar lo que la persona ya dijo</text>
+<text x="20" y="588" fill="#8b949e">    Cómo arreglarlo: Agrega: «Extrae de cada frase todo lo que la persona ya dio y no se lo vuelvas a p…</text>
+<text x="20" y="607" fill="#ff7b72">✗ [MEDIUM] FALTA · Corta los bucles: tras 2 fallos o 2 rechazos escala en vez de repetir</text>
+<text x="20" y="626" fill="#8b949e">    Cómo arreglarlo: Agrega: «Si una búsqueda falla dos veces o la persona rechaza dos veces lo que ofr…</text>
+<text x="20" y="645" fill="#8b949e">… (13 líneas más)</text>
+</g></svg>

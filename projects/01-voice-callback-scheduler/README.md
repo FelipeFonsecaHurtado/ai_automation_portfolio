@@ -2,7 +2,11 @@
 
 [← Volver al portafolio](../../README.md)
 
+[![CI](https://github.com/FelipeFonsecaHurtado/ai_automation_portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/FelipeFonsecaHurtado/ai_automation_portfolio/actions/workflows/ci.yml) ![licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)
+
 > Prototipo basado en implementaciones reales en producción. Los nombres, datos y configuraciones son ficticios.
+
+**En una línea:** convierte «llámame mañana por la tarde» en una fecha exacta en la zona horaria del contacto, también cuando cambia la hora (35 tests).
 
 Cuando un agente de voz con IA llama a alguien y esa persona responde "llámame mañana en la mañana", la plataforma suele guardar la frase tal cual. Un flujo de automatización no puede esperar hasta "tomorrow morning": necesita una fecha exacta, en la zona horaria correcta y dentro del horario en que se permite llamar.
 
@@ -35,6 +39,12 @@ La función aplica estas reglas en orden:
 5. **Plan B.** Si la frase no se entiende ("call me whenever"), la rellamada queda 2 horas después.
 
 Cada ajuste queda registrado en `adjustments`, para que en el log se vea por qué la llamada salió a esa hora.
+
+## Cómo se ve
+
+![`npm run demo`: «tomorrow morning» → fecha exacta con zona horaria](docs/img/demo.svg)
+
+*`npm run demo`: «tomorrow morning» → fecha exacta con zona horaria.*
 
 ## Ejemplos
 

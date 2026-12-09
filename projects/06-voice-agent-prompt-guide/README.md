@@ -2,11 +2,15 @@
 
 [← Volver al portafolio](../../README.md)
 
+[![CI](https://github.com/FelipeFonsecaHurtado/ai_automation_portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/FelipeFonsecaHurtado/ai_automation_portfolio/actions/workflows/ci.yml) ![licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)
+
 > Prototipo basado en implementaciones reales en producción. Los nombres, datos y configuraciones son ficticios; ningún prompt de un cliente está copiado: las reglas están redactadas de nuevo.
+
+**En una línea:** las reglas que más llamadas arreglan, con ejemplos antes/después, y un revisor que marca lo que le falta a tu prompt. **[Pruébalo en el navegador →](https://felipefonsecahurtado.github.io/ai_automation_portfolio/prompt-checker/)**
 
 Un agente de voz falla casi siempre por lo que el prompt **no dice**: no dice qué hacer cuando una herramienta falla, no dice que copie los IDs tal cual, no dice cómo pronunciar un correo. Este proyecto junta las reglas que más llamadas han arreglado, cada una con su ejemplo antes / después, una plantilla base lista para adaptar y un **revisor** que lee un prompt y marca lo que le falta.
 
-*English summary: a guide of proven rules for voice-agent prompts (each with a before/after example tied to a real failure mode), a base prompt template with the rules applied (pronunciations, tools, exit conditions, escalation) and a zero-dependency checker that reads a prompt and flags what is missing: no rule for tool failures, no "copy IDs exactly", unfilled {{variables}}, hard-coded UTC offsets, no business-hours escalation. Docs in Spanish and English, 16 tests.*
+*English summary: a guide of proven rules for voice-agent prompts (each with a before/after example tied to a real failure mode), a base prompt template with the rules applied (pronunciations, tools, exit conditions, escalation) and a zero-dependency checker that reads a prompt and flags what is missing: no rule for tool failures, no "copy IDs exactly", unfilled {{variables}}, hard-coded UTC offsets, no business-hours escalation. Docs in Spanish and English, 18 tests.*
 
 ## Cómo funciona
 
@@ -28,13 +32,27 @@ flowchart LR
 - **`src/rules.ts`**: las 20 reglas del revisor, cada una con su gravedad, el texto en español e inglés y cómo arreglarla.
 - **`src/checkPrompt.ts`**: `checkPrompt` (informe y puntaje) y `formatReport`.
 - **`scripts/check.ts`**: línea de comandos; termina con código 1 si falta algo grave (sirve en CI).
-- **16 tests**.
+- **18 tests**.
+
+## Cómo se ve
+
+![`npm run check`: un prompt de primera versión, con lo que le falta y cómo arreglarlo](docs/img/check.svg)
+
+*`npm run check`: un prompt de primera versión, con lo que le falta y cómo arreglarlo.*
+
+![`npm run check:good`: la plantilla base cumple todas las reglas](docs/img/check-good.svg)
+
+*`npm run check:good`: la plantilla base cumple todas las reglas.*
+
+![La misma revisión en el navegador, sin instalar nada](docs/img/prompt-checker-web.png)
+
+*La misma revisión en el navegador, sin instalar nada.*
 
 ## Probarlo
 
 ```bash
 npm install
-npm test                 # 16 tests
+npm test                 # 18 tests
 npm run check            # revisa el prompt con problemas: puntaje bajo y lista de pendientes
 npm run check:good       # revisa la plantilla base: 100/100
 node scripts/check.ts mi-prompt.md        # tu prompt, en español

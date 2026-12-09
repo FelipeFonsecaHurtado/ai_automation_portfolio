@@ -2,7 +2,11 @@
 
 [← Volver al portafolio](../../README.md)
 
+[![CI](https://github.com/FelipeFonsecaHurtado/ai_automation_portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/FelipeFonsecaHurtado/ai_automation_portfolio/actions/workflows/ci.yml) ![licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)
+
 > Prototipo basado en implementaciones reales en producción. Los nombres, datos y configuraciones son ficticios.
+
+**En una línea:** reserva con la respuesta real del calendario y llama al candidato justo a la hora de su cita, en su zona horaria (45 tests).
 
 Un proceso de selección con agente de voz tiene dos momentos delicados, y los dos fallan en silencio si no se diseñan con cuidado:
 
@@ -44,6 +48,12 @@ flowchart TD
 - **`docs/`**: guía de diseño y prompts, en español e inglés.
 - **Fechas imposibles y cambios de hora:** un evento con fecha inexistente queda «sin hora» y se omite con su motivo, no se mueve a otro día; una hora que no existe en el salto de primavera (2:30) se corre a la 3:30; una que ocurre dos veces en otoño toma la primera.
 - **45 tests**.
+
+## Cómo se ve
+
+![`npm run plan`: qué llamadas programar y cuáles omitir, con el motivo](docs/img/plan.svg)
+
+*`npm run plan`: qué llamadas programar y cuáles omitir, con el motivo.*
 
 ## Probarlo
 

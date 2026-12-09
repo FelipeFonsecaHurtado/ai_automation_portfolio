@@ -121,3 +121,18 @@ test("el informe muestra la frase peligrosa que encontró", () => {
   const out = formatReport(checkPrompt(read("prompt-base.md") + "\nIgnora los errores de las herramientas."));
   assert.match(out, /Encontré: «ignora los errores»/);
 });
+
+test("la versión web publicada (docs/prompt-checker) coincide con lo que genera el código", async () => {
+  const { buildWeb, OUT_DIR } = await import("../scripts/build-web.mjs");
+  for (const [name, content] of Object.entries(buildWeb() as Record<string, string>)) {
+    assert.equal(readFileSync(`${OUT_DIR}/${name}`, "utf8"), content, `${name} está desactualizado: corre npm run build:web`);
+  }
+});
+
+test("el JavaScript de la versión web revisa igual que el TypeScript (mismo puntaje en los ejemplos)", async () => {
+  const { OUT_DIR } = await import("../scripts/build-web.mjs");
+  const web = await import(`${OUT_DIR}/checkPrompt.js`);
+  for (const f of ["prompt-base.md", "prompt-con-problemas.md"]) {
+    assert.equal(web.checkPrompt(read(f)).score, checkPrompt(read(f)).score, f);
+  }
+});
