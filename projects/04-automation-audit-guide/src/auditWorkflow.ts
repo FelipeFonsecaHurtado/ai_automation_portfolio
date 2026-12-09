@@ -62,7 +62,8 @@ export function auditWorkflow(workflow: N8nWorkflow): Finding[] {
     const params = node.parameters ?? {};
 
     // 1. Continuar ante fallo: oculta el error y deja al flujo siguiente sin datos.
-    if (node.onError === "continueRegularOutput" || node.onError === "continueErrorOutput" || node.continueOnFail === true) {
+    // "continueErrorOutput" (usar la salida de error) NO se marca: es la forma correcta de manejar el fallo.
+    if (node.onError === "continueRegularOutput" || node.continueOnFail === true) {
       add({
         rule: "continuar-ante-fallo",
         severity: "alta",

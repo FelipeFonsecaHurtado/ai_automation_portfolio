@@ -10,7 +10,7 @@ Un paciente llama para pedir cita. Hoy lo atiende un operador que busca al pacie
 - Los proveedores fallan a veces. Aquí **solo se reintenta ante errores 5xx**, y **agendar es idempotente**, así que reintentar nunca duplica la cita.
 - Un **409 al crear un paciente** no siempre es un error: puede ser que la primera creación sí se aplicó. Se trata como "ya existe".
 
-*English summary: mid-call tools for an AI voice agent that books medical appointments. 8 webhook tools, ID repair for UUIDs the LLM copies wrong, retries only on 5xx, idempotent booking, 409-as-"already exists" handling. Zero runtime dependencies, 40 tests, runs against an in-memory fake scheduling API. Docs in Spanish and English.*
+*English summary: mid-call tools for an AI voice agent that books medical appointments. 8 webhook tools, ID repair for UUIDs the LLM copies wrong, retries only on 5xx, idempotent booking, 409-as-"already exists" handling. Zero runtime dependencies, 48 tests, runs against an in-memory fake scheduling API. Docs in Spanish and English.*
 
 ## Cómo funciona
 
@@ -44,15 +44,16 @@ flowchart LR
 - **`src/server.ts`**: webhook HTTP con secreto compartido, sin dependencias.
 - **`src/fakeProvider.ts`**: agenda simulada en memoria que permite inyectar fallas (incluida la peor: "se aplicó y aun así dio error").
 - **`src/httpProvider.ts`**: cliente de ejemplo para una API REST real, con los puntos a cambiar marcados `CAMBIAR AQUÍ`.
+- **`n8n/create-appointment.workflow.json`**: la misma herramienta `create_appointment` como flujo n8n importable, generado desde el código (`npm run build`).
 - **`tools/tool-definitions.json`**: definición de las herramientas para pegar en tu plataforma de voz.
 - **`docs/`**: prompt del agente, instructivo paso a paso y plantilla de registro de cambios, en español e inglés.
-- **40 tests** que cubren cada regla anterior.
+- **48 tests** que cubren cada regla anterior.
 
 ## Probarlo
 
 ```bash
 npm install
-npm test            # 40 tests
+npm test            # 48 tests
 npm run demo        # simula una llamada con errores típicos
 ```
 
@@ -73,3 +74,4 @@ curl -X POST localhost:8080/tools/get_doctor_id \
 | [Prompt del agente](docs/es/01-prompt-del-agente.md) | [Agent prompt](docs/en/01-agent-prompt.md) |
 | [Instructivo paso a paso](docs/es/02-instructivo.md) | [Step-by-step guide](docs/en/02-guide.md) |
 | [Registro de cambios (plantilla)](docs/es/03-registro-de-cambios.md) | [Change log (template)](docs/en/03-change-log.md) |
+| [Flujo n8n](docs/es/04-flujo-n8n.md) | [n8n flow](docs/en/04-n8n-flow.md) |

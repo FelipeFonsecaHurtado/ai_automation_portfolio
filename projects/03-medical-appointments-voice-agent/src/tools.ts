@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { resolveAppointmentType, resolveDoctor } from "./idRepair.ts";
+import { resolveDoctor } from "./idRepair.ts";
+import { prepareAppointment } from "./prepareAppointment.ts";
 import { withRetry, type RetryOptions } from "./retry.ts";
 import { ProviderError, type SchedulingProvider, type ToolResult } from "./types.ts";
 
@@ -172,36 +173,24 @@ export async function findAppointment(ctx: ToolContext, input: Input): Promise<T
  *  - Si no hay una única respuesta, no adivina: devuelve el motivo y transfiere.
  */
 export async function createAppointment(ctx: ToolContext, input: Input): Promise<ToolResult> {
-  const patientId = str(input.patientId);
-  const start = str(input.start);
-  if (!patientId || !start || Number.isNaN(Date.parse(start))) {
-    return { ok: false, code: "FALTAN_DATOS", message: "Se necesitan patientId y start (ISO 8601 con zona horaria)" };
-  }
   try {
     const [doctors, types] = await Promise.all([ctx.provider.listDoctors(), ctx.provider.listAppointmentTypes()]);
-    const corrections: string[] = [];
+    const prepared = prepareAppointment(
+      {
+        patientId: str(input.patientId),
+        doctorId: str(input.doctorId),
+        doctorName: str(input.doctorName),
+        appointmentTypeId: str(input.appointmentTypeId),
+        start: str(input.start),
+      },
+      doctors,
+      types,
+      ctx.newId ?? randomUUID,
+    );
+    if (!prepared.ok) return prepared.result;
 
-    const doctor = resolveDoctor(doctors, { id: str(input.doctorId), name: str(input.doctorName) });
-    if (!doctor.ok) {
-      return { ok: false, code: doctor.reason === "ambiguous" ? "DOCTOR_AMBIGUO" : "DOCTOR_NO_ENCONTRADO", message: doctor.note, ...NEEDS_HUMAN };
-    }
-    if (doctor.method !== "exact") corrections.push(doctor.note);
-
-    const type = resolveAppointmentType(types, str(input.appointmentTypeId));
-    if (!type.ok) {
-      return { ok: false, code: type.reason === "ambiguous" ? "TIPO_CITA_AMBIGUO" : "TIPO_CITA_NO_ENCONTRADO", message: type.note, corrections, ...NEEDS_HUMAN };
-    }
-    if (type.method !== "exact") corrections.push(type.note);
-
-    const appointmentId = (ctx.newId ?? randomUUID)();
-    const appointment = {
-      id: appointmentId,
-      patientId,
-      doctorId: doctor.value.id,
-      appointmentTypeId: type.value.id,
-      start,
-    };
-    const saved = await withRetry(() => ctx.provider.upsertAppointment(appointment), {
+    const corrections = [...prepared.corrections];
+    const saved = await withRetry(() => ctx.provider.upsertAppointment(prepared.appointment), {
       ...ctx.retry,
       onRetry: (error, attempt) => {
         corrections.push(`Reintento ${attempt} tras error ${error.status} del proveedor`);
@@ -212,9 +201,9 @@ export async function createAppointment(ctx: ToolContext, input: Input): Promise
       ok: true,
       data: {
         appointmentId: saved.id,
-        doctorName: doctor.value.name,
-        appointmentType: type.value.name,
-        durationMinutes: type.value.durationMinutes,
+        doctorName: prepared.doctorName,
+        appointmentType: prepared.appointmentType,
+        durationMinutes: prepared.durationMinutes,
         start: saved.start,
       },
       corrections,

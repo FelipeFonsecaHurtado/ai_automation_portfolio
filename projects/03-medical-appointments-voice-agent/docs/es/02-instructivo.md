@@ -14,7 +14,7 @@ Tiempo aproximado: 1 a 2 horas con una agenda que tenga API REST.
 npm install && npm test && npm run demo
 ```
 
-Si los 40 tests pasan, el entorno está bien. La demo corre contra una agenda simulada.
+Si los 48 tests pasan, el entorno está bien. La demo corre contra una agenda simulada.
 
 ## Paso 2. Conecta tu proveedor de agenda
 

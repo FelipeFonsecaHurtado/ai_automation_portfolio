@@ -11,9 +11,9 @@ Este proyecto reúne el método que sigo para auditar un conjunto de flujos y do
 - **Guía de auditoría**: inventariar, clasificar cada error, priorizar por impacto en la persona final, arreglar de uno en uno y verificar la versión publicada.
 - **`auditWorkflow`**: revisa un flujo n8n exportado y marca patrones que causan fallas silenciosas (GET con cuerpo, "continuar ante fallo", llamadas sin reintento, claves escritas en el flujo, webhooks que nunca responden).
 - **`reconcile`**: cruza "las citas que el agente dijo que agendó" con "las que existen en el calendario" y entrega la lista priorizada de a quién llamar.
-- **25 tests** y ejemplos con datos ficticios.
+- **26 tests** y ejemplos con datos ficticios.
 
-*English summary: a field-tested method and two zero-dependency tools to audit automation workflows. A static auditor for exported n8n workflows (GET-with-body, continue-on-fail, no retry, secrets in the flow, webhooks that never respond) and a reconciliation script that cross-checks what the voice agent promised against the real calendar. Guide, checklist and report template in Spanish and English. 25 tests.*
+*English summary: a field-tested method and two zero-dependency tools to audit automation workflows. A static auditor for exported n8n workflows (GET-with-body, continue-on-fail, no retry, secrets in the flow, webhooks that never respond) and a reconciliation script that cross-checks what the voice agent promised against the real calendar. Guide, checklist and report template in Spanish and English. 26 tests.*
 
 ## Cómo funciona
 
@@ -32,7 +32,7 @@ flowchart LR
 
 ```bash
 npm install
-npm test            # 25 tests
+npm test            # 26 tests
 npm run audit       # audita un flujo de ejemplo con problemas a propósito
 npm run reconcile   # cruza citas prometidas contra el calendario (datos ficticios)
 ```

@@ -11,7 +11,8 @@
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "demo": "node scripts/demo.ts",
-    "start": "node src/server.ts"
+    "start": "node src/server.ts",
+    "build": "node scripts/build-n8n.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

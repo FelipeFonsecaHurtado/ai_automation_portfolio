@@ -14,7 +14,7 @@ Estimated time: 1 to 2 hours with a scheduling system that has a REST API.
 npm install && npm test && npm run demo
 ```
 
-If the 40 tests pass, your environment is fine. The demo runs against a simulated scheduling API.
+If the 48 tests pass, your environment is fine. The demo runs against a simulated scheduling API.
 
 ## Step 2. Connect your scheduling provider
 

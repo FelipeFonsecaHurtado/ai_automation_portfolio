@@ -43,6 +43,12 @@ test("detecta continuar ante fallo (onError y continueOnFail)", () => {
   }
 });
 
+test("usar la salida de error (continueErrorOutput) es correcto y no se marca", () => {
+  const w = structuredClone(healthy);
+  w.nodes![1]!.onError = "continueErrorOutput";
+  assert.ok(!rules(w).includes("continuar-ante-fallo"));
+});
+
 test("detecta llamada HTTP sin reintento", () => {
   const w = structuredClone(healthy);
   w.nodes![1]!.retryOnFail = false;
