@@ -1,0 +1,20 @@
+{
+  "name": "voice-agent-callback-scheduler",
+  "version": "1.0.0",
+  "description": "Convierte la hora de rellamada que pide una persona en una llamada (\"tomorrow morning\", \"mañana por la tarde\") en una fecha exacta en su zona horaria, y la programa en n8n para que el agente de voz vuelva a llamar.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build-n8n.mjs",
+    "demo": "node scripts/demo.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}

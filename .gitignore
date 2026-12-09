@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+# Exports reales de n8n u otras plataformas: nunca al repo
+exports/
+*.export.json

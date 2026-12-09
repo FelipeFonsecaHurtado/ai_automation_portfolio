@@ -1,0 +1,193 @@
+{
+  "name": "Voice agent callback scheduler",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Callback scheduler (prototipo)\n\n1. **Webhook**: copia la URL de producción y configúrala en tu plataforma de voz como webhook post-llamada.\n2. **Interpretar hora**: ajusta el bloque CONFIG (zona por defecto, horario de llamadas).\n3. **Llamar de nuevo**: cambia la URL `CAMBIAR-AQUI` por el endpoint de tu plataforma de voz y crea una credencial *Header Auth* con tu API key.\n\nGuía completa: docs/INSTRUCTIVO.md del repositorio.",
+        "height": 300,
+        "width": 460,
+        "color": 4
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000001",
+      "name": "Instrucciones",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -360
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "callback-request",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000002",
+      "name": "Webhook post-llamada",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "00000000-0000-4000-8000-000000000000"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "a1b2c3d4-0000-4000-8000-0000000000c1",
+              "leftValue": "={{ ($json.body ?? $json).contact?.phone }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000003",
+      "name": "¿Tiene teléfono?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Generado desde src/callbackTime.ts con \"npm run build\". No editar la parte de abajo a mano:\n// edita el archivo .ts, corre los tests y vuelve a generar.\n\n/**\n * callbackTime.ts\n *\n * Convierte la hora de rellamada que pide una persona durante una llamada\n * (\"tomorrow morning\", \"Friday at 3pm\", \"mañana por la tarde\", \"in 2 hours\",\n * \"2026-12-01T15:00\") en una fecha exacta, en la zona horaria de esa persona,\n * lista para que un flujo espere hasta ese momento y vuelva a llamar.\n *\n * Reglas:\n *   1. Interpreta el texto tomando como referencia la hora en que terminó la llamada,\n *      vista en la zona horaria del contacto (no la del servidor).\n *   2. Nunca devuelve una fecha en el pasado.\n *   3. Ajusta el resultado al horario de llamadas permitido.\n *   4. Si no entiende el texto, programa la rellamada `fallbackHours` después.\n *\n * Sin dependencias: usa solo Intl.DateTimeFormat, así que el mismo código\n * corre en Node, en un nodo \"Code\" de n8n o en cualquier plataforma no-code\n * que ejecute JavaScript.\n */\nconst WEEKDAY_INDEX = {\n    Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6,\n};\nconst formatterCache = new Map();\nfunction getFormatter(timeZone) {\n    let f = formatterCache.get(timeZone);\n    if (!f) {\n        f = new Intl.DateTimeFormat(\"en-US\", {\n            timeZone,\n            hourCycle: \"h23\",\n            year: \"numeric\",\n            month: \"2-digit\",\n            day: \"2-digit\",\n            hour: \"2-digit\",\n            minute: \"2-digit\",\n            second: \"2-digit\",\n            weekday: \"short\",\n        });\n        formatterCache.set(timeZone, f);\n    }\n    return f;\n}\n/** Partes de la fecha tal como se ven en `timeZone`. */\nfunction getLocalParts(date, timeZone) {\n    const parts = {};\n    for (const p of getFormatter(timeZone).formatToParts(date)) {\n        parts[p.type] = p.value;\n    }\n    return {\n        year: Number(parts.year),\n        month: Number(parts.month),\n        day: Number(parts.day),\n        hour: Number(parts.hour),\n        minute: Number(parts.minute),\n        second: Number(parts.second),\n        weekday: WEEKDAY_INDEX[parts.weekday ?? \"Sun\"] ?? 0,\n    };\n}\n/** Desfase de `timeZone` respecto a UTC en ese instante, en minutos (ej.: -480 para PST). */\nfunction getOffsetMinutes(date, timeZone) {\n    const p = getLocalParts(date, timeZone);\n    const asUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);\n    const truncated = Math.floor(date.getTime() / 1000) * 1000;\n    return Math.round((asUtc - truncated) / 60000);\n}\n/** Convierte una hora \"de reloj\" en `timeZone` al instante UTC correspondiente (respeta horario de verano). */\nfunction zonedTimeToUtc(year, month, day, hour, minute, timeZone) {\n    const guess = Date.UTC(year, month - 1, day, hour, minute);\n    const firstOffset = getOffsetMinutes(new Date(guess), timeZone);\n    let utc = guess - firstOffset * 60000;\n    const secondOffset = getOffsetMinutes(new Date(utc), timeZone);\n    if (secondOffset !== firstOffset) {\n        utc = guess - secondOffset * 60000;\n    }\n    return new Date(utc);\n}\nfunction pad(n) {\n    return String(n).padStart(2, \"0\");\n}\n/** ISO 8601 con el desfase de `timeZone`. Ej.: 2026-11-28T10:00:00-08:00 */\nfunction formatLocalIso(date, timeZone) {\n    const p = getLocalParts(date, timeZone);\n    const offset = getOffsetMinutes(date, timeZone);\n    const sign = offset >= 0 ? \"+\" : \"-\";\n    const abs = Math.abs(offset);\n    return `${p.year}-${pad(p.month)}-${pad(p.day)}T${pad(p.hour)}:${pad(p.minute)}:${pad(p.second)}` +\n        `${sign}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`;\n}\n/** Suma días a una fecha de calendario (año, mes, día) sin pasar por zonas horarias. */\nfunction addCalendarDays(year, month, day, days) {\n    const d = new Date(Date.UTC(year, month - 1, day + days));\n    return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() };\n}\n/** Hora por defecto para cada franja del día. */\nconst PERIOD_DEFAULT_HOUR = {\n    morning: 10,\n    noon: 12,\n    afternoon: 15,\n    evening: 18,\n};\nconst WEEKDAYS = [\n    [/\\b(sunday|sun|domingo)\\b/, 0],\n    [/\\b(monday|mon|lunes)\\b/, 1],\n    [/\\b(tuesday|tues|tue|martes)\\b/, 2],\n    [/\\b(wednesday|wed|miercoles)\\b/, 3],\n    [/\\b(thursday|thurs|thu|jueves)\\b/, 4],\n    [/\\b(friday|fri|viernes)\\b/, 5],\n    [/\\b(saturday|sat|sabado)\\b/, 6],\n];\nconst ISO_RE = /^(\\d{4})-(\\d{2})-(\\d{2})(?:[T ](\\d{2}):(\\d{2})(?::(\\d{2})(?:\\.\\d+)?)?\\s*(Z|[+-]\\d{2}:?\\d{2})?)?$/i;\nfunction normalize(text) {\n    return text\n        .toLowerCase()\n        .normalize(\"NFD\")\n        .replace(/[̀-ͯ]/g, \"\") // quita tildes: \"mañana\" -> \"manana\"\n        .replace(/\\s+/g, \" \")\n        .trim();\n}\nfunction parseIso(raw, timeZone) {\n    const m = ISO_RE.exec(raw.trim());\n    if (!m)\n        return null;\n    const [, y, mo, d, h, mi, , zone] = m;\n    if (zone) {\n        // Ya trae zona: es un instante exacto. No se vuelve a convertir\n        // (convertirlo otra vez corre la hora tantas horas como el desfase).\n        const date = new Date(raw.trim().replace(\" \", \"T\"));\n        return Number.isNaN(date.getTime()) ? null : date;\n    }\n    // Sin zona: se interpreta como hora de reloj del contacto.\n    return zonedTimeToUtc(Number(y), Number(mo), Number(d), h ? Number(h) : PERIOD_DEFAULT_HOUR.morning, mi ? Number(mi) : 0, timeZone);\n}\nfunction parseRelative(text, reference) {\n    if (/\\b(in )?(half an hour|media hora)\\b/.test(text)) {\n        return new Date(reference.getTime() + 30 * 60000);\n    }\n    const m = /\\b(?:in|en|dentro de)\\s+(\\d+(?:[.,]\\d+)?|an?|one|una?)\\s*(hours?|hrs?|h|horas?|minutes?|mins?|minutos?)\\b/.exec(text);\n    if (!m)\n        return null;\n    const qty = /^\\d/.test(m[1] ?? \"\") ? Number((m[1] ?? \"\").replace(\",\", \".\")) : 1;\n    const unit = m[2] ?? \"\";\n    const minutes = /^(h|hr|hour|hora)/.test(unit) ? qty * 60 : qty;\n    return new Date(reference.getTime() + minutes * 60000);\n}\nfunction parseNatural(input, reference, timeZone, dateOrder) {\n    let text = normalize(input);\n    const now = getLocalParts(reference, timeZone);\n    // 1. Franja del día. Se detecta y se quita primero para que \"manana\" (mañana)\n    //    no se confunda entre \"tomorrow\" y \"morning\".\n    let period = null;\n    const periodRules = [\n        [/\\b(this morning|morning|(?:por|en|de) la manana|esta manana)\\b/, \"morning\"],\n        [/\\b(noon|midday|mediodia|al mediodia)\\b/, \"noon\"],\n        [/\\b(this afternoon|afternoon|(?:por|en|de) la tarde|esta tarde)\\b/, \"afternoon\"],\n        [/\\b(this evening|evening|tonight|(?:por|en|de) la noche|esta noche)\\b/, \"evening\"],\n    ];\n    for (const [re, p] of periodRules) {\n        if (re.test(text)) {\n            period = p;\n            text = text.replace(re, \" \");\n            break;\n        }\n    }\n    // 2. Día.\n    let dayOffset = null;\n    let explicitDate = null;\n    let weekday = null;\n    const isNext = /\\b(next|proximo|proxima)\\b/.test(text);\n    if (/\\b(day after tomorrow|pasado manana)\\b/.test(text)) {\n        dayOffset = 2;\n    }\n    else if (/\\b(tomorrow|tmrw|manana)\\b/.test(text)) {\n        dayOffset = 1;\n    }\n    else if (/\\b(today|hoy)\\b/.test(text)) {\n        dayOffset = 0;\n    }\n    const dateMatch = /\\b(\\d{1,2})\\/(\\d{1,2})(?:\\/(\\d{2,4}))?\\b/.exec(text);\n    if (dateMatch) {\n        const a = Number(dateMatch[1]);\n        const b = Number(dateMatch[2]);\n        const month = dateOrder === \"MDY\" ? a : b;\n        const day = dateOrder === \"MDY\" ? b : a;\n        let year = dateMatch[3] ? Number(dateMatch[3]) : now.year;\n        if (year < 100)\n            year += 2000;\n        if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {\n            // Sin año y ya pasó: se entiende el próximo año.\n            if (!dateMatch[3] && (month < now.month || (month === now.month && day < now.day))) {\n                year += 1;\n            }\n            explicitDate = { year, month, day };\n        }\n        text = text.replace(dateMatch[0], \" \");\n    }\n    if (dayOffset === null && !explicitDate) {\n        for (const [re, idx] of WEEKDAYS) {\n            if (re.test(text)) {\n                weekday = idx;\n                break;\n            }\n        }\n    }\n    // 3. Hora.\n    let hour = null;\n    let minute = 0;\n    const timeMatch = /(?:\\b(at|a las|a la)\\s*)?\\b(\\d{1,2})(?::(\\d{2}))?\\s*(a\\.?\\s?m\\.?|p\\.?\\s?m\\.?)?(?=\\s|$|[,.;])/.exec(text);\n    if (timeMatch) {\n        const hasPrefix = Boolean(timeMatch[1]);\n        const hasMinutes = timeMatch[3] !== undefined;\n        const meridiem = timeMatch[4]?.replace(/[.\\s]/g, \"\");\n        if (hasPrefix || hasMinutes || meridiem) {\n            let h = Number(timeMatch[2]);\n            const mins = hasMinutes ? Number(timeMatch[3]) : 0;\n            if (h <= 23 && mins <= 59) {\n                if (meridiem === \"pm\" && h < 12)\n                    h += 12;\n                if (meridiem === \"am\" && h === 12)\n                    h = 0;\n                if (!meridiem) {\n                    if ((period === \"afternoon\" || period === \"evening\") && h < 12)\n                        h += 12;\n                    // \"at 3\" sin am/pm en horario laboral casi siempre significa la tarde.\n                    else if (!period && h >= 1 && h <= 7)\n                        h += 12;\n                }\n                hour = h;\n                minute = mins;\n            }\n        }\n    }\n    const understood = period !== null || dayOffset !== null || explicitDate !== null ||\n        weekday !== null || hour !== null;\n    if (!understood)\n        return null;\n    if (hour === null) {\n        hour = PERIOD_DEFAULT_HOUR[period ?? \"morning\"];\n    }\n    // 4. Fecha de calendario final.\n    let target;\n    let timeOnly = false;\n    if (explicitDate) {\n        target = explicitDate;\n    }\n    else if (dayOffset !== null) {\n        target = addCalendarDays(now.year, now.month, now.day, dayOffset);\n    }\n    else if (weekday !== null) {\n        let diff = (weekday - now.weekday + 7) % 7;\n        if (diff === 0) {\n            const todayAtTime = zonedTimeToUtc(now.year, now.month, now.day, hour, minute, timeZone);\n            if (isNext || todayAtTime.getTime() <= reference.getTime())\n                diff = 7;\n        }\n        target = addCalendarDays(now.year, now.month, now.day, diff);\n    }\n    else {\n        target = { year: now.year, month: now.month, day: now.day };\n        timeOnly = true;\n    }\n    return {\n        instant: zonedTimeToUtc(target.year, target.month, target.day, hour, minute, timeZone),\n        timeOnly,\n    };\n}\n// ---------------------------------------------------------------------------\n// Ajustes\n// ---------------------------------------------------------------------------\nfunction fitCallingHours(date, timeZone, hours, adjustments) {\n    const p = getLocalParts(date, timeZone);\n    const localMinutes = p.hour * 60 + p.minute;\n    if (localMinutes < hours.start * 60) {\n        adjustments.push(`antes del horario de llamadas: se movió a las ${pad(hours.start)}:00 del mismo día`);\n        return zonedTimeToUtc(p.year, p.month, p.day, hours.start, 0, timeZone);\n    }\n    if (localMinutes >= hours.end * 60) {\n        const next = addCalendarDays(p.year, p.month, p.day, 1);\n        adjustments.push(`después del horario de llamadas: se movió a las ${pad(hours.start)}:00 del día siguiente`);\n        return zonedTimeToUtc(next.year, next.month, next.day, hours.start, 0, timeZone);\n    }\n    return date;\n}\n// ---------------------------------------------------------------------------\n// Función principal\n// ---------------------------------------------------------------------------\nfunction resolveCallbackTime(input, options) {\n    const { timeZone, reference, callingHours = { start: 9, end: 19 }, fallbackHours = 2, minLeadMinutes = 5, dateOrder = \"MDY\", } = options;\n    if (Number.isNaN(reference.getTime())) {\n        throw new Error(\"reference no es una fecha válida\");\n    }\n    // Lanza RangeError si la zona horaria no existe.\n    getFormatter(timeZone);\n    const raw = (input ?? \"\").trim();\n    const adjustments = [];\n    const earliest = reference.getTime() + minLeadMinutes * 60000;\n    let source = \"fallback\";\n    let result = null;\n    if (raw) {\n        const iso = parseIso(raw, timeZone);\n        if (iso) {\n            source = \"iso\";\n            result = iso;\n        }\n        else {\n            const normalized = normalize(raw);\n            const relative = parseRelative(normalized, reference);\n            if (relative) {\n                source = \"natural\";\n                result = relative;\n            }\n            else {\n                const natural = parseNatural(raw, reference, timeZone, dateOrder);\n                if (natural) {\n                    source = \"natural\";\n                    result = natural.instant;\n                    if (natural.timeOnly && result.getTime() <= reference.getTime()) {\n                        const p = getLocalParts(result, timeZone);\n                        const next = addCalendarDays(p.year, p.month, p.day, 1);\n                        result = zonedTimeToUtc(next.year, next.month, next.day, p.hour, p.minute, timeZone);\n                        adjustments.push(\"la hora ya había pasado hoy: se pasó a mañana\");\n                    }\n                }\n            }\n        }\n    }\n    if (!result) {\n        source = \"fallback\";\n        adjustments.push(raw ? `no se entendió \"${raw}\": se programó ${fallbackHours} h después` : `sin hora pedida: se programó ${fallbackHours} h después`);\n        result = new Date(reference.getTime() + fallbackHours * 3600000);\n    }\n    else if (result.getTime() < earliest) {\n        adjustments.push(`la fecha quedaba en el pasado: se programó ${fallbackHours} h después`);\n        result = new Date(reference.getTime() + fallbackHours * 3600000);\n    }\n    result = fitCallingHours(result, timeZone, callingHours, adjustments);\n    return {\n        callbackAtLocal: formatLocalIso(result, timeZone),\n        callbackAtUtc: result.toISOString(),\n        timeZone,\n        source,\n        adjustments,\n        input: raw,\n    };\n}\n\n// ============================================================================\n// CAMBIAR AQUÍ: configuración del flujo\n// ============================================================================\nconst CONFIG = {\n  // Zona horaria a usar si el payload no trae contact.timezone.\n  defaultTimeZone: \"America/Los_Angeles\",\n  // Horario en que se permite llamar (hora local del contacto).\n  callingHours: { start: 9, end: 19 },\n  // Horas a esperar si no se entiende la hora pedida.\n  fallbackHours: 2,\n  // \"MDY\" para fechas tipo 11/30 (EE. UU.), \"DMY\" para 30/11 (Latinoamérica).\n  dateOrder: \"MDY\",\n};\n// ============================================================================\n\nconst body = $json.body ?? $json;\nconst contact = body.contact ?? {};\n\nconst result = resolveCallbackTime(body.callback_requested ?? \"\", {\n  timeZone: contact.timezone || CONFIG.defaultTimeZone,\n  reference: new Date(body.call_ended_at || Date.now()),\n  callingHours: CONFIG.callingHours,\n  fallbackHours: CONFIG.fallbackHours,\n  dateOrder: CONFIG.dateOrder,\n});\n\nreturn {\n  json: {\n    call_id: body.call_id ?? null,\n    assistant_id: body.assistant_id ?? null,\n    contact,\n    ...result,\n  },\n};\n"
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000004",
+      "name": "Interpretar hora de rellamada",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        -100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "a1b2c3d4-0000-4000-8000-000000000005",
+      "name": "Sin teléfono: descartar",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        440,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "specificTime",
+        "dateTime": "={{ $json.callbackAtUtc }}"
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000006",
+      "name": "Esperar hasta la hora pedida",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        -100
+      ],
+      "webhookId": "00000000-0000-4000-8000-000000000001"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://CAMBIAR-AQUI.tu-plataforma-de-voz.example/v1/calls",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ assistant_id: $json.assistant_id, phone_number: $json.contact.phone, variables: { name: $json.contact.name, reason: 'requested_callback', requested_text: $json.input } }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000007",
+      "name": "Llamar de nuevo (CAMBIAR AQUÍ)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        -100
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Webhook post-llamada": {
+      "main": [
+        [
+          {
+            "node": "¿Tiene teléfono?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Tiene teléfono?": {
+      "main": [
+        [
+          {
+            "node": "Interpretar hora de rellamada",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sin teléfono: descartar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Interpretar hora de rellamada": {
+      "main": [
+        [
+          {
+            "node": "Esperar hasta la hora pedida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar hasta la hora pedida": {
+      "main": [
+        [
+          {
+            "node": "Llamar de nuevo (CAMBIAR AQUÍ)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

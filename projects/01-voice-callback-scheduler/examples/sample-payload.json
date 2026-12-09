@@ -1,0 +1,11 @@
+{
+  "call_id": "demo-call-0001",
+  "assistant_id": "CAMBIAR_AQUI_ID_DEL_ASISTENTE",
+  "call_ended_at": "2026-11-27T22:30:00Z",
+  "callback_requested": "tomorrow morning",
+  "contact": {
+    "name": "Alex Demo",
+    "phone": "+15555550123",
+    "timezone": "America/Los_Angeles"
+  }
+}
