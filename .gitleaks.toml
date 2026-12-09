@@ -1,0 +1,17 @@
+title = "Portafolio: configuración de gitleaks"
+
+[extend]
+useDefault = true
+
+# Marcadores de ejemplo que aparecen en la documentación y en los tests.
+# Ninguno es una credencial real: todos se reemplazan por la persona que adapta el proyecto.
+[allowlist]
+description = "Marcadores de ejemplo documentados"
+regexes = [
+  '''CAMBIAR_AQUI''',
+  '''CHANGE_HERE''',
+  '''TU_API_KEY''',
+  '''YOUR_API_KEY''',
+  '''token-de-prueba-largo-123456''',
+  '''demo-key''',
+]
