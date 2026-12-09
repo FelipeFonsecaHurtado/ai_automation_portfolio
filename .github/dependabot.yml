@@ -5,27 +5,62 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    open-pull-requests-limit: 3
+    # Solo versiones menores y parches: los saltos de versión mayor se revisan a mano.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /projects/01-voice-callback-scheduler
     schedule:
       interval: monthly
+    open-pull-requests-limit: 3
+    # Solo versiones menores y parches: los saltos de versión mayor se revisan a mano.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /projects/03-medical-appointments-voice-agent
     schedule:
       interval: monthly
+    open-pull-requests-limit: 3
+    # Solo versiones menores y parches: los saltos de versión mayor se revisan a mano.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /projects/04-automation-audit-guide
     schedule:
       interval: monthly
+    open-pull-requests-limit: 3
+    # Solo versiones menores y parches: los saltos de versión mayor se revisan a mano.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /projects/05-interview-scheduling-voice-agent
     schedule:
       interval: monthly
+    open-pull-requests-limit: 3
+    # Solo versiones menores y parches: los saltos de versión mayor se revisan a mano.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /projects/06-voice-agent-prompt-guide
     schedule:
       interval: monthly
+    open-pull-requests-limit: 3
+    # Solo versiones menores y parches: los saltos de versión mayor se revisan a mano.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: pip
     directory: /projects/02-mcp-connectors-guide/template
     schedule:
       interval: monthly
+    open-pull-requests-limit: 3
+    # Solo versiones menores y parches: los saltos de versión mayor se revisan a mano.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
