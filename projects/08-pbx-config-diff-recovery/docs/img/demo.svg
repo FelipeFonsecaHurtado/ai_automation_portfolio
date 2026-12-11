@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="678" height="613" viewBox="0 0 678 613" role="img" aria-label="npm run demo">
+<rect width="678" height="613" rx="10" fill="#0d1117"/>
+<rect width="100%" height="30" rx="10" fill="#161b22"/><rect y="20" width="100%" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="5" fill="#ff5f56"/><circle cx="36" cy="15" r="5" fill="#ffbd2e"/><circle cx="54" cy="15" r="5" fill="#27c93f"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13.5" xml:space="preserve">
+<text x="20" y="56" fill="#79c0ff" font-weight="bold">$ npm run demo</text>
+<text x="20" y="75" fill="#c9d1d9">Comparación de inventarios de la central</text>
+<text x="20" y="94" fill="#c9d1d9">========================================</text>
+<text x="20" y="113" fill="#c9d1d9"></text>
+<text x="20" y="132" fill="#c9d1d9">1 borrado(s) · 3 cambiado(s) · 1 agregado(s)</text>
+<text x="20" y="151" fill="#c9d1d9"></text>
+<text x="20" y="170" fill="#ff7b72">[ALTA] BORRADO  crm_lines / linea-03</text>
+<text x="20" y="189" fill="#e3b341">[MEDIA] CAMBIÓ  inbound_routes / ruta-soporte</text>
+<text x="20" y="208" fill="#c9d1d9">      destination: ext-1003 → ext-1004</text>
+<text x="20" y="227" fill="#e3b341">[MEDIA] CAMBIÓ  ring_groups / grupo-ventas</text>
+<text x="20" y="246" fill="#c9d1d9">      members: [1001, 1002] → [1002, 1001, 1004]</text>
+<text x="20" y="265" fill="#c9d1d9">[BAJA] AGREGADO  extensions / 1004</text>
+<text x="20" y="284" fill="#c9d1d9">[BAJA] CAMBIÓ  trunks / troncal-a</text>
+<text x="20" y="303" fill="#c9d1d9">      secret: (el valor cambió; no se muestra)</text>
+<text x="20" y="322" fill="#c9d1d9"></text>
+<text x="20" y="341" fill="#c9d1d9">Plan para recuperar lo borrado</text>
+<text x="20" y="360" fill="#c9d1d9">------------------------------</text>
+<text x="20" y="379" fill="#c9d1d9"></text>
+<text x="20" y="398" fill="#c9d1d9">crm_lines / linea-03</text>
+<text x="20" y="417" fill="#c9d1d9">  Se restaura tal cual estaba:</text>
+<text x="20" y="436" fill="#c9d1d9">    name = Linea Sur</text>
+<text x="20" y="455" fill="#c9d1d9">  DEDUCIDO de líneas hermanas, verificar:</text>
+<text x="20" y="474" fill="#c9d1d9">    outbound_route = salida-demo   (coinciden 2 hermanas)</text>
+<text x="20" y="493" fill="#c9d1d9">    prefix = 55   (coinciden 2 hermanas)</text>
+<text x="20" y="512" fill="#c9d1d9">  Falta y no se puede deducir, preguntar:</text>
+<text x="20" y="531" fill="#c9d1d9">    trunk   (las hermanas no coinciden)</text>
+<text x="20" y="550" fill="#c9d1d9"></text>
+<text x="20" y="569" fill="#c9d1d9">Después de restaurar: aplicar la configuración, hacer una llamada de prueba</text>
+<text x="20" y="588" fill="#c9d1d9">y revisar el registro de llamadas (CDR).</text>
+</g></svg>

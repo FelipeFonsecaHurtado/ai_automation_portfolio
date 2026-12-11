@@ -1,0 +1,20 @@
+{
+  "name": "pbx-config-diff-recovery",
+  "version": "1.0.0",
+  "description": "Compara dos inventarios de una central telefónica, muestra qué se borró, agregó o cambió y arma un plan para recuperar lo borrado, separando lo conocido de lo deducido. Sin dependencias.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "demo": "node scripts/diff.ts examples/inventario-antes.json examples/inventario-despues.json",
+    "demo:en": "node scripts/diff.ts examples/inventario-antes.json examples/inventario-despues.json en"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}

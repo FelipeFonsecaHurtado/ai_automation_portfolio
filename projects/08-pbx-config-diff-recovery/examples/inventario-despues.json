@@ -1,0 +1,26 @@
+{
+  "takenAt": "2026-12-01T10:00:00-05:00",
+  "objects": {
+    "extensions": [
+      { "id": "1001", "name": "Ventas 1", "enabled": true },
+      { "id": "1002", "name": "Ventas 2", "enabled": true },
+      { "id": "1003", "name": "Soporte 1", "enabled": true },
+      { "id": "1004", "name": "Soporte 2", "enabled": true }
+    ],
+    "trunks": [
+      { "id": "troncal-a", "host": "sip.proveedor-demo.example", "enabled": true, "secret": "CAMBIAR_AQUI-clave-nueva" },
+      { "id": "troncal-b", "host": "sip.respaldo-demo.example", "enabled": true, "secret": "CAMBIAR_AQUI-otra-clave" }
+    ],
+    "inbound_routes": [
+      { "id": "ruta-ventas", "did": "5550101", "destination": "grupo-ventas", "enabled": true },
+      { "id": "ruta-soporte", "did": "5550102", "destination": "ext-1004", "enabled": true }
+    ],
+    "ring_groups": [
+      { "id": "grupo-ventas", "members": ["1002", "1001", "1004"], "strategy": "ringall" }
+    ],
+    "crm_lines": [
+      { "id": "linea-01", "name": "Linea Norte", "prefix": "55", "outbound_route": "salida-demo", "trunk": "troncal-a" },
+      { "id": "linea-02", "name": "Linea Centro", "prefix": "55", "outbound_route": "salida-demo", "trunk": "troncal-b" }
+    ]
+  }
+}

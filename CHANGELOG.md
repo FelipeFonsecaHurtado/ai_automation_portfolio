@@ -6,6 +6,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones:
 
 ### Agregado / Added
 - **07** Métricas de llamadas de un agente de voz: cruza lo que dijo el agente con lo que hizo la herramienta, detecta citas fantasma, transferencias sin respuesta y bucles (18 tests). *Voice agent call metrics: cross-checks what the agent said against what the tool did; finds ghost bookings, unanswered transfers and loops.*
+- **08** Comparar la configuración de una central y recuperar lo borrado: diferencias entre inventarios y un plan con lo restaurado, lo deducido (a verificar) y lo que se pregunta (13 tests). *PBX configuration diff and recovery plan: restored, deduced (to verify) and ask-first values.*
 
 ## [1.0.0] · 2026-12-09
 
