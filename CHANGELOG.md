@@ -2,6 +2,11 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones: [SemVer](https://semver.org/lang/es/).
 
+## [Sin publicar / Unreleased]
+
+### Agregado / Added
+- **07** Métricas de llamadas de un agente de voz: cruza lo que dijo el agente con lo que hizo la herramienta, detecta citas fantasma, transferencias sin respuesta y bucles (18 tests). *Voice agent call metrics: cross-checks what the agent said against what the tool did; finds ghost bookings, unanswered transfers and loops.*
+
 ## [1.0.0] · 2026-12-09
 
 Primera versión etiquetada del portafolio: 6 proyectos, 194 pruebas automáticas, CI con escaneo de secretos.

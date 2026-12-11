@@ -4,10 +4,12 @@
 Uso:  python3 tools/terminal_svg.py <salida.svg> "<comando mostrado>" < salida.txt
 Las capturas se generan con tools/make-screenshots.sh, ejecutando los comandos de verdad.
 """
+import os
 import sys
 from xml.sax.saxutils import escape
 
-MAX_COLS, MAX_LINES, CW, LH = 104, 30, 8.4, 19
+MAX_COLS, CW, LH = 104, 8.4, 19
+MAX_LINES = int(os.environ.get("MAX_LINES", "30"))  # algunos informes son más largos
 COLORS = {"ok": "#7ee787", "bad": "#ff7b72", "warn": "#e3b341", "dim": "#8b949e", "txt": "#c9d1d9", "cmd": "#79c0ff"}
 
 

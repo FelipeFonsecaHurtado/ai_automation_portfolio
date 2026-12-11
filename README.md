@@ -20,6 +20,7 @@ Prototipos de automatizaciones, agentes de voz con IA e integraciones para atenc
 | 04 | [Auditoría de flujos de automatización](projects/04-automation-audit-guide) | Proceso · Guía + herramientas | TypeScript, n8n | Método para auditar flujos, un auditor de flujos n8n exportados (GET con cuerpo, continuar ante fallo, claves escritas) y un cruce de citas prometidas contra el calendario. Checklist e informe ES / EN. 26 tests. |
 | 05 | [Agendamiento de entrevistas con agente de voz](projects/05-interview-scheduling-voice-agent) | Agente de voz · Integración | TypeScript | Reserva con la respuesta real del calendario (cuenta de respaldo, sin confirmar de más) y llamada al candidato justo a la hora de su cita: lee la agenda .ics, convierte zonas horarias y detecta cancelaciones y cambios. Guía y prompts ES / EN. 45 tests. |
 | 06 | [Guía de prompts para agentes de voz](projects/06-voice-agent-prompt-guide) | Agente de voz · Guía + herramienta | TypeScript | Reglas probadas en producción con ejemplos antes / después (anuncio = acción, transferencia real, no confirmar de más, IDs exactos, pronunciaciones), plantilla base y un revisor que marca lo que le falta a un prompt. ES / EN. 18 tests. **[Pruébalo en el navegador →](https://felipefonsecahurtado.github.io/ai_automation_portfolio/prompt-checker/)** |
+| 07 | [Métricas de llamadas de un agente de voz](projects/07-voice-agent-call-metrics) | Agente de voz · Herramienta | TypeScript | Lee un CSV de llamadas y mide cuántas terminan en cita real, transferencia o error. Detecta las «citas fantasma» (el agente dijo que agendó y la herramienta no), transferencias sin respuesta y bucles, y avisa qué mirar primero. ES / EN. 18 tests. |
 
 ### Projects at a glance (English)
 
@@ -31,6 +32,7 @@ Prototipos de automatizaciones, agentes de voz con IA e integraciones para atenc
 | 04 | [Automation audit guide](projects/04-automation-audit-guide) | Method to audit workflows, a static auditor for exported n8n flows (GET with body, silent failures, hard-coded keys) and a promised-vs-calendar cross-check. 26 tests. |
 | 05 | [Interview scheduling voice agent](projects/05-interview-scheduling-voice-agent) | Booking with the calendar's real answer (backup account, never over-confirms) and a call at the exact appointment time: reads .ics, converts time zones, detects cancellations and changes. 45 tests. |
 | 06 | [Voice-agent prompt guide](projects/06-voice-agent-prompt-guide) | Production-tested prompt rules with before/after examples, a base template and a checker that flags what a prompt is missing (and contradictory instructions). ES/EN. 18 tests. **[Try it in your browser →](https://felipefonsecahurtado.github.io/ai_automation_portfolio/prompt-checker/)** |
+| 07 | [Voice agent call metrics](projects/07-voice-agent-call-metrics) | Reads a CSV of calls and measures how many end in a real booking, a transfer or an error. Finds "ghost bookings" (agent said it booked, the tool did not), unanswered transfers and loops, and says what to look at first. ES/EN. 18 tests. |
 
 ## Cómo está organizado
 

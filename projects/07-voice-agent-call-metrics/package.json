@@ -1,0 +1,21 @@
+{
+  "name": "voice-agent-call-metrics",
+  "version": "1.0.0",
+  "description": "Mide cuántas llamadas de un agente de voz terminan en cita real, transferencia o error, y detecta citas confirmadas sin que la herramienta respondiera. Sin dependencias.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "report": "node scripts/report.ts examples/calls-demo.csv",
+    "report:en": "node scripts/report.ts examples/calls-demo.csv en",
+    "demo-data": "node scripts/make-demo-data.ts examples/calls-demo.csv"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}

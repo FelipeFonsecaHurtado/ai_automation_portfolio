@@ -1,0 +1,151 @@
+call_id,started_at,assistant,duration_s,appointment_booked,booking_tool_status,transferred,transfer_reason,transfer_connected,tool_errors,repeated_agent_turns
+demo-0001,2026-12-04T11:39:00-05:00,Asistente Taller Demo,113,yes,ok,no,,,0,0
+demo-0002,2026-12-03T08:03:00-05:00,Asistente Taller Demo,87,yes,ok,no,,,0,0
+demo-0003,2026-12-03T17:33:00-05:00,Asistente Clinica Demo,126,yes,ok,no,,,0,0
+demo-0004,2026-12-07T15:16:00-05:00,Asistente Clinica Demo,128,not_asked,none,no,,,0,0
+demo-0005,2026-12-06T11:55:00-05:00,Asistente Clinica Demo,140,yes,ok,no,,,0,0
+demo-0006,2026-12-03T17:40:00-05:00,Asistente Taller Demo,67,yes,ok,no,,,0,0
+demo-0007,2026-12-07T16:16:00-05:00,Asistente Taller Demo,294,yes,ok,no,,,0,0
+demo-0008,2026-12-06T13:27:00-05:00,Asistente Taller Demo,9,no,none,no,,,0,0
+demo-0009,2026-12-03T08:10:00-05:00,Asistente Clinica Demo,282,no,none,no,,,0,0
+demo-0010,2026-12-04T13:17:00-05:00,Asistente Academia Demo,63,no,none,no,,,0,0
+demo-0011,2026-12-07T10:35:00-05:00,Asistente Taller Demo,278,yes,ok,no,,,0,0
+demo-0012,2026-12-06T08:57:00-05:00,Asistente Academia Demo,170,not_asked,none,no,,,0,3
+demo-0013,2026-12-06T17:33:00-05:00,Asistente Clinica Demo,179,yes,ok,no,,,0,0
+demo-0014,2026-12-02T11:42:00-05:00,Asistente Academia Demo,204,yes,ok,no,,,0,0
+demo-0015,2026-12-04T09:37:00-05:00,Asistente Taller Demo,114,yes,ok,no,,,0,0
+demo-0016,2026-12-07T11:03:00-05:00,Asistente Taller Demo,279,yes,ok,no,,,0,0
+demo-0017,2026-12-06T11:14:00-05:00,Asistente Taller Demo,73,yes,ok,no,,,0,0
+demo-0018,2026-12-01T16:59:00-05:00,Asistente Clinica Demo,103,yes,ok,no,,,0,0
+demo-0019,2026-12-01T10:02:00-05:00,Asistente Taller Demo,298,no,none,yes,consulta de precios fuera del guion,yes,0,0
+demo-0020,2026-12-07T13:24:00-05:00,Asistente Taller Demo,7,no,none,no,,,0,0
+demo-0021,2026-12-01T09:20:00-05:00,Asistente Clinica Demo,170,not_asked,none,no,,,0,0
+demo-0022,2026-12-02T10:40:00-05:00,Asistente Academia Demo,85,yes,ok,no,,,0,0
+demo-0023,2026-12-07T16:42:00-05:00,Asistente Clinica Demo,154,yes,ok,no,,,0,0
+demo-0024,2026-12-03T17:29:00-05:00,Asistente Taller Demo,248,no,none,yes,no encontró horario disponible,yes,0,0
+demo-0025,2026-12-01T11:06:00-05:00,Asistente Clinica Demo,133,yes,error,no,,,1,0
+demo-0026,2026-12-03T08:35:00-05:00,Asistente Clinica Demo,79,yes,ok,no,,,0,0
+demo-0027,2026-12-04T13:33:00-05:00,Asistente Academia Demo,165,yes,ok,no,,,0,0
+demo-0028,2026-12-06T16:38:00-05:00,Asistente Clinica Demo,5,no,none,no,,,0,0
+demo-0029,2026-12-04T09:59:00-05:00,Asistente Taller Demo,185,no,none,yes,queja o reclamo,yes,0,0
+demo-0030,2026-12-03T15:52:00-05:00,Asistente Clinica Demo,191,no,none,no,,,0,0
+demo-0031,2026-12-07T13:50:00-05:00,Asistente Academia Demo,280,no,none,no,,,0,0
+demo-0032,2026-12-05T09:20:00-05:00,Asistente Academia Demo,262,not_asked,none,no,,,0,0
+demo-0033,2026-12-02T14:51:00-05:00,Asistente Academia Demo,183,yes,error,no,,,1,0
+demo-0034,2026-12-01T16:32:00-05:00,Asistente Taller Demo,288,no,none,yes,consulta de precios fuera del guion,yes,0,0
+demo-0035,2026-12-07T13:51:00-05:00,Asistente Academia Demo,67,no,none,no,,,0,0
+demo-0036,2026-12-02T09:26:00-05:00,Asistente Clinica Demo,86,no,none,yes,paciente no encontrado,yes,0,0
+demo-0037,2026-12-02T09:35:00-05:00,Asistente Taller Demo,256,no,none,no,,,0,0
+demo-0038,2026-12-07T10:22:00-05:00,Asistente Taller Demo,105,not_asked,none,no,,,0,0
+demo-0039,2026-12-03T08:05:00-05:00,Asistente Taller Demo,127,no,none,yes,consulta de precios fuera del guion,no,0,0
+demo-0040,2026-12-01T14:39:00-05:00,Asistente Clinica Demo,167,yes,ok,no,,,0,0
+demo-0041,2026-12-04T08:47:00-05:00,Asistente Academia Demo,235,no,none,no,,,0,0
+demo-0042,2026-12-02T10:13:00-05:00,Asistente Clinica Demo,280,no,none,yes,consulta de precios fuera del guion,yes,0,0
+demo-0043,2026-12-01T16:23:00-05:00,Asistente Taller Demo,151,not_asked,none,no,,,0,0
+demo-0044,2026-12-04T12:38:00-05:00,Asistente Clinica Demo,261,not_asked,none,no,,,0,0
+demo-0045,2026-12-03T09:57:00-05:00,Asistente Academia Demo,210,yes,ok,no,,,0,4
+demo-0046,2026-12-06T15:43:00-05:00,Asistente Clinica Demo,149,no,none,no,,,0,0
+demo-0047,2026-12-02T13:28:00-05:00,Asistente Academia Demo,7,no,none,no,,,0,0
+demo-0048,2026-12-03T11:30:00-05:00,Asistente Academia Demo,178,yes,ok,no,,,0,0
+demo-0049,2026-12-02T11:02:00-05:00,Asistente Clinica Demo,82,yes,ok,no,,,0,0
+demo-0050,2026-12-01T17:56:00-05:00,Asistente Clinica Demo,73,yes,ok,no,,,0,0
+demo-0051,2026-12-06T15:05:00-05:00,Asistente Academia Demo,65,yes,ok,no,,,0,0
+demo-0052,2026-12-07T13:27:00-05:00,Asistente Academia Demo,240,not_asked,none,no,,,0,0
+demo-0053,2026-12-07T13:22:00-05:00,Asistente Clinica Demo,273,no,none,yes,consulta de precios fuera del guion,yes,0,0
+demo-0054,2026-12-01T16:22:00-05:00,Asistente Clinica Demo,158,yes,error,no,,,1,0
+demo-0055,2026-12-02T16:50:00-05:00,Asistente Academia Demo,7,no,none,no,,,0,0
+demo-0056,2026-12-06T11:56:00-05:00,Asistente Academia Demo,152,yes,ok,no,,,0,0
+demo-0057,2026-12-07T11:18:00-05:00,Asistente Clinica Demo,262,no,none,no,,,0,0
+demo-0058,2026-12-02T12:28:00-05:00,Asistente Taller Demo,161,not_asked,none,no,,,0,0
+demo-0059,2026-12-06T13:24:00-05:00,Asistente Taller Demo,210,yes,ok,no,,,0,0
+demo-0060,2026-12-07T16:31:00-05:00,Asistente Clinica Demo,111,no,none,yes,pide hablar con una persona,no,0,0
+demo-0061,2026-12-02T16:06:00-05:00,Asistente Clinica Demo,237,no,none,no,,,0,0
+demo-0062,2026-12-06T14:28:00-05:00,Asistente Academia Demo,10,no,none,no,,,0,0
+demo-0063,2026-12-04T14:24:00-05:00,Asistente Academia Demo,247,no,none,no,,,0,0
+demo-0064,2026-12-05T14:00:00-05:00,Asistente Taller Demo,216,yes,ok,no,,,0,0
+demo-0065,2026-12-05T08:24:00-05:00,Asistente Clinica Demo,126,yes,ok,no,,,0,0
+demo-0066,2026-12-05T12:51:00-05:00,Asistente Academia Demo,149,yes,ok,no,,,0,0
+demo-0067,2026-12-06T12:04:00-05:00,Asistente Clinica Demo,227,not_asked,none,no,,,0,0
+demo-0068,2026-12-07T17:43:00-05:00,Asistente Clinica Demo,169,no,none,no,,,0,0
+demo-0069,2026-12-03T10:54:00-05:00,Asistente Taller Demo,180,no,none,no,,,0,0
+demo-0070,2026-12-01T13:17:00-05:00,Asistente Academia Demo,93,no,none,no,,,0,0
+demo-0071,2026-12-03T09:47:00-05:00,Asistente Academia Demo,70,yes,ok,no,,,0,0
+demo-0072,2026-12-03T09:12:00-05:00,Asistente Clinica Demo,12,no,none,no,,,0,0
+demo-0073,2026-12-03T15:46:00-05:00,Asistente Academia Demo,114,yes,ok,no,,,0,0
+demo-0074,2026-12-02T11:25:00-05:00,Asistente Clinica Demo,234,no,none,yes,consulta de precios fuera del guion,yes,0,0
+demo-0075,2026-12-07T15:16:00-05:00,Asistente Clinica Demo,147,yes,ok,no,,,0,0
+demo-0076,2026-12-01T09:54:00-05:00,Asistente Clinica Demo,221,yes,ok,no,,,0,0
+demo-0077,2026-12-04T15:25:00-05:00,Asistente Academia Demo,217,no,none,no,,,0,0
+demo-0078,2026-12-02T08:21:00-05:00,Asistente Academia Demo,294,no,none,yes,no encontró horario disponible,yes,0,0
+demo-0079,2026-12-03T16:32:00-05:00,Asistente Academia Demo,164,no,none,yes,no encontró horario disponible,no,0,0
+demo-0080,2026-12-04T16:13:00-05:00,Asistente Taller Demo,287,no,error,yes,no encontró horario disponible,yes,1,0
+demo-0081,2026-12-03T11:55:00-05:00,Asistente Academia Demo,288,yes,ok,no,,,0,0
+demo-0082,2026-12-05T09:23:00-05:00,Asistente Academia Demo,283,yes,ok,no,,,0,0
+demo-0083,2026-12-06T09:46:00-05:00,Asistente Clinica Demo,67,yes,ok,no,,,0,0
+demo-0084,2026-12-04T08:23:00-05:00,Asistente Clinica Demo,93,yes,ok,no,,,0,0
+demo-0085,2026-12-02T14:47:00-05:00,Asistente Clinica Demo,61,no,none,yes,pide hablar con una persona,no,0,0
+demo-0086,2026-12-06T11:31:00-05:00,Asistente Academia Demo,288,no,none,no,,,0,0
+demo-0087,2026-12-06T14:26:00-05:00,Asistente Clinica Demo,113,no,none,yes,pide hablar con una persona,no,0,0
+demo-0088,2026-12-04T16:55:00-05:00,Asistente Academia Demo,67,no,error,yes,no encontró horario disponible,yes,1,0
+demo-0089,2026-12-04T09:56:00-05:00,Asistente Clinica Demo,125,not_asked,none,no,,,0,0
+demo-0090,2026-12-03T14:31:00-05:00,Asistente Taller Demo,180,no,none,no,,,0,0
+demo-0091,2026-12-07T08:08:00-05:00,Asistente Clinica Demo,149,yes,ok,no,,,0,0
+demo-0092,2026-12-03T13:12:00-05:00,Asistente Taller Demo,66,no,none,yes,no encontró horario disponible,no,0,0
+demo-0093,2026-12-06T17:40:00-05:00,Asistente Academia Demo,12,no,none,no,,,0,0
+demo-0094,2026-12-06T09:13:00-05:00,Asistente Academia Demo,196,no,none,no,,,0,0
+demo-0095,2026-12-07T10:26:00-05:00,Asistente Clinica Demo,157,yes,ok,no,,,0,0
+demo-0096,2026-12-03T12:12:00-05:00,Asistente Academia Demo,209,not_asked,none,no,,,0,0
+demo-0097,2026-12-04T08:23:00-05:00,Asistente Clinica Demo,5,no,none,no,,,0,0
+demo-0098,2026-12-05T13:04:00-05:00,Asistente Academia Demo,270,no,none,yes,pide hablar con una persona,yes,0,0
+demo-0099,2026-12-01T14:23:00-05:00,Asistente Taller Demo,196,yes,ok,no,,,0,0
+demo-0100,2026-12-01T12:36:00-05:00,Asistente Taller Demo,189,not_asked,none,no,,,0,0
+demo-0101,2026-12-03T16:47:00-05:00,Asistente Academia Demo,279,not_asked,none,no,,,0,0
+demo-0102,2026-12-01T16:58:00-05:00,Asistente Academia Demo,118,yes,ok,no,,,0,0
+demo-0103,2026-12-05T15:24:00-05:00,Asistente Taller Demo,226,no,none,no,,,0,0
+demo-0104,2026-12-06T13:23:00-05:00,Asistente Taller Demo,211,yes,ok,no,,,0,4
+demo-0105,2026-12-05T13:45:00-05:00,Asistente Taller Demo,146,no,none,yes,paciente no encontrado,yes,0,0
+demo-0106,2026-12-04T09:30:00-05:00,Asistente Taller Demo,276,not_asked,none,no,,,0,0
+demo-0107,2026-12-06T10:44:00-05:00,Asistente Taller Demo,191,no,error,yes,no encontró horario disponible,yes,1,0
+demo-0108,2026-12-06T16:14:00-05:00,Asistente Academia Demo,238,no,none,yes,paciente no encontrado,no,0,0
+demo-0109,2026-12-01T11:31:00-05:00,Asistente Clinica Demo,259,yes,ok,no,,,0,0
+demo-0110,2026-12-02T17:41:00-05:00,Asistente Clinica Demo,159,yes,ok,no,,,0,0
+demo-0111,2026-12-07T16:47:00-05:00,Asistente Academia Demo,151,no,none,no,,,0,0
+demo-0112,2026-12-01T13:24:00-05:00,Asistente Clinica Demo,74,yes,ok,no,,,0,0
+demo-0113,2026-12-03T15:40:00-05:00,Asistente Academia Demo,212,no,error,yes,no encontró horario disponible,yes,1,0
+demo-0114,2026-12-03T17:32:00-05:00,Asistente Academia Demo,65,yes,ok,no,,,0,0
+demo-0115,2026-12-04T08:06:00-05:00,Asistente Clinica Demo,173,no,none,no,,,0,0
+demo-0116,2026-12-05T10:55:00-05:00,Asistente Taller Demo,158,yes,ok,no,,,0,0
+demo-0117,2026-12-06T17:19:00-05:00,Asistente Academia Demo,151,no,none,no,,,0,0
+demo-0118,2026-12-04T14:12:00-05:00,Asistente Academia Demo,166,no,error,yes,no encontró horario disponible,yes,1,0
+demo-0119,2026-12-04T16:55:00-05:00,Asistente Clinica Demo,67,yes,ok,no,,,0,0
+demo-0120,2026-12-06T15:29:00-05:00,Asistente Taller Demo,195,no,none,yes,consulta de precios fuera del guion,yes,0,0
+demo-0121,2026-12-05T10:23:00-05:00,Asistente Clinica Demo,180,yes,ok,no,,,0,0
+demo-0122,2026-12-07T16:10:00-05:00,Asistente Clinica Demo,156,not_asked,none,no,,,0,0
+demo-0123,2026-12-07T08:40:00-05:00,Asistente Academia Demo,118,yes,ok,no,,,0,0
+demo-0124,2026-12-03T10:46:00-05:00,Asistente Academia Demo,194,yes,ok,no,,,0,0
+demo-0125,2026-12-04T16:48:00-05:00,Asistente Taller Demo,83,yes,ok,no,,,0,0
+demo-0126,2026-12-01T14:49:00-05:00,Asistente Clinica Demo,270,no,error,yes,no encontró horario disponible,yes,1,0
+demo-0127,2026-12-02T16:12:00-05:00,Asistente Academia Demo,216,no,none,no,,,0,0
+demo-0128,2026-12-02T09:17:00-05:00,Asistente Taller Demo,169,yes,ok,no,,,0,0
+demo-0129,2026-12-05T16:27:00-05:00,Asistente Clinica Demo,227,no,none,no,,,0,0
+demo-0130,2026-12-03T12:07:00-05:00,Asistente Taller Demo,203,yes,ok,no,,,0,0
+demo-0131,2026-12-05T10:33:00-05:00,Asistente Taller Demo,99,yes,ok,no,,,0,0
+demo-0132,2026-12-07T12:50:00-05:00,Asistente Clinica Demo,240,yes,ok,no,,,0,0
+demo-0133,2026-12-07T09:09:00-05:00,Asistente Academia Demo,188,yes,ok,no,,,0,0
+demo-0134,2026-12-05T13:04:00-05:00,Asistente Taller Demo,211,not_asked,none,no,,,0,0
+demo-0135,2026-12-01T17:06:00-05:00,Asistente Clinica Demo,7,no,none,no,,,0,0
+demo-0136,2026-12-01T13:24:00-05:00,Asistente Taller Demo,286,not_asked,none,no,,,0,0
+demo-0137,2026-12-07T08:24:00-05:00,Asistente Academia Demo,12,no,none,no,,,0,0
+demo-0138,2026-12-02T17:14:00-05:00,Asistente Academia Demo,135,yes,error,no,,,1,0
+demo-0139,2026-12-05T16:32:00-05:00,Asistente Clinica Demo,5,no,none,no,,,0,0
+demo-0140,2026-12-02T17:34:00-05:00,Asistente Taller Demo,127,yes,ok,no,,,0,0
+demo-0141,2026-12-04T10:27:00-05:00,Asistente Academia Demo,165,yes,ok,no,,,0,0
+demo-0142,2026-12-07T08:44:00-05:00,Asistente Taller Demo,10,no,none,no,,,0,0
+demo-0143,2026-12-03T08:57:00-05:00,Asistente Academia Demo,231,yes,ok,no,,,0,0
+demo-0144,2026-12-06T13:45:00-05:00,Asistente Taller Demo,175,yes,ok,no,,,0,0
+demo-0145,2026-12-03T16:33:00-05:00,Asistente Clinica Demo,147,yes,ok,no,,,0,0
+demo-0146,2026-12-03T17:19:00-05:00,Asistente Academia Demo,243,no,none,no,,,0,0
+demo-0147,2026-12-05T13:03:00-05:00,Asistente Clinica Demo,182,not_asked,none,no,,,0,0
+demo-0148,2026-12-04T17:05:00-05:00,Asistente Academia Demo,210,yes,ok,no,,,0,0
+demo-0149,2026-12-07T17:27:00-05:00,Asistente Taller Demo,267,yes,ok,no,,,0,0
+demo-0150,2026-12-03T15:12:00-05:00,Asistente Taller Demo,199,no,none,yes,pide hablar con una persona,yes,0,0

@@ -17,4 +17,5 @@ shot 04-automation-audit-guide reconcile "npm run -s reconcile" "npm run reconci
 shot 05-interview-scheduling-voice-agent plan "npm run -s plan" "npm run plan"
 shot 06-voice-agent-prompt-guide check "npm run -s check" "npm run check"
 shot 06-voice-agent-prompt-guide check-good "npm run -s check:good" "npm run check:good"
+MAX_LINES=44 shot 07-voice-agent-call-metrics report "npm run -s report" "npm run report"
 echo "Capturas generadas."
