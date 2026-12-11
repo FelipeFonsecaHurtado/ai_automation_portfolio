@@ -150,18 +150,18 @@ jobs:
       - run: npm test
 
   voice-scenario-tests:
-    name: 08 · voice-scenario-tests-recovery
+    name: 09 · voice-agent-scenario-tests
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: projects/08-voice-scenario-tests-recovery
+        working-directory: projects/09-voice-agent-scenario-tests
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: projects/08-voice-scenario-tests-recovery/package-lock.json
+          cache-dependency-path: projects/09-voice-agent-scenario-tests/package-lock.json
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
