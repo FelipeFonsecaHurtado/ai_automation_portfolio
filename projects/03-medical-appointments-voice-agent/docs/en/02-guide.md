@@ -14,7 +14,7 @@ Estimated time: 1 to 2 hours with a scheduling system that has a REST API.
 npm install && npm test && npm run demo
 ```
 
-If the 48 tests pass, your environment is fine. The demo runs against a simulated scheduling API.
+If the 63 tests pass, your environment is fine. The demo runs against a simulated scheduling API.
 
 ## Step 2. Connect your scheduling provider
 
@@ -25,7 +25,8 @@ Open `src/httpProvider.ts` and review every method marked `CAMBIAR AQUÍ` (chang
 | `listDoctors`, `listAppointmentTypes` | Catalog path and field names |
 | `getAvailability` | Path and date format; must return a list of ISO time slots |
 | `findPatient`, `createPatient` | Lookup by ID number; the 404 "not found" case is already handled |
-| `upsertAppointment` | Must update instead of duplicating when the same ID arrives. If your API only has `POST`, see "Idempotency" below |
+| `upsertAppointment` | Must update instead of duplicating when the same ID arrives. If your API only has `POST`, see "Idempotency" below. It is also what **reschedules** (same ID, new time) |
+| `cancelAppointment` | Cancel with `DELETE` or a status change. If the appointment no longer exists it must surface as `ProviderError(404)`: the tool treats it as "already cancelled" |
 
 **Golden rule:** every HTTP error must come out as `ProviderError(status)`. What gets retried depends on that code.
 
@@ -64,6 +65,11 @@ Use [the prompt template](01-agent-prompt.md). Make test calls with hard cases: 
 | `DOCTOR_AMBIGUO` | The name matches several doctors | The agent asks which one |
 | `TIPO_CITA_AMBIGUO` | The ID points to two different types | The agent transfers: it never guesses |
 | `FALTAN_DATOS` | The model left out a required field | Check the tool description in your platform |
+| `CITA_NO_ENCONTRADA` | The ID matches no appointment **of that patient** | The agent reads `data.appointments` and asks which one. Another person's appointment is never touched |
+| `CITA_AMBIGUA` | The ID resembles more than one of the patient's appointments | The agent asks which one: no guessing |
+| `CITA_PASADA` | The appointment already passed | The agent says so and offers to book a new one |
+| `HORARIO_NO_DISPONIBLE` | The new time is taken | The current appointment **was not moved**; the agent offers one of `data.alternatives` |
+| `FECHA_PASADA` | The new time is in the past | The agent asks for another date |
 
 ## Design decisions worth keeping
 

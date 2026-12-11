@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { resolveDoctor } from "./idRepair.ts";
+import { resolveAppointment, resolveDoctor } from "./idRepair.ts";
 import { prepareAppointment } from "./prepareAppointment.ts";
 import { withRetry, type RetryOptions } from "./retry.ts";
 import { ProviderError, type SchedulingProvider, type ToolResult } from "./types.ts";
@@ -213,6 +213,101 @@ export async function createAppointment(ctx: ToolContext, input: Input): Promise
   }
 }
 
+/** Fecha YYYY-MM-DD de un instante, vista en la zona horaria de la clínica. */
+export function dateInZone(iso: string, timeZone: string): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
+}
+
+const summary = (a: { id: string; start: string }) => ({ appointmentId: a.id, start: a.start });
+
+/**
+ * 9. Cancelar cita.
+ *  - El ID se busca solo entre las citas de ESE paciente: nunca se cancela la cita de otra persona.
+ *  - Una cita que ya pasó no se cancela.
+ *  - Es seguro reintentar: si el proveedor responde 404 (ya no existe, por ejemplo porque el 1.er intento
+ *    se aplicó y devolvió 5xx), se devuelve éxito con alreadyCancelled: true.
+ */
+export async function cancelAppointment(ctx: ToolContext, input: Input): Promise<ToolResult> {
+  const patientId = str(input.patientId);
+  if (!patientId) return { ok: false, code: "FALTA_PACIENTE", message: "Falta el ID del paciente" };
+  try {
+    const mine = await withRetry(() => ctx.provider.findAppointments(patientId), ctx.retry);
+    const r = resolveAppointment(mine, str(input.appointmentId));
+    if (!r.ok) {
+      return { ok: false, code: r.reason === "ambiguous" ? "CITA_AMBIGUA" : "CITA_NO_ENCONTRADA", message: r.note, data: { appointments: mine.map(summary) } };
+    }
+    const now = ctx.now?.() ?? new Date();
+    if (Date.parse(r.value.start) < now.getTime()) {
+      return { ok: false, code: "CITA_PASADA", message: "La cita ya pasó y no se puede cancelar", data: { appointment: summary(r.value) } };
+    }
+    const corrections = r.method === "exact" ? [] : [r.note];
+    let alreadyCancelled = false;
+    try {
+      await withRetry(() => ctx.provider.cancelAppointment(r.value.id), {
+        ...ctx.retry,
+        onRetry: (error, attempt) => {
+          corrections.push(`Reintento ${attempt} tras error ${error.status} del proveedor`);
+          ctx.retry?.onRetry?.(error, attempt);
+        },
+      });
+    } catch (e) {
+      if (!(e instanceof ProviderError && e.status === 404)) throw e;
+      alreadyCancelled = true;
+      corrections.push("404 tratado como 'ya cancelada'");
+    }
+    return { ok: true, data: { appointmentId: r.value.id, start: r.value.start, cancelled: true, alreadyCancelled }, corrections };
+  } catch (e) {
+    return providerFailure(e);
+  }
+}
+
+/**
+ * 10. Reagendar una cita.
+ *  - Primero comprueba que el horario nuevo esté libre; si no lo está NO toca la cita actual y devuelve
+ *    otros horarios del mismo día para ofrecer.
+ *  - Mueve la cita con el mismo ID (el proveedor actualiza, no duplica): reintentar es seguro y nunca
+ *    quedan dos citas ni ninguna.
+ */
+export async function rescheduleAppointment(ctx: ToolContext, input: Input): Promise<ToolResult> {
+  const patientId = str(input.patientId);
+  const newStart = str(input.newStart);
+  if (!patientId || !newStart || Number.isNaN(Date.parse(newStart))) {
+    return { ok: false, code: "FALTAN_DATOS", message: "Se necesitan patientId, appointmentId y newStart (ISO 8601 con zona horaria)" };
+  }
+  const now = (ctx.now?.() ?? new Date()).getTime();
+  if (Date.parse(newStart) <= now) return { ok: false, code: "FECHA_PASADA", message: "El horario nuevo ya pasó" };
+  try {
+    const mine = await withRetry(() => ctx.provider.findAppointments(patientId), ctx.retry);
+    const r = resolveAppointment(mine, str(input.appointmentId));
+    if (!r.ok) {
+      return { ok: false, code: r.reason === "ambiguous" ? "CITA_AMBIGUA" : "CITA_NO_ENCONTRADA", message: r.note, data: { appointments: mine.map(summary) } };
+    }
+    const current = r.value;
+    if (Date.parse(current.start) < now) return { ok: false, code: "CITA_PASADA", message: "La cita ya pasó y no se puede reagendar" };
+    const corrections = r.method === "exact" ? [] : [r.note];
+    if (Date.parse(current.start) === Date.parse(newStart)) {
+      return { ok: true, data: { appointmentId: current.id, start: current.start, changed: false }, corrections };
+    }
+
+    const date = dateInZone(newStart, ctx.clinic.timeZone);
+    const slots = await withRetry(() => ctx.provider.getAvailability(current.doctorId, date), ctx.retry);
+    if (!slots.some((s) => Date.parse(s) === Date.parse(newStart))) {
+      return { ok: false, code: "HORARIO_NO_DISPONIBLE", message: "Ese horario no está libre; ofrece otro del mismo día", data: { date, alternatives: slots }, corrections };
+    }
+
+    const saved = await withRetry(() => ctx.provider.upsertAppointment({ ...current, start: newStart }), {
+      ...ctx.retry,
+      onRetry: (error, attempt) => {
+        corrections.push(`Reintento ${attempt} tras error ${error.status} del proveedor`);
+        ctx.retry?.onRetry?.(error, attempt);
+      },
+    });
+    return { ok: true, data: { appointmentId: saved.id, previousStart: current.start, start: saved.start, changed: true }, corrections };
+  } catch (e) {
+    return providerFailure(e);
+  }
+}
+
 export const TOOLS = {
   get_clinic_context: (ctx: ToolContext, _input: Input) => getClinicContext(ctx),
   get_doctor_id: getDoctorId,
@@ -222,6 +317,8 @@ export const TOOLS = {
   create_patient: createPatient,
   find_appointment: findAppointment,
   create_appointment: createAppointment,
+  cancel_appointment: cancelAppointment,
+  reschedule_appointment: rescheduleAppointment,
 } as const;
 
 export type ToolName = keyof typeof TOOLS;

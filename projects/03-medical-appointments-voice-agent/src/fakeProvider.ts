@@ -121,4 +121,11 @@ export class FakeProvider implements SchedulingProvider {
     this.appointments.set(appointment.id, appointment); // mismo id: actualiza, no duplica
     return appointment;
   }
+
+  async cancelAppointment(appointmentId: string): Promise<void> {
+    const f = this.maybeFail("cancelAppointment");
+    if (f?.applyBeforeFailing) this.appointments.delete(appointmentId);
+    if (f) throw new ProviderError(f.status, "Error simulado del proveedor");
+    if (!this.appointments.delete(appointmentId)) throw new ProviderError(404, "La cita no existe");
+  }
 }

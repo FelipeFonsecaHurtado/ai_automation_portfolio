@@ -14,7 +14,7 @@ Tiempo aproximado: 1 a 2 horas con una agenda que tenga API REST.
 npm install && npm test && npm run demo
 ```
 
-Si los 48 tests pasan, el entorno está bien. La demo corre contra una agenda simulada.
+Si los 63 tests pasan, el entorno está bien. La demo corre contra una agenda simulada.
 
 ## Paso 2. Conecta tu proveedor de agenda
 
@@ -25,7 +25,8 @@ Abre `src/httpProvider.ts` y revisa cada método marcado `CAMBIAR AQUÍ`:
 | `listDoctors`, `listAppointmentTypes` | Ruta del catálogo y nombres de campos |
 | `getAvailability` | Ruta y formato de fecha; debe devolver una lista de horarios ISO |
 | `findPatient`, `createPatient` | Búsqueda por documento; el 404 de "no existe" ya está contemplado |
-| `upsertAppointment` | Debe actualizar y no duplicar si llega el mismo ID. Si tu API solo tiene `POST`, ver "Idempotencia" abajo |
+| `upsertAppointment` | Debe actualizar y no duplicar si llega el mismo ID. Si tu API solo tiene `POST`, ver "Idempotencia" abajo. También sirve para **reagendar** (mismo ID, hora nueva) |
+| `cancelAppointment` | Cancelar con `DELETE` o con un cambio de estado. Si la cita ya no existe debe salir como `ProviderError(404)`: la herramienta lo trata como "ya cancelada" |
 
 **Regla de oro:** todo error HTTP debe salir como `ProviderError(status)`. De ese código depende qué se reintenta.
 
@@ -64,6 +65,11 @@ Usa [la plantilla del prompt](01-prompt-del-agente.md). Haz llamadas de prueba c
 | `DOCTOR_AMBIGUO` | El nombre coincide con varios doctores | El agente pregunta cuál |
 | `TIPO_CITA_AMBIGUO` | El ID apunta a dos tipos distintos | El agente transfiere: no se adivina |
 | `FALTAN_DATOS` | El modelo no mandó un campo requerido | Revisa la descripción de la herramienta en tu plataforma |
+| `CITA_NO_ENCONTRADA` | El ID no corresponde a ninguna cita **de ese paciente** | El agente lee `data.appointments` y pregunta cuál. Nunca se toca la cita de otra persona |
+| `CITA_AMBIGUA` | El ID se parece a más de una cita del paciente | El agente pregunta cuál: no se adivina |
+| `CITA_PASADA` | La cita ya pasó | El agente lo dice y ofrece agendar una nueva |
+| `HORARIO_NO_DISPONIBLE` | El horario nuevo está ocupado | La cita actual **no se movió**; el agente ofrece uno de `data.alternatives` |
+| `FECHA_PASADA` | El horario nuevo ya pasó | El agente pide otra fecha |
 
 ## Decisiones de diseño que conviene mantener
 

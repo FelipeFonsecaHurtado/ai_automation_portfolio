@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="921" height="461" viewBox="0 0 921 461" role="img" aria-label="npm run demo:changes">
+<rect width="921" height="461" rx="10" fill="#0d1117"/>
+<rect width="100%" height="30" rx="10" fill="#161b22"/><rect y="20" width="100%" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="5" fill="#ff5f56"/><circle cx="36" cy="15" r="5" fill="#ffbd2e"/><circle cx="54" cy="15" r="5" fill="#27c93f"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13.5" xml:space="preserve">
+<text x="20" y="56" fill="#79c0ff" font-weight="bold">$ npm run demo:changes</text>
+<text x="20" y="75" fill="#c9d1d9">Cita creada: 2026-12-03T10:30:00-05:00</text>
+<text x="20" y="94" fill="#c9d1d9"></text>
+<text x="20" y="113" fill="#c9d1d9">1. Reagendar a un horario ocupado</text>
+<text x="20" y="132" fill="#c9d1d9">   ok=false  code=HORARIO_NO_DISPONIBLE</text>
+<text x="20" y="151" fill="#c9d1d9">   la cita NO se movió: sigue en 2026-12-03T10:30:00-05:00</text>
+<text x="20" y="170" fill="#c9d1d9"></text>
+<text x="20" y="189" fill="#c9d1d9">2. Reagendar a un horario libre</text>
+<text x="20" y="208" fill="#c9d1d9">   ok=true</text>
+<text x="20" y="227" fill="#c9d1d9">   mismo ID, ahora en 2026-12-04T16:30:00-05:00 (la agenda tiene 2 citas: la suya y la de la otra perso…</text>
+<text x="20" y="246" fill="#c9d1d9"></text>
+<text x="20" y="265" fill="#c9d1d9">3. Cancelar la cita de otra persona</text>
+<text x="20" y="284" fill="#c9d1d9">   ok=false  code=CITA_NO_ENCONTRADA</text>
+<text x="20" y="303" fill="#c9d1d9">   la cita sigue ahí: 2026-12-04T16:30:00-05:00</text>
+<text x="20" y="322" fill="#c9d1d9"></text>
+<text x="20" y="341" fill="#c9d1d9">4. Cancelar con un ID mal copiado y un 500 que sí se aplicó</text>
+<text x="20" y="360" fill="#c9d1d9">   ok=true</text>
+<text x="20" y="379" fill="#c9d1d9">   - ID de cita corregido (diferencia de 1 caracteres)</text>
+<text x="20" y="398" fill="#c9d1d9">   - Reintento 1 tras error 500 del proveedor</text>
+<text x="20" y="417" fill="#c9d1d9">   - 404 tratado como 'ya cancelada'</text>
+<text x="20" y="436" fill="#c9d1d9">   citas que quedan: cita-de-otra-persona</text>
+</g></svg>

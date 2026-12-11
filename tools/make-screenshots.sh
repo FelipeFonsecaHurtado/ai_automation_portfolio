@@ -12,6 +12,7 @@ shot() { # <proyecto> <nombre> <comando npm> <texto mostrado>
 
 shot 01-voice-callback-scheduler demo "npm run -s demo" "npm run demo"
 shot 03-medical-appointments-voice-agent demo "npm run -s demo" "npm run demo"
+shot 03-medical-appointments-voice-agent demo-changes "npm run -s demo:changes" "npm run demo:changes"
 shot 04-automation-audit-guide audit "npm run -s audit" "npm run audit"
 shot 04-automation-audit-guide reconcile "npm run -s reconcile" "npm run reconcile"
 shot 05-interview-scheduling-voice-agent plan "npm run -s plan" "npm run plan"

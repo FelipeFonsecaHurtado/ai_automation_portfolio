@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { resolveAppointmentType, resolveDoctor } from "../src/idRepair.ts";
+import { resolveAppointment, resolveAppointmentType, resolveDoctor } from "../src/idRepair.ts";
 import { DEMO_APPOINTMENT_TYPES as TYPES, DEMO_DOCTORS as DOCTORS } from "../src/fakeProvider.ts";
 
 const [general, control, specialist] = TYPES;
@@ -78,4 +78,22 @@ test("tipo de cita: ID vacío o desconocido", () => {
   const r = resolveAppointmentType(TYPES, "zzzzzzzz-zzzz-zzzz-zzzz-zzzzzzzzzzzz");
   assert.equal(!r.ok && r.reason, "not-found");
   assert.ok(control);
+});
+
+test("resolveAppointment: exacto, casi igual, inicio y final, y ambiguo", () => {
+  const mk = (id: string) => ({ id, patientId: "p", doctorId: "d", appointmentTypeId: "t", start: "2026-12-03T10:00:00-05:00" });
+  const a = mk("aaaaaaaa-1111-4111-8111-111111111111");
+  const b = mk("bbbbbbbb-2222-4222-8222-222222222222");
+  const exact = resolveAppointment([a, b], a.id);
+  assert.ok(exact.ok && exact.method === "exact");
+  const close = resolveAppointment([a, b], "aaaaaaaa-1111-4111-8111-11111111111X");
+  assert.ok(close.ok && close.method === "fuzzy" && close.value.id === a.id);
+  const mixed = resolveAppointment([a, b], "aaaaaaaa-9999-4999-8999-222222222222");
+  assert.equal(mixed.ok, false);
+  assert.equal(!mixed.ok && mixed.reason, "ambiguous");
+  const partial = resolveAppointment([a, b], "aaaaaaaa-0000-4000-8000-111111111111");
+  assert.ok(partial.ok && partial.method === "partial" && partial.value.id === a.id);
+  const none = resolveAppointment([a, b], "zzzzzzzz-0000-4000-8000-000000000000");
+  assert.equal(!none.ok && none.reason, "not-found");
+  assert.equal(!resolveAppointment([a], "").ok, true);
 });

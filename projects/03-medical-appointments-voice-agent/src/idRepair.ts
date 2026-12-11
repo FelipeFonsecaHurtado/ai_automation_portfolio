@@ -1,4 +1,4 @@
-import type { AppointmentType, Doctor } from "./types.ts";
+import type { Appointment, AppointmentType, Doctor } from "./types.ts";
 import { levenshtein, normalizeName } from "./similarity.ts";
 
 // Los modelos de lenguaje copian mal los identificadores largos (UUID de 36 caracteres):
@@ -100,4 +100,39 @@ export function resolveAppointmentType(
   if (others > 0) return { ok: false, reason: "ambiguous", note: "Más de un tipo de cita coincide parcialmente" };
 
   return { ok: false, reason: "not-found", note: "El ID no corresponde a ningún tipo de cita" };
+}
+
+/**
+ * Cita del paciente: el ID que dijo el modelo se busca SOLO entre las citas de ese paciente
+ * (así nunca se toca la cita de otra persona), con los mismos tres niveles que el tipo de cita.
+ */
+export function resolveAppointment(
+  appointments: Appointment[],
+  inputId: string | null | undefined,
+): RepairResult<Appointment> {
+  const id = inputId?.trim() ?? "";
+  if (!id) return { ok: false, reason: "not-found", note: "No llegó el ID de la cita" };
+
+  const exact = appointments.find((a) => a.id === id);
+  if (exact) return { ok: true, value: exact, method: "exact", note: "ID de cita válido" };
+
+  const close = appointments.filter((a) => levenshtein(a.id, id) <= MAX_ID_DISTANCE);
+  if (close.length === 1 && close[0]) {
+    return { ok: true, value: close[0], method: "fuzzy", note: `ID de cita corregido (diferencia de ${levenshtein(close[0].id, id)} caracteres)` };
+  }
+  if (close.length > 1) return { ok: false, reason: "ambiguous", note: "El ID se parece a más de una cita del paciente" };
+
+  const byStart = id.length >= PREFIX_LENGTH ? appointments.filter((a) => a.id.startsWith(id.slice(0, PREFIX_LENGTH))) : [];
+  const byEnd = id.length >= SUFFIX_LENGTH ? appointments.filter((a) => a.id.endsWith(id.slice(-SUFFIX_LENGTH))) : [];
+  const both = byStart.filter((a) => byEnd.some((b) => b.id === a.id));
+  if (byStart.length > 0 && byEnd.length > 0) {
+    if (both.length === 1 && both[0]) return { ok: true, value: both[0], method: "partial", note: "ID de cita corregido por inicio y final" };
+    return { ok: false, reason: "ambiguous", note: "El inicio y el final del ID apuntan a citas distintas" };
+  }
+  const single = byStart.length === 1 ? byStart[0] : byEnd.length === 1 ? byEnd[0] : undefined;
+  if (single && byStart.length + byEnd.length === 1) {
+    return { ok: true, value: single, method: "partial", note: "ID de cita corregido por inicio o por final" };
+  }
+  if (byStart.length + byEnd.length > 0) return { ok: false, reason: "ambiguous", note: "Más de una cita coincide parcialmente" };
+  return { ok: false, reason: "not-found", note: "El ID no corresponde a ninguna cita de este paciente" };
 }

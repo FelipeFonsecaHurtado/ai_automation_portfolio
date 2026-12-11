@@ -48,6 +48,8 @@ export interface SchedulingProvider {
   findAppointments(patientId: string): Promise<Appointment[]>;
   /** Crea la cita, o la actualiza si ya existe una con el mismo id (no duplica). */
   upsertAppointment(appointment: Appointment): Promise<Appointment>;
+  /** Cancela la cita. Lanza ProviderError(404) si ya no existe (la herramienta lo trata como "ya cancelada"). */
+  cancelAppointment(appointmentId: string): Promise<void>;
 }
 
 /** Forma común de respuesta de todas las herramientas. */

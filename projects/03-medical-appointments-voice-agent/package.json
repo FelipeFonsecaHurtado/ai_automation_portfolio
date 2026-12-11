@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "demo": "node scripts/demo.ts",
     "start": "node src/server.ts",
-    "build": "node scripts/build-n8n.mjs"
+    "build": "node scripts/build-n8n.mjs",
+    "demo:changes": "node scripts/demo-changes.ts"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

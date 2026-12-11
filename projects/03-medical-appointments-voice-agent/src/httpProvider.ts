@@ -75,4 +75,9 @@ export class HttpProvider implements SchedulingProvider {
     // PUT con el id en la ruta: si ya existe se actualiza, así el reintento no duplica la cita.
     return (await this.request<Appointment>("PUT", `/appointments/${encodeURIComponent(appointment.id)}`, appointment)) as Appointment;
   }
+  async cancelAppointment(appointmentId: string) {
+    // CAMBIAR AQUÍ: algunos proveedores cancelan con DELETE y otros con un cambio de estado (PATCH).
+    // Un 404 significa que la cita ya no existe y se conserva como ProviderError(404).
+    await this.request("DELETE", `/appointments/${encodeURIComponent(appointmentId)}`);
+  }
 }

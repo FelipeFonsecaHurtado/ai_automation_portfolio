@@ -41,7 +41,7 @@ Cada rama termina en un nodo "Respond to Webhook", así la plataforma de voz rec
 | Corrección de IDs | `idRepair.ts` | El mismo código, dentro del nodo Code |
 | Idempotencia | UUID generado una vez, `PUT` por ID | Igual |
 | Errores | `code` + `transferToHuman` | Salida de error de cada nodo, sin "continuar ante fallo" |
-| Pruebas | 48 tests | Pruebas del JSON y del código del nodo |
+| Pruebas | 63 tests | Pruebas del JSON y del código del nodo |
 
 Por eso los reintentos de n8n se usan solo en peticiones que se pueden repetir sin riesgo (las dos consultas y el `PUT` por ID). No los pongas en un `POST` que cree algo sin ID propio: reintentar un error que sí se aplicó duplicaría el registro.
 

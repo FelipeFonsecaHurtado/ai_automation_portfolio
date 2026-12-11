@@ -41,7 +41,7 @@ Every branch ends in a "Respond to Webhook" node, so the voice platform gets the
 | ID repair | `idRepair.ts` | The same code, inside the Code node |
 | Idempotency | UUID generated once, `PUT` by ID | Same |
 | Errors | `code` + `transferToHuman` | Each node's error output, no "continue on fail" |
-| Tests | 48 tests | Tests of the JSON and of the node's code |
+| Tests | 63 tests | Tests of the JSON and of the node's code |
 
 That is why n8n retries are used only on requests that can be repeated safely (the two lookups and the `PUT` by ID). Do not put them on a `POST` that creates something without its own ID: retrying an error that was actually applied would duplicate the record.
 
