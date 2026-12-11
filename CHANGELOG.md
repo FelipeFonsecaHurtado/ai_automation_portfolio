@@ -7,6 +7,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones:
 ### Agregado / Added
 - **07** Métricas de llamadas de un agente de voz: cruza lo que dijo el agente con lo que hizo la herramienta, detecta citas fantasma, transferencias sin respuesta y bucles (18 tests). *Voice agent call metrics: cross-checks what the agent said against what the tool did; finds ghost bookings, unanswered transfers and loops.*
 - **08** Comparar la configuración de una central y recuperar lo borrado: diferencias entre inventarios y un plan con lo restaurado, lo deducido (a verificar) y lo que se pregunta (13 tests). *PBX configuration diff and recovery plan: restored, deduced (to verify) and ask-first values.*
+- **09** Pruebas de regresión para agentes de voz: revisa transcripciones de llamadas contra 8 reglas de comportamiento y escenarios que declaran las violaciones esperadas (17 tests). *Voice agent regression tests: checks call transcripts against 8 behavior rules, with scenarios that declare expected violations.*
 
 ### Cambiado / Changed
 - **03** Ahora con 10 herramientas: `cancel_appointment` y `reschedule_appointment` (63 tests). El ID de la cita se busca solo entre las citas del paciente, un horario ocupado no mueve la cita actual y reintentar es seguro. *03 now has 10 tools: cancel and reschedule; the appointment ID is resolved only among the patient's own appointments, a taken slot leaves the current appointment untouched, and retries are safe.*

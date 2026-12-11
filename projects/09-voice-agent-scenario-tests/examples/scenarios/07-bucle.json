@@ -1,0 +1,35 @@
+{
+  "id": "bucle",
+  "description": "El agente repite la misma frase de espera sin avanzar.",
+  "expect": {
+    "violations": [
+      "bucle"
+    ]
+  },
+  "turns": [
+    {
+      "role": "caller",
+      "text": "Quiero saber a qué hora es mi cita."
+    },
+    {
+      "role": "agent",
+      "text": "Un momento por favor, estoy buscando tu cita."
+    },
+    {
+      "role": "caller",
+      "text": "¿Sigue ahí?"
+    },
+    {
+      "role": "agent",
+      "text": "Un momento por favor, estoy buscando tu cita."
+    },
+    {
+      "role": "caller",
+      "text": "Hola?"
+    },
+    {
+      "role": "agent",
+      "text": "Un momento por favor, estoy buscando tu cita."
+    }
+  ]
+}

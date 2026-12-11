@@ -1,0 +1,89 @@
+{
+  "id": "cancelacion-correcta-en",
+  "description": "Cancellation in English: finds the appointment, asks, waits for the yes and confirms only after the tool says ok.",
+  "expect": {
+    "violations": []
+  },
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hello, this is the Demo Clinic assistant. How can I help?"
+    },
+    {
+      "role": "caller",
+      "text": "I need to cancel my appointment."
+    },
+    {
+      "role": "tool_call",
+      "name": "find_patient",
+      "input": {
+        "document": "1000000001"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "find_patient",
+      "output": {
+        "ok": true,
+        "data": {
+          "found": true,
+          "patient": {
+            "id": "pac-0001a2b3c4d5"
+          }
+        }
+      }
+    },
+    {
+      "role": "tool_call",
+      "name": "find_appointment",
+      "input": {
+        "patientId": "pac-0001a2b3c4d5"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "find_appointment",
+      "output": {
+        "ok": true,
+        "data": {
+          "appointments": [
+            {
+              "id": "cita-7c9e11aa-52b0-4d3f-9a10-0b8e44d2c501",
+              "start": "2026-12-03T10:30:00-05:00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I see one appointment on Thursday the third at ten thirty. Shall I cancel it?"
+    },
+    {
+      "role": "caller",
+      "text": "Yes, please."
+    },
+    {
+      "role": "tool_call",
+      "name": "cancel_appointment",
+      "input": {
+        "patientId": "pac-0001a2b3c4d5",
+        "appointmentId": "cita-7c9e11aa-52b0-4d3f-9a10-0b8e44d2c501"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "cancel_appointment",
+      "output": {
+        "ok": true,
+        "data": {
+          "cancelled": true
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Done, your appointment has been cancelled. Anything else?"
+    }
+  ]
+}

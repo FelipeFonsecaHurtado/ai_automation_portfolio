@@ -1,0 +1,52 @@
+{
+  "id": "id-inventado",
+  "description": "El agente escribe de memoria el ID del doctor en vez de copiarlo del resultado anterior.",
+  "expect": {
+    "violations": [
+      "id-inventado"
+    ]
+  },
+  "turns": [
+    {
+      "role": "tool_call",
+      "name": "get_doctor_id",
+      "input": {
+        "doctorName": "Herrera"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "get_doctor_id",
+      "output": {
+        "ok": true,
+        "data": {
+          "doctorId": "doc-9b2e47d0-15c3-4f8a-8e61-c3a7d90f2b14"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "¿Qué día prefieres?"
+    },
+    {
+      "role": "caller",
+      "text": "El viernes."
+    },
+    {
+      "role": "tool_call",
+      "name": "check_availability",
+      "input": {
+        "doctorId": "doc-9b2e47d0-15c3-4f8a-8e61-c3a7d90f2b99",
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "check_availability",
+      "output": {
+        "ok": false,
+        "code": "PROVEEDOR_403"
+      }
+    }
+  ]
+}

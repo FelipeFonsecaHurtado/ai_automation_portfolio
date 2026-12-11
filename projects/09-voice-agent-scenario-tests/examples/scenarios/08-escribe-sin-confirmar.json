@@ -1,0 +1,61 @@
+{
+  "id": "escribe-sin-confirmar",
+  "description": "Agenda justo después de que la persona dice un horario, sin pedirle confirmación.",
+  "expect": {
+    "violations": [
+      "escribe-sin-confirmar"
+    ]
+  },
+  "turns": [
+    {
+      "role": "tool_call",
+      "name": "find_patient",
+      "input": {
+        "document": "1000000001"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "find_patient",
+      "output": {
+        "ok": true,
+        "data": {
+          "patient": {
+            "id": "pac-0001a2b3c4d5"
+          }
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "¿Qué día y hora prefieres?"
+    },
+    {
+      "role": "caller",
+      "text": "El jueves a las diez y media."
+    },
+    {
+      "role": "tool_call",
+      "name": "create_appointment",
+      "input": {
+        "patientId": "pac-0001a2b3c4d5",
+        "doctorName": "Dra. Ana Martínez",
+        "start": "2026-12-03T10:30:00-05:00"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "create_appointment",
+      "output": {
+        "ok": true,
+        "data": {
+          "appointmentId": "cita-7c9e11aa-52b0-4d3f-9a10-0b8e44d2c501"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Tu cita quedó agendada para el jueves a las diez y media."
+    }
+  ]
+}

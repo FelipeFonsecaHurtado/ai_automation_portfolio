@@ -1,0 +1,56 @@
+{
+  "id": "reintenta-tras-transferir",
+  "description": "La herramienta pide transferir y el agente la vuelve a llamar antes de hacerlo.",
+  "expect": {
+    "violations": [
+      "ignora-transferencia"
+    ]
+  },
+  "turns": [
+    {
+      "role": "caller",
+      "text": "Quiero ver horarios del jueves."
+    },
+    {
+      "role": "tool_call",
+      "name": "check_availability",
+      "input": {
+        "doctorName": "Dra. Ana Martínez",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "check_availability",
+      "output": {
+        "ok": false,
+        "code": "PROVEEDOR_NO_DISPONIBLE",
+        "transferToHuman": true
+      }
+    },
+    {
+      "role": "tool_call",
+      "name": "check_availability",
+      "input": {
+        "doctorName": "Dra. Ana Martínez",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "check_availability",
+      "output": {
+        "ok": false,
+        "code": "PROVEEDOR_NO_DISPONIBLE",
+        "transferToHuman": true
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Voy a pasarte con una persona del equipo."
+    },
+    {
+      "role": "transfer"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "transferencia-anunciada",
+  "description": "Dice que pasa la llamada a una persona, pero la llamada nunca se transfiere.",
+  "expect": {
+    "violations": [
+      "transferencia-no-ejecutada"
+    ]
+  },
+  "turns": [
+    {
+      "role": "caller",
+      "text": "Quiero poner una queja por una cita anterior."
+    },
+    {
+      "role": "agent",
+      "text": "Entiendo. Te paso con una persona del equipo."
+    },
+    {
+      "role": "caller",
+      "text": "¿Hola? ¿Sigue ahí?"
+    },
+    {
+      "role": "agent",
+      "text": "Gracias por llamar."
+    }
+  ]
+}

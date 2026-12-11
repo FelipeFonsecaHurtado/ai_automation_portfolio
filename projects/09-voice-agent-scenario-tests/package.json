@@ -1,0 +1,20 @@
+{
+  "name": "voice-agent-scenario-tests",
+  "version": "1.0.0",
+  "description": "Pruebas de regresión para agentes de voz: revisa transcripciones de llamadas contra reglas de comportamiento (no confirmar sin la herramienta, no inventar IDs, ejecutar la transferencia anunciada, no entrar en bucle). Sin dependencias.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "scenarios": "node scripts/run.ts examples/scenarios",
+    "scenarios:en": "node scripts/run.ts examples/scenarios en"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}

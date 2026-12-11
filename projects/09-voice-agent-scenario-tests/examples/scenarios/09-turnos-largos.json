@@ -1,0 +1,20 @@
+{
+  "id": "turnos-largos",
+  "description": "Un turno demasiado largo para teléfono y dos preguntas a la vez.",
+  "expect": {
+    "violations": [
+      "turno-largo",
+      "varias-preguntas"
+    ]
+  },
+  "turns": [
+    {
+      "role": "caller",
+      "text": "Hola, quiero una cita."
+    },
+    {
+      "role": "agent",
+      "text": "Con gusto te ayudo a agendar tu cita médica en la Clínica Demo, donde contamos con medicina general, cardiología, dermatología y pediatría, con horarios de lunes a viernes por la mañana y por la tarde y los sábados hasta el mediodía, y antes de continuar necesito saber con qué doctor quieres la cita y qué día te queda mejor para venir a la clínica? ¿Y con qué documento te registramos?"
+    }
+  ]
+}
