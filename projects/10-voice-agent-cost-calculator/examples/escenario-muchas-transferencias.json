@@ -1,0 +1,24 @@
+{
+  "name": "Línea con muchas transferencias (ejemplo ficticio)",
+  "currency": "USD",
+  "monthlyCalls": 6000,
+  "agent": {
+    "avgCallMinutes": 3,
+    "platformPerMinute": 0.09,
+    "telephonyPerMinute": 0.02,
+    "bookingRate": 0.2,
+    "transferRate": 0.55,
+    "humanMinutesPerTransfer": 3.5,
+    "transferBookingRate": 0.5,
+    "ghostBookingRate": 0.06,
+    "recontactMinutes": 6,
+    "fixedMonthly": 600,
+    "setupCost": 4000
+  },
+  "human": {
+    "hourlyCost": 4.5,
+    "occupancy": 0.55,
+    "minutesPerCall": 5,
+    "bookingRate": 0.55
+  }
+}

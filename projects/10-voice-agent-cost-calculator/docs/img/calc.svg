@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="686" height="651" viewBox="0 0 686 651" role="img" aria-label="npm run calc">
+<rect width="686" height="651" rx="10" fill="#0d1117"/>
+<rect width="100%" height="30" rx="10" fill="#161b22"/><rect y="20" width="100%" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="5" fill="#ff5f56"/><circle cx="36" cy="15" r="5" fill="#ffbd2e"/><circle cx="54" cy="15" r="5" fill="#27c93f"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13.5" xml:space="preserve">
+<text x="20" y="56" fill="#79c0ff" font-weight="bold">$ npm run calc</text>
+<text x="20" y="75" fill="#c9d1d9">Línea de citas (ejemplo ficticio)</text>
+<text x="20" y="94" fill="#c9d1d9">=================================</text>
+<text x="20" y="113" fill="#c9d1d9">Costo de un agente de voz frente a un equipo humano</text>
+<text x="20" y="132" fill="#c9d1d9">6,000 llamadas al mes · agente 3 min por llamada · persona 5 min por llamada</text>
+<text x="20" y="151" fill="#c9d1d9"></text>
+<text x="20" y="170" fill="#c9d1d9">                              Solo personas    Con agente de voz</text>
+<text x="20" y="189" fill="#c9d1d9">  Costo al mes                 USD 4,090.91         USD 3,250.91</text>
+<text x="20" y="208" fill="#c9d1d9">  Costo por llamada                USD 0.68             USD 0.54</text>
+<text x="20" y="227" fill="#c9d1d9">  Citas al mes                        3,300                3,300</text>
+<text x="20" y="246" fill="#c9d1d9">  Costo por cita                   USD 1.24             USD 0.99</text>
+<text x="20" y="265" fill="#c9d1d9"></text>
+<text x="20" y="284" fill="#c9d1d9">Qué hay dentro del costo con agente:</text>
+<text x="20" y="303" fill="#c9d1d9">  Plataforma y telefonía                         USD 1,980.00</text>
+<text x="20" y="322" fill="#c9d1d9">  Personas atendiendo transferencias               USD 572.73</text>
+<text x="20" y="341" fill="#c9d1d9">  Volver a llamar por citas fantasma                USD 98.18</text>
+<text x="20" y="360" fill="#c9d1d9">  Costo fijo (seguimiento, licencias)              USD 600.00</text>
+<text x="20" y="379" fill="#c9d1d9"></text>
+<text x="20" y="398" fill="#c9d1d9">Ahorro al mes: USD 840.00 (20.5%)</text>
+<text x="20" y="417" fill="#c9d1d9">Con estos números el agente CONVIENE</text>
+<text x="20" y="436" fill="#c9d1d9">Punto de equilibrio: desde 2,500 llamadas al mes</text>
+<text x="20" y="455" fill="#c9d1d9">Recuperas lo invertido en 4.8 meses</text>
+<text x="20" y="474" fill="#c9d1d9">Deja de convenir si las transferencias pasan de 49.3%</text>
+<text x="20" y="493" fill="#c9d1d9"></text>
+<text x="20" y="512" fill="#c9d1d9">Si cambia la tasa de transferencias:</text>
+<text x="20" y="531" fill="#c9d1d9">  Transfiere  10.0%   Ahorro al mes:       USD 1,126.36 (27.5%)</text>
+<text x="20" y="550" fill="#c9d1d9">  Transfiere  20.0%   Ahorro al mes:         USD 840.00 (20.5%)</text>
+<text x="20" y="569" fill="#c9d1d9">  Transfiere  30.0%   Ahorro al mes:         USD 553.64 (13.5%)</text>
+<text x="20" y="588" fill="#c9d1d9">  Transfiere  40.0%   Ahorro al mes:         USD 267.27 (6.5%)</text>
+<text x="20" y="607" fill="#c9d1d9">  Transfiere  50.0%   Ahorro al mes:         USD -19.09 (-0.5%)</text>
+<text x="20" y="626" fill="#c9d1d9">  Transfiere  60.0%   Ahorro al mes:        USD -305.45 (-7.5%)</text>
+</g></svg>

@@ -1,0 +1,21 @@
+{
+  "name": "voice-agent-cost-calculator",
+  "version": "1.0.0",
+  "description": "Calcula cuánto cuesta un agente de voz frente a un equipo humano: costo por llamada y por cita, ahorro, punto de equilibrio, recuperación de la inversión y sensibilidad a la tasa de transferencias. Sin dependencias.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "calc": "node scripts/calc.ts examples/escenario-citas.json",
+    "calc:en": "node scripts/calc.ts examples/escenario-citas.json en",
+    "calc:no-conviene": "node scripts/calc.ts examples/escenario-muchas-transferencias.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}
