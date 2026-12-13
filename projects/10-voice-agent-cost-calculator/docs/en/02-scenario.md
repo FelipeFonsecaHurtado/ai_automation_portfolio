@@ -28,6 +28,6 @@ If the scenario has errors the program lists **all of them at once** (field and 
 
 ## Getting the real numbers
 
-- **Transfer rate, bookings and ghost bookings:** from [project 07](../../../07-voice-agent-call-metrics/README.md) over your calls.
+- **Transfer rate, bookings and ghost bookings:** from [project 07](../../../07-voice-agent-call-metrics/README.md) over your calls. The calculator can measure them itself with `--calls`: see [measuring the rates from real calls](03-measured-rates.md).
 - **Minutes per call:** from the voice platform (agent) and your telephony log (people).
 - **Human cost and occupancy:** from payroll and your dialer reports. Do not use 100% occupancy: it is almost never real.

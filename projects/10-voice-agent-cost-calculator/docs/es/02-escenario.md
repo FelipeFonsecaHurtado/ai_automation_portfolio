@@ -28,6 +28,6 @@ Si el escenario tiene errores, el programa los lista **todos de una vez** (campo
 
 ## Cómo conseguir los números reales
 
-- **Tasa de transferencias, citas y citas fantasma:** del [proyecto 07](../../../07-voice-agent-call-metrics/README.md) sobre tus llamadas.
+- **Tasa de transferencias, citas y citas fantasma:** del [proyecto 07](../../../07-voice-agent-call-metrics/README.md) sobre tus llamadas. La calculadora puede medirlas sola con `--llamadas`: ver [medir las tasas con llamadas reales](03-tasas-medidas.md).
 - **Minutos por llamada:** de la plataforma de voz (agente) y del registro de tu telefonía (personas).
 - **Costo y ocupación humana:** de nómina y de los reportes de tu marcador. No uses 100 % de ocupación: casi nunca es real.

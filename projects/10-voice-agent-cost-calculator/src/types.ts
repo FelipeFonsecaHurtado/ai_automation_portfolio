@@ -78,3 +78,18 @@ export interface SensitivityRow {
   monthlySavings: number;
   savingsPercent: number;
 }
+
+/** Tasas medidas sobre un CSV de llamadas (el mismo que exporta el proyecto 07). */
+export interface Measured {
+  calls: number;
+  avgCallMinutes: number;
+  /** Citas cerradas por el agente solo, confirmadas por la herramienta, sobre el total de llamadas. */
+  bookingRate: number;
+  transferRate: number;
+  ghostBookingRate: number;
+}
+
+export interface MeasureIssue {
+  line: number;
+  message: string;
+}

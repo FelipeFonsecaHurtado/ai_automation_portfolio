@@ -12,6 +12,8 @@
     "typecheck": "tsc --noEmit",
     "calc": "node scripts/calc.ts examples/escenario-citas.json",
     "calc:en": "node scripts/calc.ts examples/escenario-citas.json en",
+    "calc:llamadas": "node scripts/calc.ts examples/escenario-citas.json es --llamadas examples/llamadas-demo.csv",
+    "calc:calls": "node scripts/calc.ts examples/escenario-citas.json en --calls examples/llamadas-demo.csv",
     "calc:no-conviene": "node scripts/calc.ts examples/escenario-muchas-transferencias.json"
   },
   "devDependencies": {

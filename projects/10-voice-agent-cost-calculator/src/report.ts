@@ -1,14 +1,15 @@
-import type { Lang, Result, Scenario, SensitivityRow } from "./types.ts";
+import type { Lang, Measured, Result, Scenario, SensitivityRow } from "./types.ts";
 
 const money = (x: number, currency: string): string =>
   x === Infinity ? "—" : `${currency} ${x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const pct = (x: number): string => `${(x * 100).toFixed(1)}%`;
 const int = (x: number): string => Math.round(x).toLocaleString("en-US");
+const min = (x: number): string => (Number.isInteger(x) ? String(x) : x.toFixed(1));
 
 const T = {
   es: {
     title: "Costo de un agente de voz frente a un equipo humano",
-    inputs: (n: number, a: number, h: number) => `${int(n)} llamadas al mes · agente ${a} min por llamada · persona ${h} min por llamada`,
+    inputs: (n: number, a: number, h: number) => `${int(n)} llamadas al mes · agente ${min(a)} min por llamada · persona ${min(h)} min por llamada`,
     allHuman: "Solo personas",
     withAgent: "Con agente de voz",
     monthly: "Costo al mes",
@@ -36,7 +37,7 @@ const T = {
   },
   en: {
     title: "Voice agent cost versus a human team",
-    inputs: (n: number, a: number, h: number) => `${int(n)} calls a month · agent ${a} min per call · person ${h} min per call`,
+    inputs: (n: number, a: number, h: number) => `${int(n)} calls a month · agent ${min(a)} min per call · person ${min(h)} min per call`,
     allHuman: "People only",
     withAgent: "With a voice agent",
     monthly: "Monthly cost",
@@ -88,5 +89,50 @@ export function formatResult(s: Scenario, r: Result, rows: SensitivityRow[], lan
 
   out.push("", `${t.sens}:`);
   for (const x of rows) out.push(`  ${t.rate} ${pct(x.transferRate).padStart(6)}   ${t.save}: ${money(x.monthlySavings, c).padStart(18)} (${pct(x.savingsPercent)})`);
+  return out.join("\n");
+}
+
+const M = {
+  es: {
+    title: (n: number, file: string) => `Tasas medidas en ${int(n)} llamadas (${file})`,
+    scenario: "Escenario",
+    measured: "Medido",
+    minutes: "Minutos por llamada",
+    booking: "Citas que cierra el agente solo",
+    transfer: "Llamadas transferidas",
+    ghost: "Citas fantasma",
+    note: "Se usan las tasas medidas; precios, volumen y equipo humano siguen como en el escenario.",
+    small: (n: number) => `Muestra pequeña (menos de ${n} llamadas): las tasas pueden moverse mucho con unas pocas llamadas más.`,
+    ignored: (n: number) => `${n} línea(s) del CSV se ignoraron por errores`,
+  },
+  en: {
+    title: (n: number, file: string) => `Rates measured on ${int(n)} calls (${file})`,
+    scenario: "Scenario",
+    measured: "Measured",
+    minutes: "Minutes per call",
+    booking: "Bookings the agent closes alone",
+    transfer: "Transferred calls",
+    ghost: "Ghost bookings",
+    note: "The measured rates are used; prices, volume and the human team stay as in the scenario.",
+    small: (n: number) => `Small sample (under ${n} calls): the rates can move a lot with a few more calls.`,
+    ignored: (n: number) => `${n} CSV line(s) were ignored because of errors`,
+  },
+} as const;
+
+export const SMALL_SAMPLE = 30;
+
+/** Compara lo que decía el escenario con lo medido en las llamadas, antes del informe de costos. */
+export function formatMeasured(s: Scenario, m: Measured, file: string, ignoredLines: number, lang: Lang = "es"): string {
+  const t = M[lang];
+  const out: string[] = [`${t.title(m.calls, file)}:`];
+  const row = (label: string, a: string, b: string): void => void out.push(`  ${label.padEnd(34)} ${a.padStart(10)} ${b.padStart(10)}`);
+  row("", t.scenario, t.measured);
+  row(t.minutes, s.agent.avgCallMinutes.toFixed(1), m.avgCallMinutes.toFixed(1));
+  row(t.booking, pct(s.agent.bookingRate), pct(m.bookingRate));
+  row(t.transfer, pct(s.agent.transferRate), pct(m.transferRate));
+  row(t.ghost, pct(s.agent.ghostBookingRate), pct(m.ghostBookingRate));
+  out.push(`  ${t.note}`);
+  if (m.calls < SMALL_SAMPLE) out.push(`  ${t.small(SMALL_SAMPLE)}`);
+  if (ignoredLines > 0) out.push(`  ${t.ignored(ignoredLines)}`);
   return out.join("\n");
 }

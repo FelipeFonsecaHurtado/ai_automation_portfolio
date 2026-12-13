@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="804" height="803" viewBox="0 0 804 803" role="img" aria-label="npm run calc:llamadas">
+<rect width="804" height="803" rx="10" fill="#0d1117"/>
+<rect width="100%" height="30" rx="10" fill="#161b22"/><rect y="20" width="100%" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="5" fill="#ff5f56"/><circle cx="36" cy="15" r="5" fill="#ffbd2e"/><circle cx="54" cy="15" r="5" fill="#27c93f"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13.5" xml:space="preserve">
+<text x="20" y="56" fill="#79c0ff" font-weight="bold">$ npm run calc:llamadas</text>
+<text x="20" y="75" fill="#c9d1d9">Tasas medidas en 150 llamadas (llamadas-demo.csv):</text>
+<text x="20" y="94" fill="#c9d1d9">                                      Escenario     Medido</text>
+<text x="20" y="113" fill="#c9d1d9">  Minutos por llamada                       3.0        2.7</text>
+<text x="20" y="132" fill="#c9d1d9">  Citas que cierra el agente solo         45.0%      42.0%</text>
+<text x="20" y="151" fill="#c9d1d9">  Llamadas transferidas                   20.0%      17.3%</text>
+<text x="20" y="170" fill="#c9d1d9">  Citas fantasma                           2.0%       2.7%</text>
+<text x="20" y="189" fill="#c9d1d9">  Se usan las tasas medidas; precios, volumen y equipo humano siguen como en el escenario.</text>
+<text x="20" y="208" fill="#c9d1d9"></text>
+<text x="20" y="227" fill="#c9d1d9">Línea de citas (ejemplo ficticio)</text>
+<text x="20" y="246" fill="#c9d1d9">=================================</text>
+<text x="20" y="265" fill="#c9d1d9">Costo de un agente de voz frente a un equipo humano</text>
+<text x="20" y="284" fill="#c9d1d9">6,000 llamadas al mes · agente 2.7 min por llamada · persona 5 min por llamada</text>
+<text x="20" y="303" fill="#c9d1d9"></text>
+<text x="20" y="322" fill="#c9d1d9">                              Solo personas    Con agente de voz</text>
+<text x="20" y="341" fill="#c9d1d9">  Costo al mes                 USD 4,090.91         USD 3,017.56</text>
+<text x="20" y="360" fill="#c9d1d9">  Costo por llamada                USD 0.68             USD 0.50</text>
+<text x="20" y="379" fill="#c9d1d9">  Citas al mes                        3,300                3,040</text>
+<text x="20" y="398" fill="#c9d1d9">  Costo por cita                   USD 1.24             USD 0.99</text>
+<text x="20" y="417" fill="#c9d1d9"></text>
+<text x="20" y="436" fill="#c9d1d9">Qué hay dentro del costo con agente:</text>
+<text x="20" y="455" fill="#c9d1d9">  Plataforma y telefonía                         USD 1,790.29</text>
+<text x="20" y="474" fill="#c9d1d9">  Personas atendiendo transferencias               USD 496.36</text>
+<text x="20" y="493" fill="#c9d1d9">  Volver a llamar por citas fantasma               USD 130.91</text>
+<text x="20" y="512" fill="#c9d1d9">  Costo fijo (seguimiento, licencias)              USD 600.00</text>
+<text x="20" y="531" fill="#c9d1d9"></text>
+<text x="20" y="550" fill="#c9d1d9">Ahorro al mes: USD 1,073.35 (26.2%)</text>
+<text x="20" y="569" fill="#c9d1d9">Con estos números el agente CONVIENE</text>
+<text x="20" y="588" fill="#c9d1d9">Punto de equilibrio: desde 2,151 llamadas al mes</text>
+<text x="20" y="607" fill="#c9d1d9">Recuperas lo invertido en 3.7 meses</text>
+<text x="20" y="626" fill="#c9d1d9">Deja de convenir si las transferencias pasan de 54.8%</text>
+<text x="20" y="645" fill="#c9d1d9"></text>
+<text x="20" y="664" fill="#c9d1d9">Si cambia la tasa de transferencias:</text>
+<text x="20" y="683" fill="#c9d1d9">  Transfiere  10.0%   Ahorro al mes:       USD 1,283.35 (31.4%)</text>
+<text x="20" y="702" fill="#c9d1d9">  Transfiere  20.0%   Ahorro al mes:         USD 996.99 (24.4%)</text>
+<text x="20" y="721" fill="#c9d1d9">  Transfiere  30.0%   Ahorro al mes:         USD 710.62 (17.4%)</text>
+<text x="20" y="740" fill="#c9d1d9">  Transfiere  40.0%   Ahorro al mes:         USD 424.26 (10.4%)</text>
+<text x="20" y="759" fill="#c9d1d9">  Transfiere  50.0%   Ahorro al mes:         USD 137.90 (3.4%)</text>
+<text x="20" y="778" fill="#c9d1d9">  Transfiere  60.0%   Ahorro al mes:        USD -148.47 (-3.6%)</text>
+</g></svg>
