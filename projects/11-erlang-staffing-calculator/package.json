@@ -1,0 +1,21 @@
+{
+  "name": "erlang-staffing-calculator",
+  "version": "1.0.0",
+  "description": "Cuántas personas hacen falta por franja horaria para atender las llamadas de un call center con un nivel de servicio objetivo (Erlang C), con shrinkage, ocupación máxima y comparación con un agente de voz que atiende primero. Sin dependencias.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "plan": "node scripts/plan.ts examples/escenario-linea.json",
+    "plan:en": "node scripts/plan.ts examples/escenario-linea.json en",
+    "plan:agente": "node scripts/plan.ts examples/escenario-con-agente.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}

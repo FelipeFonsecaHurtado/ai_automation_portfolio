@@ -1,0 +1,14 @@
+{
+  "name": "Línea de atención (ejemplo ficticio)",
+  "currency": "USD",
+  "intervalMinutes": 30,
+  "callsPerDay": 600,
+  "openHour": 8,
+  "closeHour": 20,
+  "hourlyWeights": [6, 9, 11, 10, 7, 6, 7, 9, 10, 8, 5, 3],
+  "aht": { "talkSeconds": 240, "holdSeconds": 20, "wrapSeconds": 40 },
+  "serviceLevel": { "target": 0.8, "seconds": 20 },
+  "maxOccupancy": 0.85,
+  "shrinkage": 0.3,
+  "hourlyCost": 4.5
+}

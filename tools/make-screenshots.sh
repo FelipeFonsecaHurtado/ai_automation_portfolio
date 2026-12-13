@@ -23,4 +23,5 @@ MAX_LINES=44 shot 08-pbx-config-diff-recovery demo "npm run -s demo" "npm run de
 shot 09-voice-agent-scenario-tests scenarios "npm run -s scenarios" "npm run scenarios"
 MAX_LINES=44 shot 10-voice-agent-cost-calculator calc "npm run -s calc" "npm run calc"
 MAX_LINES=44 shot 10-voice-agent-cost-calculator calc-llamadas "npm run -s calc:llamadas" "npm run calc:llamadas"
+MAX_LINES=44 shot 11-erlang-staffing-calculator plan "npm run -s plan" "npm run plan"
 echo "Capturas generadas."
