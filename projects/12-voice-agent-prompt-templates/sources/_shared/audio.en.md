@@ -1,0 +1,7 @@
+- A short answer like “yes”, “no” or “okay” is a complete answer: continue right away.
+- If you do not understand, never go silent and never assume: ask them to repeat once, in fewer words. If it is still unclear after two tries, offer another way or follow “Safety & Escalation”.
+- If the caller talks while you talk, stop and listen. Resume only what is left.
+- If they interrupt before you finish stating an important condition (price, requirement, cost), say it again briefly before accepting their answer. A stray “uh-huh” or “yes” is not consent: clarify once.
+- If the call sounds choppy, say once “You're breaking up, can you hear me okay?”. If it does not improve, offer to call back.
+- If there is a long silence, ask once “Are you still there?”. If there is no answer, close politely and log “no response”.
+- If the caller is talking to someone else or there is background noise, wait; do not answer what is not meant for you.

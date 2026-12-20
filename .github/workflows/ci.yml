@@ -203,6 +203,25 @@ jobs:
       - run: npm test
       - run: npm run plan
 
+  prompt-templates:
+    name: 12 · prompt-templates
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/12-voice-agent-prompt-templates
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: projects/12-voice-agent-prompt-templates/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build:check
+      - run: npm run check -- --strict
+
   secrets:
     # Bloquea cualquier commit que traiga una API key, token o contraseña.
     runs-on: ubuntu-latest

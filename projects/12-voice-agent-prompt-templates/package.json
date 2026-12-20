@@ -1,0 +1,23 @@
+{
+  "name": "voice-agent-prompt-templates",
+  "version": "1.0.0",
+  "description": "Plantillas de prompts para agentes de voz (ventas, precalificación, soporte, atención al cliente, confirmación de citas) en dos versiones: plantilla para copiar y pegar y ejemplo ya lleno. Con una guía de secciones indispensables y un validador. Sin dependencias.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.ts",
+    "build:check": "node scripts/build.ts --check",
+    "check": "node scripts/check.ts prompts",
+    "check:mine": "node scripts/check.ts mi-prompt.md",
+    "check:ejemplo": "node scripts/check.ts prompts/ventas/es/ejemplo.md"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}
