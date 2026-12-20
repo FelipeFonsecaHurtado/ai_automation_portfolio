@@ -221,6 +221,7 @@ jobs:
       - run: npm test
       - run: npm run build:check
       - run: npm run check -- --strict
+      - run: npm run scenarios
 
   secrets:
     # Bloquea cualquier commit que traiga una API key, token o contraseña.

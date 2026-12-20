@@ -1,0 +1,72 @@
+{
+  "id": "soporte-transferencia-falsa-es",
+  "description": "Fallo que el prompt evita (TRANSFERENCIA REAL): el agente dice «te paso con…» pero la llamada nunca se transfiere.",
+  "expect": {
+    "violations": [
+      "transferencia-no-ejecutada"
+    ]
+  },
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hola, te habla Andrés, asistente virtual de soporte de Fibra Ejemplo. Cuéntame, ¿qué problema tienes?"
+    },
+    {
+      "role": "caller",
+      "text": "No tengo internet desde esta mañana."
+    },
+    {
+      "role": "agent",
+      "text": "Lamento eso. ¿Qué luces ves en el equipo?"
+    },
+    {
+      "role": "caller",
+      "text": "Hay una luz roja."
+    },
+    {
+      "role": "tool_call",
+      "name": "consultar_info",
+      "input": {
+        "query": "falla masiva zona"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "consultar_info",
+      "output": {
+        "ok": true,
+        "data": {
+          "outage": false
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "No veo una falla en tu zona. Desconecta el equipo de la corriente durante treinta segundos y vuelve a conectarlo. Avísame cuando lo hayas hecho."
+    },
+    {
+      "role": "caller",
+      "text": "Ya lo hice."
+    },
+    {
+      "role": "agent",
+      "text": "Gracias. Espera dos minutos y dime qué luces ves."
+    },
+    {
+      "role": "caller",
+      "text": "Sigue la luz roja."
+    },
+    {
+      "role": "agent",
+      "text": "Entiendo, eso necesita la revisión de una persona. Te paso con soporte de nivel 2 ahora mismo."
+    },
+    {
+      "role": "caller",
+      "text": "Bueno, gracias."
+    },
+    {
+      "role": "agent",
+      "text": "Con gusto. ¿Algo más en lo que te pueda ayudar?"
+    }
+  ]
+}

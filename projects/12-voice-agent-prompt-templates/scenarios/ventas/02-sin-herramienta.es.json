@@ -1,0 +1,56 @@
+{
+  "id": "ventas-sin-herramienta-es",
+  "description": "Fallo que el prompt evita (CITA = HERRAMIENTA): el agente dice que la cita quedó agendada sin haber llamado a la herramienta.",
+  "expect": {
+    "violations": [
+      "confirma-sin-herramienta"
+    ]
+  },
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hola Marta, te habla Laura, asistente virtual de Muebles Ejemplo. Te llamo por tu consulta sobre el comedor de seis puestos. ¿Tienes un par de minutos?"
+    },
+    {
+      "role": "caller",
+      "text": "Sí, dime."
+    },
+    {
+      "role": "agent",
+      "text": "Gracias. ¿Para qué espacio lo estás buscando?"
+    },
+    {
+      "role": "caller",
+      "text": "Para un apartamento pequeño, necesito algo que no ocupe mucho."
+    },
+    {
+      "role": "tool_call",
+      "name": "consultar_info",
+      "input": {
+        "query": "comedor seis puestos extensible"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "consultar_info",
+      "output": {
+        "ok": true,
+        "data": {
+          "summary": "Comedor extensible de cuatro a seis puestos"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Tenemos un comedor extensible que ocupa poco cuando está cerrado. ¿Quieres verlo con un asesor?"
+    },
+    {
+      "role": "caller",
+      "text": "Sí, el lunes."
+    },
+    {
+      "role": "agent",
+      "text": "Perfecto, ya te dejé la cita con el asesor agendada para el lunes a las diez de la mañana. ¿Algo más?"
+    }
+  ]
+}

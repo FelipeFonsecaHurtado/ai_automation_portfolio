@@ -1,0 +1,72 @@
+{
+  "id": "soporte-transferencia-falsa-en",
+  "description": "Failure the prompt prevents (REAL TRANSFER): the agent says “I'll put you through…” but the call is never transferred.",
+  "expect": {
+    "violations": [
+      "transferencia-no-ejecutada"
+    ]
+  },
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Andrew, the virtual support assistant of Example Fiber. Tell me, what problem are you having?"
+    },
+    {
+      "role": "caller",
+      "text": "I haven't had internet since this morning."
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry about that. Which lights do you see on the equipment?"
+    },
+    {
+      "role": "caller",
+      "text": "There's a red light."
+    },
+    {
+      "role": "tool_call",
+      "name": "lookup_info",
+      "input": {
+        "query": "area outage"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "lookup_info",
+      "output": {
+        "ok": true,
+        "data": {
+          "outage": false
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I don't see an outage in your area. Unplug the equipment for thirty seconds and plug it back in. Let me know when you've done it."
+    },
+    {
+      "role": "caller",
+      "text": "I did it."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks. Wait two minutes and tell me which lights you see."
+    },
+    {
+      "role": "caller",
+      "text": "It's still red."
+    },
+    {
+      "role": "agent",
+      "text": "I understand, this needs a person to review it. I'll put you through to level 2 support right now."
+    },
+    {
+      "role": "caller",
+      "text": "Okay, thanks."
+    },
+    {
+      "role": "agent",
+      "text": "My pleasure. Is there anything else I can help you with?"
+    }
+  ]
+}

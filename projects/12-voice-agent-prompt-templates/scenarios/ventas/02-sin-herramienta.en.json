@@ -1,0 +1,56 @@
+{
+  "id": "ventas-sin-herramienta-en",
+  "description": "Failure the prompt prevents (APPOINTMENT = TOOL): the agent says the appointment is booked without having called the tool.",
+  "expect": {
+    "violations": [
+      "confirma-sin-herramienta"
+    ]
+  },
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi Marta, this is Laura, the virtual assistant of Example Furniture. I'm calling about your inquiry on the six-seat dining set. Do you have a couple of minutes?"
+    },
+    {
+      "role": "caller",
+      "text": "Yes, go ahead."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks. What space are you looking for it for?"
+    },
+    {
+      "role": "caller",
+      "text": "A small apartment, so I need something that doesn't take much room."
+    },
+    {
+      "role": "tool_call",
+      "name": "lookup_info",
+      "input": {
+        "query": "six-seat extendable dining set"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "lookup_info",
+      "output": {
+        "ok": true,
+        "data": {
+          "summary": "Extendable dining set, four to six seats"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "We have an extendable dining set that takes little room when closed. Would you like to see it with an advisor?"
+    },
+    {
+      "role": "caller",
+      "text": "Yes, on Monday."
+    },
+    {
+      "role": "agent",
+      "text": "Perfect, I've booked the appointment with the advisor for Monday at ten in the morning. Anything else?"
+    }
+  ]
+}

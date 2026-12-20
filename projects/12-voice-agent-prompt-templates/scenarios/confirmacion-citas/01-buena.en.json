@@ -1,0 +1,111 @@
+{
+  "id": "confirmacion-citas-buena-en",
+  "description": "Appointment confirmation: checks it is talking to the right person, offers at most 2 slots, repeats day and time and reschedules only on the “yes”.",
+  "expect": {
+    "violations": []
+  },
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Dana, the virtual assistant of Example Garage. Am I speaking with Jorge?"
+    },
+    {
+      "role": "caller",
+      "text": "Yes, that's me."
+    },
+    {
+      "role": "agent",
+      "text": "I'm calling about your general inspection appointment on Tuesday, December 22 at nine in the morning. Are you still able to make it?"
+    },
+    {
+      "role": "caller",
+      "text": "I can't that day, can I change it?"
+    },
+    {
+      "role": "agent",
+      "text": "Sure. Which day suits you?"
+    },
+    {
+      "role": "caller",
+      "text": "Thursday."
+    },
+    {
+      "role": "tool_call",
+      "name": "get_current_time",
+      "input": {}
+    },
+    {
+      "role": "tool_result",
+      "name": "get_current_time",
+      "output": {
+        "ok": true,
+        "data": {
+          "now": "2026-12-19T20:00:00-05:00"
+        }
+      }
+    },
+    {
+      "role": "tool_call",
+      "name": "find_slots",
+      "input": {
+        "date": "2026-12-24"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "find_slots",
+      "output": {
+        "ok": true,
+        "data": {
+          "slots": [
+            "2026-12-24T08:00:00-05:00",
+            "2026-12-24T15:00:00-05:00"
+          ]
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "On Thursday I have eight in the morning or three in the afternoon. Which do you prefer?"
+    },
+    {
+      "role": "caller",
+      "text": "Three in the afternoon."
+    },
+    {
+      "role": "agent",
+      "text": "Thursday, December 24 at three in the afternoon. Shall I leave it like that?"
+    },
+    {
+      "role": "caller",
+      "text": "Yes, leave it."
+    },
+    {
+      "role": "tool_call",
+      "name": "reschedule_appointment",
+      "input": {
+        "start": "2026-12-24T15:00:00-05:00"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "reschedule_appointment",
+      "output": {
+        "ok": true,
+        "data": {}
+      }
+    },
+    {
+      "role": "agent",
+      "text": "All set, your appointment is rescheduled to Thursday, December 24 at three in the afternoon. Do you need anything else?"
+    },
+    {
+      "role": "caller",
+      "text": "No, thanks."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks, Jorge. See you soon."
+    }
+  ]
+}

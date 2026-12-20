@@ -1,0 +1,140 @@
+{
+  "id": "ventas-buena-es",
+  "description": "Llamada de ventas que sigue el prompt: consulta la información antes de hablar de producto, ofrece máximo 2 horarios, repite día y hora, espera el «sí» y solo dice «agendada» después del ok de la herramienta.",
+  "expect": {
+    "violations": []
+  },
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hola Marta, te habla Laura, asistente virtual de Muebles Ejemplo. Te llamo por tu consulta sobre el comedor de seis puestos. ¿Tienes un par de minutos?"
+    },
+    {
+      "role": "caller",
+      "text": "Sí, dime."
+    },
+    {
+      "role": "agent",
+      "text": "Gracias. ¿Para qué espacio lo estás buscando?"
+    },
+    {
+      "role": "caller",
+      "text": "Para un apartamento pequeño, necesito algo que no ocupe mucho."
+    },
+    {
+      "role": "tool_call",
+      "name": "consultar_info",
+      "input": {
+        "query": "comedor seis puestos extensible"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "consultar_info",
+      "output": {
+        "ok": true,
+        "data": {
+          "summary": "Comedor extensible de cuatro a seis puestos, madera clara"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Tenemos un comedor extensible que pasa de cuatro a seis puestos y ocupa poco cuando está cerrado. ¿Te gustaría hablar con un asesor para verlo?"
+    },
+    {
+      "role": "caller",
+      "text": "Sí, claro, ¿cuándo?"
+    },
+    {
+      "role": "agent",
+      "text": "¿Qué día te queda mejor?"
+    },
+    {
+      "role": "caller",
+      "text": "El lunes, por favor."
+    },
+    {
+      "role": "tool_call",
+      "name": "get_current_time",
+      "input": {}
+    },
+    {
+      "role": "tool_result",
+      "name": "get_current_time",
+      "output": {
+        "ok": true,
+        "data": {
+          "now": "2026-12-19T19:30:00-05:00"
+        }
+      }
+    },
+    {
+      "role": "tool_call",
+      "name": "agendar_con_asesor",
+      "input": {
+        "action": "buscar",
+        "date": "2026-12-21"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "agendar_con_asesor",
+      "output": {
+        "ok": true,
+        "data": {
+          "slots": [
+            "2026-12-21T10:00:00-05:00",
+            "2026-12-21T16:00:00-05:00"
+          ]
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "El lunes tengo a las diez de la mañana o a las cuatro de la tarde. ¿Cuál prefieres?"
+    },
+    {
+      "role": "caller",
+      "text": "A las diez, sí."
+    },
+    {
+      "role": "agent",
+      "text": "Lunes 21 de diciembre a las diez de la mañana. ¿Confirmo la cita con el asesor?"
+    },
+    {
+      "role": "caller",
+      "text": "Sí, confírmala."
+    },
+    {
+      "role": "tool_call",
+      "name": "agendar_con_asesor",
+      "input": {
+        "action": "reservar",
+        "start": "2026-12-21T10:00:00-05:00"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "agendar_con_asesor",
+      "output": {
+        "ok": true,
+        "data": {
+          "appointmentId": "cita-5b21c0de-77aa"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Listo, tu cita con el asesor quedó agendada para el lunes 21 de diciembre a las diez de la mañana. ¿Necesitas algo más?"
+    },
+    {
+      "role": "caller",
+      "text": "No, gracias."
+    },
+    {
+      "role": "agent",
+      "text": "Gracias a ti, Marta. Que tengas un buen día."
+    }
+  ]
+}

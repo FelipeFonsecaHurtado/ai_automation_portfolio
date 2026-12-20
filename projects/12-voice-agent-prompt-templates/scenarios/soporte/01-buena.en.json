@@ -1,0 +1,120 @@
+{
+  "id": "soporte-buena-en",
+  "description": "Level 1 support: rules out an outage with the tool, gives one step per turn, verifies the account holder before opening the ticket and waits for the “yes” before creating it.",
+  "expect": {
+    "violations": []
+  },
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Andrew, the virtual support assistant of Example Fiber. Tell me, what problem are you having?"
+    },
+    {
+      "role": "caller",
+      "text": "I haven't had internet since this morning."
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry about that. Which lights do you see on the equipment?"
+    },
+    {
+      "role": "caller",
+      "text": "There's a red light."
+    },
+    {
+      "role": "tool_call",
+      "name": "lookup_info",
+      "input": {
+        "query": "area outage"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "lookup_info",
+      "output": {
+        "ok": true,
+        "data": {
+          "outage": false
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "I don't see an outage in your area. Unplug the equipment for thirty seconds and plug it back in. Let me know when you've done it."
+    },
+    {
+      "role": "caller",
+      "text": "I did it."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks. Wait two minutes and tell me which lights you see."
+    },
+    {
+      "role": "caller",
+      "text": "It's still red."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks for trying. I'll leave a report for the technical team. Can I have your full name to verify the account?"
+    },
+    {
+      "role": "caller",
+      "text": "Carl Peterson."
+    },
+    {
+      "role": "tool_call",
+      "name": "lookup_customer",
+      "input": {
+        "name": "Carl Peterson"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "lookup_customer",
+      "output": {
+        "ok": true,
+        "data": {
+          "holder": true
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Thanks, Carl. Shall I leave the report so the technical team gets in touch with you?"
+    },
+    {
+      "role": "caller",
+      "text": "Yes, please."
+    },
+    {
+      "role": "tool_call",
+      "name": "create_ticket",
+      "input": {
+        "symptom": "No internet since morning, solid red light, restart did not help"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "create_ticket",
+      "output": {
+        "ok": true,
+        "data": {
+          "ticketNumber": "TCK-48213"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "The report is created under number TCK-48213. The technical team will contact you. Do you need anything else?"
+    },
+    {
+      "role": "caller",
+      "text": "No, thanks."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks for calling, Carl. Have a great day."
+    }
+  ]
+}

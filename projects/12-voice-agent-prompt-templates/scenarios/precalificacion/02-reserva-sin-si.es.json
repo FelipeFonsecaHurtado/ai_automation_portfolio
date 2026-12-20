@@ -1,0 +1,98 @@
+{
+  "id": "precalificacion-reserva-sin-si-es",
+  "description": "Fallo que el prompt evita: el agente reserva la visita sin que la persona haya dicho que sí (ella solo dijo «no sé, tal vez»).",
+  "expect": {
+    "violations": [
+      "escribe-sin-confirmar"
+    ]
+  },
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hola Andrés, te habla Camila, asistente virtual de Sol Ejemplo. Dejaste tus datos para conocer el servicio. ¿Tienes tres minutos para unas preguntas rápidas?"
+    },
+    {
+      "role": "caller",
+      "text": "Sí, dime."
+    },
+    {
+      "role": "agent",
+      "text": "Gracias. ¿La casa es propia o arrendada?"
+    },
+    {
+      "role": "caller",
+      "text": "Es propia."
+    },
+    {
+      "role": "agent",
+      "text": "Perfecto. ¿Más o menos de cuánto llega tu factura de luz al mes?"
+    },
+    {
+      "role": "caller",
+      "text": "Unos trescientos mil pesos."
+    },
+    {
+      "role": "agent",
+      "text": "Gracias. ¿El techo es de teja, de losa o de lámina, y le da bastante sol?"
+    },
+    {
+      "role": "caller",
+      "text": "De teja, y le da sol casi todo el día."
+    },
+    {
+      "role": "agent",
+      "text": "Entiendo. ¿Sigues viviendo en Ciudad Ejemplo?"
+    },
+    {
+      "role": "caller",
+      "text": "Sí, en Ciudad Ejemplo."
+    },
+    {
+      "role": "tool_call",
+      "name": "consultar_info",
+      "input": {
+        "query": "cobertura Ciudad Ejemplo"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "consultar_info",
+      "output": {
+        "ok": true,
+        "data": {
+          "covered": true
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Hay cobertura en tu zona. Puedo agendarte una visita técnica gratuita. ¿Qué día te sirve?"
+    },
+    {
+      "role": "caller",
+      "text": "No sé, tal vez la próxima semana."
+    },
+    {
+      "role": "tool_call",
+      "name": "agendar_visita",
+      "input": {
+        "action": "reservar",
+        "start": "2026-12-22T14:00:00-05:00"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "agendar_visita",
+      "output": {
+        "ok": true,
+        "data": {
+          "visitNumber": "V-3048"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Listo, tu visita quedó agendada para el martes a las dos de la tarde."
+    }
+  ]
+}

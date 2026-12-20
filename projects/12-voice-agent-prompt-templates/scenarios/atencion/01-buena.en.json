@@ -1,0 +1,133 @@
+{
+  "id": "atencion-buena-en",
+  "description": "Customer service: confirms the order number out loud, looks up the order and the window with tools, and registers the return only after the “yes”.",
+  "expect": {
+    "violations": []
+  },
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Valerie, the virtual assistant of Example Store. How can I help you?"
+    },
+    {
+      "role": "caller",
+      "text": "I want to return a lamp I bought."
+    },
+    {
+      "role": "agent",
+      "text": "Sure. Can you give me the order number, digit by digit?"
+    },
+    {
+      "role": "caller",
+      "text": "One, zero, zero, four, seven."
+    },
+    {
+      "role": "agent",
+      "text": "One, zero, zero, four, seven. Is that correct?"
+    },
+    {
+      "role": "caller",
+      "text": "Yes, correct."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks. Whose name is the order under?"
+    },
+    {
+      "role": "caller",
+      "text": "Laura Gomez."
+    },
+    {
+      "role": "tool_call",
+      "name": "lookup_order",
+      "input": {
+        "orderNumber": "10047",
+        "name": "Laura Gomez"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "lookup_order",
+      "output": {
+        "ok": true,
+        "data": {
+          "status": "delivered",
+          "deliveredOn": "2026-12-12",
+          "items": [
+            "table lamp"
+          ]
+        }
+      }
+    },
+    {
+      "role": "tool_call",
+      "name": "get_current_time",
+      "input": {}
+    },
+    {
+      "role": "tool_result",
+      "name": "get_current_time",
+      "output": {
+        "ok": true,
+        "data": {
+          "now": "2026-12-19T19:50:00-05:00"
+        }
+      }
+    },
+    {
+      "role": "tool_call",
+      "name": "lookup_info",
+      "input": {
+        "query": "return window"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "lookup_info",
+      "output": {
+        "ok": true,
+        "data": {
+          "returnWindowDays": 30
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Your table lamp order was delivered on December 12 and is within the return window. Shall I register the return?"
+    },
+    {
+      "role": "caller",
+      "text": "Yes, please."
+    },
+    {
+      "role": "tool_call",
+      "name": "register_request",
+      "input": {
+        "type": "return",
+        "orderNumber": "10047"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "register_request",
+      "output": {
+        "ok": true,
+        "data": {
+          "requestNumber": "SOL-5521"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "The return is registered under number SOL-5521. Do you need anything else?"
+    },
+    {
+      "role": "caller",
+      "text": "No, thanks."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks for calling, Laura. Have a great day."
+    }
+  ]
+}

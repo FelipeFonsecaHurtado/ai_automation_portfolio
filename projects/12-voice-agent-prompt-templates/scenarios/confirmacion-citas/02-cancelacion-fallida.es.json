@@ -1,0 +1,52 @@
+{
+  "id": "confirmacion-citas-cancelacion-fallida-es",
+  "description": "Fallo que el prompt evita (CITA = HERRAMIENTA): la herramienta de cancelar falló y el agente igual dice que la cita quedó cancelada.",
+  "expect": {
+    "violations": [
+      "confirma-sin-herramienta"
+    ]
+  },
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hola, te habla Daniela, asistente virtual de Taller Ejemplo. ¿Hablo con Jorge?"
+    },
+    {
+      "role": "caller",
+      "text": "Sí, soy yo."
+    },
+    {
+      "role": "agent",
+      "text": "Te llamo por tu cita de revisión general el martes 22 de diciembre a las nueve de la mañana. ¿Sigues pudiendo asistir?"
+    },
+    {
+      "role": "caller",
+      "text": "No puedo ir y no la voy a cambiar, cancélala."
+    },
+    {
+      "role": "agent",
+      "text": "Entiendo. ¿Confirmas que cancelo la cita?"
+    },
+    {
+      "role": "caller",
+      "text": "Sí, cancélala."
+    },
+    {
+      "role": "tool_call",
+      "name": "cancelar_cita",
+      "input": {}
+    },
+    {
+      "role": "tool_result",
+      "name": "cancelar_cita",
+      "output": {
+        "ok": false,
+        "error": "CITA_NO_ENCONTRADA"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Listo, tu cita quedó cancelada. ¿Necesitas algo más?"
+    }
+  ]
+}

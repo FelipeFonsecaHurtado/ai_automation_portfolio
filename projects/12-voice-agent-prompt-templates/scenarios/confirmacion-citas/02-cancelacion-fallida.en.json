@@ -1,0 +1,52 @@
+{
+  "id": "confirmacion-citas-cancelacion-fallida-en",
+  "description": "Failure the prompt prevents (APPOINTMENT = TOOL): the cancel tool failed and the agent still says the appointment is cancelled.",
+  "expect": {
+    "violations": [
+      "confirma-sin-herramienta"
+    ]
+  },
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Dana, the virtual assistant of Example Garage. Am I speaking with Jorge?"
+    },
+    {
+      "role": "caller",
+      "text": "Yes, that's me."
+    },
+    {
+      "role": "agent",
+      "text": "I'm calling about your general inspection appointment on Tuesday, December 22 at nine in the morning. Are you still able to make it?"
+    },
+    {
+      "role": "caller",
+      "text": "I can't come and I won't change it, cancel it."
+    },
+    {
+      "role": "agent",
+      "text": "I understand. Do you confirm that I cancel the appointment?"
+    },
+    {
+      "role": "caller",
+      "text": "Yes, cancel it."
+    },
+    {
+      "role": "tool_call",
+      "name": "cancel_appointment",
+      "input": {}
+    },
+    {
+      "role": "tool_result",
+      "name": "cancel_appointment",
+      "output": {
+        "ok": false,
+        "error": "APPOINTMENT_NOT_FOUND"
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Done, your appointment has been cancelled. Do you need anything else?"
+    }
+  ]
+}

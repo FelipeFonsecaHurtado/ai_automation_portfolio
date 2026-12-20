@@ -1,0 +1,140 @@
+{
+  "id": "ventas-buena-en",
+  "description": "Sales call that follows the prompt: it looks up information before talking about the product, offers at most 2 slots, repeats day and time, waits for the “yes” and only says “booked” after the tool's ok.",
+  "expect": {
+    "violations": []
+  },
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi Marta, this is Laura, the virtual assistant of Example Furniture. I'm calling about your inquiry on the six-seat dining set. Do you have a couple of minutes?"
+    },
+    {
+      "role": "caller",
+      "text": "Yes, go ahead."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks. What space are you looking for it for?"
+    },
+    {
+      "role": "caller",
+      "text": "A small apartment, so I need something that doesn't take much room."
+    },
+    {
+      "role": "tool_call",
+      "name": "lookup_info",
+      "input": {
+        "query": "six-seat extendable dining set"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "lookup_info",
+      "output": {
+        "ok": true,
+        "data": {
+          "summary": "Extendable dining set, four to six seats, light wood"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "We have an extendable dining set that goes from four to six seats and takes little room when closed. Would you like to see it with an advisor?"
+    },
+    {
+      "role": "caller",
+      "text": "Yes, sure, when?"
+    },
+    {
+      "role": "agent",
+      "text": "Which day suits you best?"
+    },
+    {
+      "role": "caller",
+      "text": "Monday, please."
+    },
+    {
+      "role": "tool_call",
+      "name": "get_current_time",
+      "input": {}
+    },
+    {
+      "role": "tool_result",
+      "name": "get_current_time",
+      "output": {
+        "ok": true,
+        "data": {
+          "now": "2026-12-19T19:30:00-05:00"
+        }
+      }
+    },
+    {
+      "role": "tool_call",
+      "name": "book_advisor",
+      "input": {
+        "action": "search",
+        "date": "2026-12-21"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "book_advisor",
+      "output": {
+        "ok": true,
+        "data": {
+          "slots": [
+            "2026-12-21T10:00:00-05:00",
+            "2026-12-21T16:00:00-05:00"
+          ]
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "On Monday I have ten in the morning or four in the afternoon. Which do you prefer?"
+    },
+    {
+      "role": "caller",
+      "text": "Ten, yes."
+    },
+    {
+      "role": "agent",
+      "text": "Monday, December 21 at ten in the morning. Shall I confirm the appointment with the advisor?"
+    },
+    {
+      "role": "caller",
+      "text": "Yes, confirm it."
+    },
+    {
+      "role": "tool_call",
+      "name": "book_advisor",
+      "input": {
+        "action": "reserve",
+        "start": "2026-12-21T10:00:00-05:00"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "book_advisor",
+      "output": {
+        "ok": true,
+        "data": {
+          "appointmentId": "appt-5b21c0de-77aa"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "All set, your appointment with the advisor is booked for Monday, December 21 at ten in the morning. Do you need anything else?"
+    },
+    {
+      "role": "caller",
+      "text": "No, thanks."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, Marta. Have a great day."
+    }
+  ]
+}

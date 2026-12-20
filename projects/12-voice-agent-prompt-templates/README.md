@@ -10,7 +10,7 @@
 
 Un buen prompt de voz repite siempre las mismas 13 secciones indispensables (rol, reglas críticas, tono, contexto, pronunciaciones, herramientas, restricciones, audio poco claro, reglas, flujo, objeciones, seguridad y escalamiento, datos a guardar). Lo que cambia entre un negocio y otro son las herramientas, las restricciones, las preguntas y las objeciones. Por eso la plantilla deja fijo lo universal y marca solo lo que tienes que poner tú.
 
-*English summary: five voice-agent prompts (sales, lead qualification, level 1 support, customer service, appointment confirmation), each in two versions: a copy-and-paste template with “CHANGE HERE” marks on the parts you must edit, and the filled-in example showing how it should end up. They follow a guide of 13 indispensable sections that a validator checks, and every example scores 100/100 on the project 06 checker. Both versions are generated from a single source so they never drift apart. Made-up businesses; Spanish and English; 33 tests.*
+*English summary: five voice-agent prompts (sales, lead qualification, level 1 support, customer service, appointment confirmation), each in two versions: a copy-and-paste template with “CHANGE HERE” marks on the parts you must edit, and the filled-in example showing how it should end up. They follow a guide of 13 indispensable sections that a validator checks, and every example scores 100/100 on the project 06 checker. Both versions are generated from a single source so they never drift apart. Each case also has a good and a bad test call, checked with project 09. Made-up businesses; Spanish and English; 39 tests.*
 
 ## Cómo funciona
 
@@ -42,10 +42,15 @@ Cada uno está en `prompts/<caso>/es/{plantilla,ejemplo}.md` y `prompts/<caso>/e
 - **`sources/`**: la fuente de cada caso e idioma y los trozos compartidos (`_shared/`): reglas críticas, tono, pronunciaciones, escalamiento, audio. Si cambias una regla universal, cambia en los cinco a la vez.
 - **`docs/`**: [la guía de las 13 secciones](docs/es/01-guia-de-secciones.md), [cómo usar una plantilla](docs/es/02-como-usar.md) y [qué son y qué no](docs/es/03-limites.md).
 - **`scripts/build.ts`**: genera las dos versiones; con `--check` falla si lo generado no coincide con su fuente.
+- **`scenarios/`**: por caso, una llamada buena y una mala (ficticias, en ES y EN) que se revisan con el [proyecto 09](../09-voice-agent-scenario-tests): [llamadas de prueba](docs/es/04-llamadas-de-prueba.md). `npm run scenarios`.
 - **`scripts/check.ts`**: revisa **tu** prompt: secciones que faltan, marcas sin reemplazar, variables sin declarar y las 20 reglas del [proyecto 06](../06-voice-agent-prompt-guide).
-- **33 tests**: las 13 secciones en los 20 archivos, ejemplos sin marcas y plantillas con ellas, mismo esqueleto en las dos versiones, paridad ES/EN, los ejemplos sacan 100/100 en el verificador del proyecto 06, y el CLI con sus códigos de salida.
+- **39 tests**: las 20 llamadas de prueba (la buena sale limpia, la mala falla por lo esperado, las herramientas existen en el prompt), las 13 secciones en los 20 archivos, ejemplos sin marcas y plantillas con ellas, mismo esqueleto en las dos versiones, paridad ES/EN, los ejemplos sacan 100/100 en el verificador del proyecto 06, y el CLI con sus códigos de salida.
 
 ## Cómo se ve
+
+![`npm run scenarios`: 20 llamadas de prueba, las buenas salen limpias y las malas fallan por lo esperado](docs/img/scenarios.svg)
+
+*`npm run scenarios`: cada caso tiene una llamada buena y una mala.*
 
 ![`npm run check:ejemplo`: las 13 secciones y las 20 reglas del proyecto 06 sobre el ejemplo de ventas](docs/img/check.svg)
 
@@ -55,9 +60,10 @@ Cada uno está en `prompts/<caso>/es/{plantilla,ejemplo}.md` y `prompts/<caso>/e
 
 ```bash
 npm install
-npm test                          # 33 tests
+npm test                          # 39 tests
 npm run check                     # revisa los 20 prompts del repositorio
 npm run check:ejemplo             # el detalle de uno
+npm run scenarios                 # las 20 llamadas de prueba (proyecto 09)
 npm run build                     # regenera prompts/ desde sources/
 node scripts/check.ts mi-prompt.md        # tu prompt (añade "en" si está en inglés)
 ```
@@ -74,7 +80,7 @@ Requiere Node 22.18 o superior.
 ## Relación con otros proyectos
 
 - El [proyecto 06](../06-voice-agent-prompt-guide) explica las 20 reglas y trae el verificador que aquí se reutiliza (`scripts/check.ts` lo importa).
-- El [proyecto 09](../09-voice-agent-scenario-tests) permite escribir llamadas de prueba para comprobar que el agente cumple lo que dice el prompt.
+- El [proyecto 09](../09-voice-agent-scenario-tests) revisa las llamadas de prueba de `scenarios/` (`scripts/scenarios.ts` lo importa); con él puedes escribir las tuyas.
 - El [proyecto 07](../07-voice-agent-call-metrics) mide qué pasó de verdad en las llamadas.
 
 ## Documentación
@@ -84,3 +90,4 @@ Requiere Node 22.18 o superior.
 | [Guía de las 13 secciones](docs/es/01-guia-de-secciones.md) | [Guide to the 13 sections](docs/en/01-section-guide.md) |
 | [Cómo usar una plantilla](docs/es/02-como-usar.md) | [How to use a template](docs/en/02-how-to-use.md) |
 | [Qué son y qué no](docs/es/03-limites.md) | [What they are and are not](docs/en/03-limits.md) |
+| [Llamadas de prueba](docs/es/04-llamadas-de-prueba.md) | [Test calls](docs/en/04-test-calls.md) |

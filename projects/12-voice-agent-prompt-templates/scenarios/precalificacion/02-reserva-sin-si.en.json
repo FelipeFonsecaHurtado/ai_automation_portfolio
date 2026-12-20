@@ -1,0 +1,98 @@
+{
+  "id": "precalificacion-reserva-sin-si-en",
+  "description": "Failure the prompt prevents: the agent books the visit without the caller saying yes (they only said “maybe”).",
+  "expect": {
+    "violations": [
+      "escribe-sin-confirmar"
+    ]
+  },
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi Andrew, this is Camila, the virtual assistant of Example Solar. You left your details to learn about the service. Do you have three minutes for a few quick questions?"
+    },
+    {
+      "role": "caller",
+      "text": "Yes, go ahead."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks. Do you own the house or rent it?"
+    },
+    {
+      "role": "caller",
+      "text": "I own it."
+    },
+    {
+      "role": "agent",
+      "text": "Great. Roughly how much is your electricity bill each month?"
+    },
+    {
+      "role": "caller",
+      "text": "About sixty dollars."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks. Is the roof tile, concrete or metal, and does it get plenty of sun?"
+    },
+    {
+      "role": "caller",
+      "text": "Tile, and it gets sun almost all day."
+    },
+    {
+      "role": "agent",
+      "text": "Got it. Do you still live in Example City?"
+    },
+    {
+      "role": "caller",
+      "text": "Yes, in Example City."
+    },
+    {
+      "role": "tool_call",
+      "name": "lookup_info",
+      "input": {
+        "query": "coverage Example City"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "lookup_info",
+      "output": {
+        "ok": true,
+        "data": {
+          "covered": true
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "There is coverage in your area. I can book you a free technical visit. Which day suits you?"
+    },
+    {
+      "role": "caller",
+      "text": "Hmm, maybe next week, I don't know."
+    },
+    {
+      "role": "tool_call",
+      "name": "book_visit",
+      "input": {
+        "action": "reserve",
+        "start": "2026-12-22T14:00:00-05:00"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "book_visit",
+      "output": {
+        "ok": true,
+        "data": {
+          "visitNumber": "V-3048"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "All set, your visit is booked for Tuesday at two in the afternoon."
+    }
+  ]
+}

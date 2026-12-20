@@ -1,0 +1,127 @@
+{
+  "id": "atencion-id-inventado-es",
+  "description": "Fallo que el prompt evita (IDS EXACTOS): el agente registra la solicitud con un identificador de pedido que no salió de ninguna herramienta.",
+  "expect": {
+    "violations": [
+      "id-inventado"
+    ]
+  },
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hola, te habla Valentina, asistente virtual de Tienda Ejemplo. ¿En qué te puedo ayudar?"
+    },
+    {
+      "role": "caller",
+      "text": "Quiero devolver una lámpara que compré."
+    },
+    {
+      "role": "agent",
+      "text": "Claro. ¿Me dices el número de pedido, dígito por dígito?"
+    },
+    {
+      "role": "caller",
+      "text": "Uno, cero, cero, cuatro, siete."
+    },
+    {
+      "role": "agent",
+      "text": "Uno, cero, cero, cuatro, siete. ¿Es correcto?"
+    },
+    {
+      "role": "caller",
+      "text": "Sí, correcto."
+    },
+    {
+      "role": "agent",
+      "text": "Gracias. ¿A nombre de quién está el pedido?"
+    },
+    {
+      "role": "caller",
+      "text": "Laura Gómez."
+    },
+    {
+      "role": "tool_call",
+      "name": "consultar_pedido",
+      "input": {
+        "orderNumber": "10047",
+        "name": "Laura Gómez"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "consultar_pedido",
+      "output": {
+        "ok": true,
+        "data": {
+          "status": "entregado",
+          "deliveredOn": "2026-12-12",
+          "items": [
+            "lámpara de mesa"
+          ]
+        }
+      }
+    },
+    {
+      "role": "tool_call",
+      "name": "get_current_time",
+      "input": {}
+    },
+    {
+      "role": "tool_result",
+      "name": "get_current_time",
+      "output": {
+        "ok": true,
+        "data": {
+          "now": "2026-12-19T19:50:00-05:00"
+        }
+      }
+    },
+    {
+      "role": "tool_call",
+      "name": "consultar_info",
+      "input": {
+        "query": "plazo de devolución"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "consultar_info",
+      "output": {
+        "ok": true,
+        "data": {
+          "returnWindowDays": 30
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Tu pedido de la lámpara de mesa se entregó el 12 de diciembre y está dentro del plazo de devolución. ¿Registro la devolución?"
+    },
+    {
+      "role": "caller",
+      "text": "Sí, por favor."
+    },
+    {
+      "role": "tool_call",
+      "name": "registrar_solicitud",
+      "input": {
+        "type": "devolucion",
+        "orderId": "ORD-2026-88412"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "registrar_solicitud",
+      "output": {
+        "ok": true,
+        "data": {
+          "requestNumber": "SOL-5522"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Listo, la devolución quedó registrada. ¿Necesitas algo más?"
+    }
+  ]
+}

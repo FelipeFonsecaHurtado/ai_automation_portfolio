@@ -14,7 +14,9 @@
     "build:check": "node scripts/build.ts --check",
     "check": "node scripts/check.ts prompts",
     "check:mine": "node scripts/check.ts mi-prompt.md",
-    "check:ejemplo": "node scripts/check.ts prompts/ventas/es/ejemplo.md"
+    "check:ejemplo": "node scripts/check.ts prompts/ventas/es/ejemplo.md",
+    "scenarios": "node scripts/scenarios.ts",
+    "scenarios:en": "node scripts/scenarios.ts scenarios en"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

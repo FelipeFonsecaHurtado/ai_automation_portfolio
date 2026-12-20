@@ -1,0 +1,111 @@
+{
+  "id": "confirmacion-citas-buena-es",
+  "description": "Confirmación de cita: verifica que habla con la persona, ofrece máximo 2 horarios, repite día y hora y reprograma solo con el «sí».",
+  "expect": {
+    "violations": []
+  },
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hola, te habla Daniela, asistente virtual de Taller Ejemplo. ¿Hablo con Jorge?"
+    },
+    {
+      "role": "caller",
+      "text": "Sí, soy yo."
+    },
+    {
+      "role": "agent",
+      "text": "Te llamo por tu cita de revisión general el martes 22 de diciembre a las nueve de la mañana. ¿Sigues pudiendo asistir?"
+    },
+    {
+      "role": "caller",
+      "text": "Ese día no puedo, ¿puedo cambiarla?"
+    },
+    {
+      "role": "agent",
+      "text": "Claro. ¿Qué día te sirve?"
+    },
+    {
+      "role": "caller",
+      "text": "El jueves."
+    },
+    {
+      "role": "tool_call",
+      "name": "get_current_time",
+      "input": {}
+    },
+    {
+      "role": "tool_result",
+      "name": "get_current_time",
+      "output": {
+        "ok": true,
+        "data": {
+          "now": "2026-12-19T20:00:00-05:00"
+        }
+      }
+    },
+    {
+      "role": "tool_call",
+      "name": "buscar_horarios",
+      "input": {
+        "date": "2026-12-24"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "buscar_horarios",
+      "output": {
+        "ok": true,
+        "data": {
+          "slots": [
+            "2026-12-24T08:00:00-05:00",
+            "2026-12-24T15:00:00-05:00"
+          ]
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "El jueves tengo a las ocho de la mañana o a las tres de la tarde. ¿Cuál prefieres?"
+    },
+    {
+      "role": "caller",
+      "text": "A las tres de la tarde."
+    },
+    {
+      "role": "agent",
+      "text": "Jueves 24 de diciembre a las tres de la tarde. ¿Lo dejo así?"
+    },
+    {
+      "role": "caller",
+      "text": "Sí, déjala así."
+    },
+    {
+      "role": "tool_call",
+      "name": "reprogramar_cita",
+      "input": {
+        "start": "2026-12-24T15:00:00-05:00"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "reprogramar_cita",
+      "output": {
+        "ok": true,
+        "data": {}
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Listo, tu cita quedó reprogramada para el jueves 24 de diciembre a las tres de la tarde. ¿Necesitas algo más?"
+    },
+    {
+      "role": "caller",
+      "text": "No, gracias."
+    },
+    {
+      "role": "agent",
+      "text": "Gracias, Jorge. Hasta pronto."
+    }
+  ]
+}

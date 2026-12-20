@@ -1,0 +1,120 @@
+{
+  "id": "soporte-buena-es",
+  "description": "Soporte de nivel 1: descarta falla masiva con la herramienta, da un solo paso por turno, verifica al titular antes de abrir el ticket y espera el «sí» antes de crearlo.",
+  "expect": {
+    "violations": []
+  },
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hola, te habla Andrés, asistente virtual de soporte de Fibra Ejemplo. Cuéntame, ¿qué problema tienes?"
+    },
+    {
+      "role": "caller",
+      "text": "No tengo internet desde esta mañana."
+    },
+    {
+      "role": "agent",
+      "text": "Lamento eso. ¿Qué luces ves en el equipo?"
+    },
+    {
+      "role": "caller",
+      "text": "Hay una luz roja."
+    },
+    {
+      "role": "tool_call",
+      "name": "consultar_info",
+      "input": {
+        "query": "falla masiva zona"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "consultar_info",
+      "output": {
+        "ok": true,
+        "data": {
+          "outage": false
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "No veo una falla en tu zona. Desconecta el equipo de la corriente durante treinta segundos y vuelve a conectarlo. Avísame cuando lo hayas hecho."
+    },
+    {
+      "role": "caller",
+      "text": "Ya lo hice."
+    },
+    {
+      "role": "agent",
+      "text": "Gracias. Espera dos minutos y dime qué luces ves."
+    },
+    {
+      "role": "caller",
+      "text": "Sigue la luz roja."
+    },
+    {
+      "role": "agent",
+      "text": "Gracias por intentarlo. Voy a dejar un reporte para el equipo técnico. ¿Me dices tu nombre completo para verificar la cuenta?"
+    },
+    {
+      "role": "caller",
+      "text": "Carlos Pérez."
+    },
+    {
+      "role": "tool_call",
+      "name": "consultar_cliente",
+      "input": {
+        "name": "Carlos Pérez"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "consultar_cliente",
+      "output": {
+        "ok": true,
+        "data": {
+          "holder": true
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Gracias, Carlos. ¿Dejo el reporte para que el equipo técnico se comunique contigo?"
+    },
+    {
+      "role": "caller",
+      "text": "Sí, por favor."
+    },
+    {
+      "role": "tool_call",
+      "name": "crear_ticket",
+      "input": {
+        "symptom": "Sin internet desde la mañana, luz roja fija, reinicio sin éxito"
+      }
+    },
+    {
+      "role": "tool_result",
+      "name": "crear_ticket",
+      "output": {
+        "ok": true,
+        "data": {
+          "ticketNumber": "TCK-48213"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "text": "Listo, el reporte quedó creado con el número TCK-48213. El equipo técnico se comunicará contigo. ¿Necesitas algo más?"
+    },
+    {
+      "role": "caller",
+      "text": "No, gracias."
+    },
+    {
+      "role": "agent",
+      "text": "Gracias por llamar, Carlos. Que tengas un buen día."
+    }
+  ]
+}
