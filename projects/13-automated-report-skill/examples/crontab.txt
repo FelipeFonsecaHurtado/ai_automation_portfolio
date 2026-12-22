@@ -1,0 +1,9 @@
+# Ejemplo de tarea programada (cron). Reemplaza las rutas por las tuyas.
+# Cada día hábil a las 6:30 a. m.: genera el reporte de ayer. Si los datos no son confiables,
+# el comando termina con código 1 y cron (o tu monitor) lo registra: nadie recibe un reporte falso.
+#
+# minuto hora día mes día-semana  comando
+30 6 * * 1-5  cd /ruta/al/proyecto && node --disable-warning=ExperimentalWarning scripts/report.ts /ruta/a/tu-base.db ayer es --json > informes/ayer.json || echo "Reporte de ayer NO generado: revisar la carga de datos" >> informes/errores.log
+
+# Después, la IA (con la skill de skill/reporte-diario) lee informes/ayer.json, redacta el resumen
+# y se comprueba con:  node scripts/verify.ts informes/ayer.json informes/resumen.md

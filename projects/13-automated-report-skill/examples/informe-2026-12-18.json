@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-18",
+  "weekday": "viernes",
+  "dataStatus": "ok",
+  "issues": [],
+  "metrics": {
+    "calls": 164,
+    "abandonmentPct": 3.7,
+    "avgWaitS": 24.7,
+    "avgDurationMin": 3.9,
+    "agentOnlyPct": 62.7,
+    "transferPct": 16.8,
+    "sales": 21,
+    "unresolved": 30
+  },
+  "baseline": {
+    "daysUsed": 4,
+    "calls": 176,
+    "abandonmentPct": 1.3,
+    "avgWaitS": 9.4,
+    "transferPct": 14.2,
+    "sales": 26.8
+  },
+  "vsBaseline": {
+    "callsPct": -6.8,
+    "abandonmentPp": 2.4,
+    "avgWaitS": 15.3,
+    "transferPp": 2.6,
+    "salesPct": -21.6
+  },
+  "byQueue": [
+    {
+      "queue": "soporte",
+      "calls": 93,
+      "abandonmentPct": 4.3,
+      "avgWaitS": 23.7
+    },
+    {
+      "queue": "ventas",
+      "calls": 71,
+      "abandonmentPct": 2.8,
+      "avgWaitS": 26.1
+    }
+  ],
+  "peakHour": {
+    "hour": "11:00",
+    "calls": 23
+  }
+}

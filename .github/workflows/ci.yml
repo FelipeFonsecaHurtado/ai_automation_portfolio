@@ -223,6 +223,29 @@ jobs:
       - run: npm run check -- --strict
       - run: npm run scenarios
 
+  automated-report:
+    name: 13 · automated-report-skill
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/13-automated-report-skill
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: projects/13-automated-report-skill/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run examples:check
+      - run: npm run seed
+      - run: npm run report
+      - run: npm run verify
+      # El resumen con cifras inventadas DEBE fallar: si pasara, el verificador no sirve.
+      - run: '! npm run -s verify:malo'
+
   secrets:
     # Bloquea cualquier commit que traiga una API key, token o contraseña.
     runs-on: ubuntu-latest

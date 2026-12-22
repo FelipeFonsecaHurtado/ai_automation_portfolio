@@ -26,4 +26,7 @@ MAX_LINES=44 shot 10-voice-agent-cost-calculator calc-llamadas "npm run -s calc:
 MAX_LINES=44 shot 11-erlang-staffing-calculator plan "npm run -s plan" "npm run plan"
 MAX_LINES=44 shot 12-voice-agent-prompt-templates check "npm run -s check:ejemplo" "npm run check:ejemplo"
 MAX_LINES=44 shot 12-voice-agent-prompt-templates scenarios "npm run -s scenarios" "npm run scenarios"
+(cd "$ROOT/projects/13-automated-report-skill" && npm run -s seed -- --force >/dev/null)
+MAX_LINES=44 shot 13-automated-report-skill report "npm run -s report" "npm run report"
+MAX_LINES=44 shot 13-automated-report-skill verify "npm run -s verify:malo" "npm run verify:malo"
 echo "Capturas generadas."

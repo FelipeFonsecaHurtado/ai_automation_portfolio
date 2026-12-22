@@ -1,0 +1,29 @@
+{
+  "name": "automated-report-skill",
+  "version": "1.0.0",
+  "description": "Reporte diario automático: extrae los datos de una base SQLite, valida que estén completos, genera el reporte siempre en el mismo formato y trae una skill para que la IA lo resuma sin inventar cifras. Sin dependencias.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "seed": "node --disable-warning=ExperimentalWarning scripts/seed.ts data/llamadas.db",
+    "report": "node --disable-warning=ExperimentalWarning scripts/report.ts data/llamadas.db 2026-12-18",
+    "report:en": "node --disable-warning=ExperimentalWarning scripts/report.ts data/llamadas.db 2026-12-18 en",
+    "report:json": "node --disable-warning=ExperimentalWarning scripts/report.ts data/llamadas.db 2026-12-18 es --json",
+    "report:incompleto": "node --disable-warning=ExperimentalWarning scripts/report.ts data/llamadas.db 2026-12-17",
+    "report:sin-datos": "node --disable-warning=ExperimentalWarning scripts/report.ts data/llamadas.db 2026-12-19",
+    "verify": "node --disable-warning=ExperimentalWarning scripts/verify.ts examples/informe-2026-12-18.json examples/resumen-bueno.es.md",
+    "verify:malo": "node --disable-warning=ExperimentalWarning scripts/verify.ts examples/informe-2026-12-18.json examples/resumen-cifra-inventada.es.md",
+    "tokens": "node --disable-warning=ExperimentalWarning scripts/tokens.ts data/llamadas.db 2026-12-18",
+    "examples": "node --disable-warning=ExperimentalWarning scripts/examples.ts",
+    "examples:check": "node --disable-warning=ExperimentalWarning scripts/examples.ts --check"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}
