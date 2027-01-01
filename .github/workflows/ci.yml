@@ -246,6 +246,27 @@ jobs:
       # El resumen con cifras inventadas DEBE fallar: si pasara, el verificador no sirve.
       - run: '! npm run -s verify:malo'
 
+  n8n-ai-support-desk:
+    name: 14 · n8n-ai-support-desk
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/14-n8n-ai-support-desk
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: projects/14-n8n-ai-support-desk/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run check
+      - run: npm run cases
+      # Rompe el código del flujo a propósito: las pruebas tienen que notarlo.
+      - run: npm run mutate
+
   secrets:
     # Bloquea cualquier commit que traiga una API key, token o contraseña.
     runs-on: ubuntu-latest

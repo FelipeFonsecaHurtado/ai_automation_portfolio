@@ -1,0 +1,11 @@
+cliente,ficha
+Cliente A,"SERVICIO: campañas de llamadas con asistente de voz.
+NORMAL: las campañas solo llaman de lunes a viernes, de 8:00 AM a 6:00 PM.
+DATOS NECESARIOS: número de teléfono, fecha y hora de la llamada.
+FALLAS CONOCIDAS: llamadas sin audio por la red del cliente.
+URGENTE: no sale ninguna llamada en ninguna campaña."
+Cliente B,"SERVICIO: línea de atención con asistente virtual y asesores.
+NORMAL: las llamadas de la Sede Ejemplo no las atiende el asistente; las pasa a un asesor.
+DATOS NECESARIOS: número de quien llama, fecha y hora de la llamada.
+FALLAS CONOCIDAS: asesores sin sesión iniciada en la central.
+URGENTE: no entra ninguna llamada a la línea principal."

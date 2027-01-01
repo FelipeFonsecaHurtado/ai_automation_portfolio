@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="913" height="651" viewBox="0 0 913 651" role="img" aria-label="npm run cases">
+<rect width="913" height="651" rx="10" fill="#0d1117"/>
+<rect width="100%" height="30" rx="10" fill="#161b22"/><rect y="20" width="100%" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="5" fill="#ff5f56"/><circle cx="36" cy="15" r="5" fill="#ffbd2e"/><circle cx="54" cy="15" r="5" fill="#27c93f"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13.5" xml:space="preserve">
+<text x="20" y="56" fill="#79c0ff" font-weight="bold">$ npm run cases</text>
+<text x="20" y="75" fill="#c9d1d9">Soporte con IA (demo): 8 casos de prueba, con la respuesta de la IA simulada a mano</text>
+<text x="20" y="94" fill="#c9d1d9"></text>
+<text x="20" y="113" fill="#c9d1d9"> # Caso                        Cliente   Qué pasa                    Plan en modo enviar</text>
+<text x="20" y="132" fill="#c9d1d9"> 1 Llamadas sin audio          Cliente A estado al cliente           responde → «Información requerida»</text>
+<text x="20" y="151" fill="#c9d1d9"> 2 La campaña no vuelve a mar… Cliente A diagnóstico y solución      responde → «Solucionado»</text>
+<text x="20" y="170" fill="#c9d1d9"> 3 El asistente no atiende la… Cliente B estado al cliente           responde, sin mover</text>
+<text x="20" y="189" fill="#c9d1d9"> 4 Más canales                 Cliente B aviso administrativo        responde, sin mover</text>
+<text x="20" y="208" fill="#c9d1d9"> 5 No funciona                 —         pasa a una persona          no responde</text>
+<text x="20" y="227" fill="#c9d1d9"> 6 Cambiar la hora de la capa… Cliente A tarea realizada             responde → «Solucionado»</text>
+<text x="20" y="246" fill="#c9d1d9"> 7 No entran llamadas          Cliente B estado al cliente · urgente responde, sin mover</text>
+<text x="20" y="265" fill="#c9d1d9"> 8 Correo sin confirmar        —         pasa a una persona          no responde</text>
+<text x="20" y="284" fill="#c9d1d9"></text>
+<text x="20" y="303" fill="#c9d1d9">Comentario que queda en el caso 6 (modo borrador: no se escribe a nadie ni se mueve el caso):</text>
+<text x="20" y="322" fill="#c9d1d9"></text>
+<text x="20" y="341" fill="#c9d1d9">[B]Borrador de soporte (IA)[/B]</text>
+<text x="20" y="360" fill="#c9d1d9">No se ha enviado al cliente.</text>
+<text x="20" y="379" fill="#c9d1d9">Cliente: Cliente A</text>
+<text x="20" y="398" fill="#c9d1d9">El caso trae una contraseña visible. En el borrador quedó oculta y conviene cambiarla.</text>
+<text x="20" y="417" fill="#c9d1d9">Para el equipo: Confirmar con el cliente que ya ve el horario nuevo.</text>
+<text x="20" y="436" fill="#c9d1d9"></text>
+<text x="20" y="455" fill="#c9d1d9">--------------------</text>
+<text x="20" y="474" fill="#c9d1d9"></text>
+<text x="20" y="493" fill="#c9d1d9">Solicitud:</text>
+<text x="20" y="512" fill="#c9d1d9">"La capacitación ahora es a las 10:00 AM y no a las 9:30 AM. usuario: demo contraseña: [oculto]"</text>
+<text x="20" y="531" fill="#c9d1d9"></text>
+<text x="20" y="550" fill="#c9d1d9">Tarea realizada:</text>
+<text x="20" y="569" fill="#c9d1d9">Se actualizó la agenda de la capacitación: ahora solo se puede reservar desde las 10:00 AM.</text>
+<text x="20" y="588" fill="#c9d1d9"></text>
+<text x="20" y="607" fill="#c9d1d9">Por favor recuerde calificar nuestro soporte.</text>
+<text x="20" y="626" fill="#c9d1d9">Quedo atento.</text>
+</g></svg>

@@ -1,0 +1,22 @@
+{
+  "name": "n8n-ai-support-desk",
+  "version": "1.0.0",
+  "description": "Mesa de soporte atendida por IA en n8n: flujo de demostración (JSON importable), tablas de ejemplo y un banco de pruebas que ejecuta el código de sus nodos fuera de n8n con respuestas simuladas de la IA. Sin dependencias.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "node scripts/check.ts",
+    "cases": "node scripts/cases.ts",
+    "audit": "node ../04-automation-audit-guide/scripts/audit.ts workflow/soporte-ia-demo.json",
+    "mutate": "node scripts/mutate.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}

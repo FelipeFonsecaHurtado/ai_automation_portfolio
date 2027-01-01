@@ -1,0 +1,5 @@
+correo,cliente,confirmado,persona
+soporte@cliente-a.example,Cliente A,true,Contacto A1
+operaciones@cliente-a.example,Cliente A,true,Contacto A2
+coordinacion@cliente-b.example,Cliente B,true,Contacto B1
+sin-confirmar@cliente-a.example,Cliente A,false,Prueba

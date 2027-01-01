@@ -29,4 +29,6 @@ MAX_LINES=44 shot 12-voice-agent-prompt-templates scenarios "npm run -s scenario
 (cd "$ROOT/projects/13-automated-report-skill" && npm run -s seed -- --force >/dev/null)
 MAX_LINES=44 shot 13-automated-report-skill report "npm run -s report" "npm run report"
 MAX_LINES=44 shot 13-automated-report-skill verify "npm run -s verify:malo" "npm run verify:malo"
+MAX_LINES=44 shot 14-n8n-ai-support-desk cases "npm run -s cases" "npm run cases"
+MAX_LINES=44 shot 14-n8n-ai-support-desk check "npm run -s check" "npm run check"
 echo "Capturas generadas."
