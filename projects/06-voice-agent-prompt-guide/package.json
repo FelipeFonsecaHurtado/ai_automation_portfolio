@@ -15,7 +15,7 @@
     "build:web": "node scripts/build-web.mjs"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^22.20.8",
     "typescript": "^5.9.0"
   }
 }
